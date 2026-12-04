@@ -1,0 +1,30 @@
+{
+  "id": "core.tal_score",
+  "name": "Modified Tal score",
+  "version": "1.1.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Escala de Tal modificada: describe gravedad y respuesta (no decide destino: PREDICT 2025 R6).",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "ITEM_DESCRIPTORS",
+    "computeModifiedTal",
+    "respiratoryRateItem",
+    "spo2Item",
+    "severityFor",
+    "compareTal"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "GOLAN-TRIPTO-2018",
+    "TAL-1983",
+    "LUARTE-2019",
+    "PREDICT-2025",
+    "MINSAL-2024-BQL",
+    "MINSAL-2013-GES-IRA"
+  ]
+}

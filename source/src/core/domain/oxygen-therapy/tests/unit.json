@@ -1,0 +1,626 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "umbral bronquiolitis ≥ 6 sem",
+      "fn": "oxygenThreshold",
+      "args": [
+        {
+          "ageMonths": 3
+        }
+      ],
+      "expect": {
+        "start": 90
+      }
+    },
+    {
+      "name": "umbral bronquiolitis 5 semanas",
+      "fn": "oxygenThreshold",
+      "args": [
+        {
+          "ageMonths": 1,
+          "ageWeeks": 5
+        }
+      ],
+      "expect": {
+        "start": 92
+      }
+    },
+    {
+      "name": "umbral bronquiolitis con comorbilidad",
+      "fn": "oxygenThreshold",
+      "args": [
+        {
+          "ageMonths": 8,
+          "comorbidity": true
+        }
+      ],
+      "expect": {
+        "start": 92
+      }
+    },
+    {
+      "name": "umbral sibilancias GINA 2026",
+      "fn": "oxygenThreshold",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 30
+        }
+      ],
+      "expect": {
+        "start": 92,
+        "target": 92
+      }
+    },
+    {
+      "name": "SpO2 89 inicia O2",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 89
+        }
+      ],
+      "expect": {
+        "startOxygen": true,
+        "threshold": 90,
+        "escalation": null
+      }
+    },
+    {
+      "name": "SpO2 91 no inicia O2 (≥ 6 sem)",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "startOxygen": false
+      }
+    },
+    {
+      "name": "trabajo respiratorio solo no indica O2",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 95,
+          "respiratoryDistress": true
+        }
+      ],
+      "expect": {
+        "startOxygen": false
+      }
+    },
+    {
+      "name": "sibilancias SpO2 93 no inicia O2",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 30,
+          "spo2": 93
+        }
+      ],
+      "expect": {
+        "startOxygen": false,
+        "threshold": 92,
+        "condition": "sibilancias"
+      },
+      "expect_length": {
+        "notes": 0
+      }
+    },
+    {
+      "name": "con O2 y SpO2 88 escala",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 88,
+          "onOxygen": true
+        }
+      ],
+      "expect": {
+        "escalation": "Falla de oxígeno de bajo flujo: evaluar CNAF (si hipoxemia) o CPAP/UPC si hay insuficiencia respiratoria inminente."
+      }
+    },
+    {
+      "name": "FiO2 60% gas capilar",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "onOxygen": true,
+          "fio2": 60,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "hipoxémico que falló bajo flujo → considerar CNAF",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "hypoxaemic": true,
+          "failedLowFlow": true
+        }
+      ],
+      "expect": {
+        "eligible": true,
+        "recommendation": "considerar_cnaf"
+      }
+    },
+    {
+      "name": "grave → CNAF antes de CPAP",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "severeDisease": true
+        }
+      ],
+      "expect": {
+        "eligible": true,
+        "recommendation": "considerar_cnaf_antes_de_cpap"
+      }
+    },
+    {
+      "name": "moderada hipoxémica → bajo flujo primero",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "hypoxaemic": true
+        }
+      ],
+      "expect": {
+        "eligible": false,
+        "recommendation": "bajo_flujo_primero"
+      }
+    },
+    {
+      "name": "sin hipoxemia → no CNAF",
+      "fn": "hfncEligibility",
+      "args": [
+        {}
+      ],
+      "expect": {
+        "eligible": false,
+        "recommendation": "no_usar_cnaf"
+      }
+    },
+    {
+      "name": "insuficiencia inminente → escalar",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "hypoxaemic": true,
+          "failedLowFlow": true,
+          "contraindications": [
+            "impending_failure"
+          ]
+        }
+      ],
+      "expect": {
+        "eligible": false,
+        "recommendation": "no_cnaf_escalar"
+      }
+    },
+    {
+      "name": "CNAF 6.5 kg",
+      "fn": "hfncSettings",
+      "args": [
+        6.5
+      ],
+      "expect": {
+        "flowLpm": 13
+      }
+    },
+    {
+      "name": "CNAF 15 kg tope 25 L/min",
+      "fn": "hfncSettings",
+      "args": [
+        15
+      ],
+      "expect": {
+        "flowLpm": 25
+      }
+    },
+    {
+      "name": "peso fuera de rango",
+      "fn": "hfncSettings",
+      "args": [
+        30
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "mejora FR → mantener",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 120,
+          "hrBefore": 170,
+          "hrAfter": 172,
+          "rrBefore": 70,
+          "rrAfter": 60,
+          "fio2": 35
+        }
+      ],
+      "expect": {
+        "improving": true,
+        "decision": "responde_mantener",
+        "franklinCount": 1
+      }
+    },
+    {
+      "name": "3 de 4 criterios Franklin → falla",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 120,
+          "hrBefore": 170,
+          "hrAfter": 175,
+          "rrBefore": 70,
+          "rrAfter": 72,
+          "fio2": 45
+        }
+      ],
+      "expect": {
+        "decision": "falla_escalar",
+        "franklinCount": 3
+      }
+    },
+    {
+      "name": "sin mejoría < 4 h → reevaluar",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 120,
+          "hrBefore": 170,
+          "hrAfter": 170,
+          "rrBefore": 70,
+          "rrAfter": 70,
+          "fio2": 30
+        }
+      ],
+      "expect": {
+        "decision": "reevaluar_4_5h",
+        "franklinCount": 2
+      }
+    },
+    {
+      "name": "sin mejoría ≥ 4 h → escalar",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 250,
+          "hrBefore": 170,
+          "hrAfter": 170,
+          "rrBefore": 70,
+          "rrAfter": 70,
+          "fio2": 30
+        }
+      ],
+      "expect": {
+        "decision": "sin_respuesta_escalar"
+      }
+    },
+    {
+      "name": "dificultad grave → escalar ahora",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 30,
+          "hrBefore": 170,
+          "hrAfter": 150,
+          "rrBefore": 70,
+          "rrAfter": 50,
+          "fio2": 30,
+          "severeDistress": true
+        }
+      ],
+      "expect": {
+        "decision": "escalar_ahora"
+      }
+    },
+    {
+      "name": "PEWS baja → mejora",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 120,
+          "hrBefore": 170,
+          "hrAfter": 170,
+          "rrBefore": 70,
+          "rrAfter": 70,
+          "fio2": 30,
+          "pewsBefore": 5,
+          "pewsAfter": 3
+        }
+      ],
+      "expect": {
+        "improving": true,
+        "decision": "responde_mantener"
+      }
+    },
+    {
+      "name": "S/F informativo",
+      "fn": "hfncResponse",
+      "args": [
+        {
+          "minutesOnHFNC": 120,
+          "hrBefore": 170,
+          "hrAfter": 160,
+          "rrBefore": 70,
+          "rrAfter": 60,
+          "fio2": 40,
+          "spo2": 94
+        }
+      ],
+      "expect": {
+        "sfRatio": 235
+      }
+    },
+    {
+      "name": "FiO2 alta sin deterioro grave",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "onOxygen": true,
+          "fio2": 60
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      }
+    },
+    {
+      "name": "FiO2 de 50% con deterioro grave",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "onOxygen": true,
+          "fio2": 50,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      }
+    },
+    {
+      "name": "FiO2 superior a 50% con deterioro grave",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "onOxygen": true,
+          "fio2": 50.1,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "FiO2 indicada sin oxigenoterapia activa",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "fio2": 60,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      }
+    },
+    {
+      "name": "Sospecha de insuficiencia sin lectura de FiO2",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "suspectedRespiratoryFailure": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "Sibilancias fuera del ámbito de PREDICT y gasometría NG9",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 30,
+          "spo2": 96,
+          "respiratoryDistress": true,
+          "onOxygen": true,
+          "fio2": 60,
+          "severeWorseningDistress": true,
+          "suspectedRespiratoryFailure": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      },
+      "expect_length": {
+        "notes": 0
+      }
+    },
+    {
+      "name": "Bronquiolitis con trabajo aumentado sin hipoxemia",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "ageMonths": 4,
+          "spo2": 93,
+          "respiratoryDistress": true
+        }
+      ],
+      "expect": {
+        "startOxygen": false
+      },
+      "expect_length": {
+        "notes": 3
+      }
+    },
+    {
+      "name": "Sibilancias 91 despierto",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 25,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "startOxygen": true,
+        "target": "SpO2 ≥ 92%"
+      }
+    },
+    {
+      "name": "Sibilancias 92 despierto",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 25,
+          "spo2": 92
+        }
+      ],
+      "expect": {
+        "startOxygen": false,
+        "target": "SpO2 ≥ 92%"
+      }
+    },
+    {
+      "name": "Sibilancias 91 dormido",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 25,
+          "spo2": 91,
+          "sleeping": true
+        }
+      ],
+      "expect": {
+        "startOxygen": false,
+        "target": "SpO2 ≥ 92%"
+      }
+    },
+    {
+      "name": "Sibilancias 92 ya recibe oxígeno",
+      "fn": "oxygenPlan",
+      "args": [
+        {
+          "condition": "sibilancias",
+          "ageMonths": 25,
+          "spo2": 92,
+          "onOxygen": true
+        }
+      ],
+      "expect": {
+        "startOxygen": true,
+        "target": "SpO2 ≥ 92%"
+      }
+    },
+    {
+      "name": "Semanas sin confirmar no reducen umbral a 90%",
+      "fn": "oxygenThreshold",
+      "args": [
+        {
+          "ageMonths": 1.5
+        }
+      ],
+      "expect": {
+        "start": 92
+      }
+    },
+    {
+      "name": "Edad exacta de seis semanas permite umbral 90%",
+      "fn": "oxygenThreshold",
+      "args": [
+        {
+          "ageMonths": 1.5,
+          "ageWeeks": 6
+        }
+      ],
+      "expect": {
+        "start": 90
+      }
+    },
+    {
+      "name": "CNAF contraindicada por neumotórax significativo",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "contraindications": [
+            "untreated_pneumothorax"
+          ],
+          "hypoxaemic": true,
+          "failedLowFlow": true
+        }
+      ],
+      "expect": {
+        "recommendation": "no_iniciar_cnaf",
+        "eligible": false
+      }
+    },
+    {
+      "name": "CNAF requiere revisión por malformación craneofacial",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "contraindications": [
+            "craniofacial_malformation"
+          ],
+          "hypoxaemic": true,
+          "failedLowFlow": true
+        }
+      ],
+      "expect": {
+        "recommendation": "consultar_antes_cnaf",
+        "eligible": false
+      }
+    },
+    {
+      "name": "CNAF escalamiento prevalece sobre revisión",
+      "fn": "hfncEligibility",
+      "args": [
+        {
+          "contraindications": [
+            "craniofacial_malformation",
+            "apnea"
+          ],
+          "hypoxaemic": true,
+          "failedLowFlow": true
+        }
+      ],
+      "expect": {
+        "recommendation": "no_cnaf_escalar",
+        "eligible": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AirwayClearanceContract",
+  "type": "object",
+  "functions": {
+    "selectAirwayClearance": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "diagnosis"
+          ],
+          "properties": {
+            "diagnosis": {
+              "enum": [
+                "bronquiolitis",
+                "sbo"
+              ]
+            },
+            "severity": {
+              "enum": [
+                "leve",
+                "moderada",
+                "grave"
+              ]
+            },
+            "triageLevel": {
+              "enum": [
+                "rojo",
+                "amarillo",
+                "verde"
+              ]
+            },
+            "nasalObstruction": {
+              "type": "boolean"
+            },
+            "respiratoryDistressFromSecretions": {
+              "type": "boolean"
+            },
+            "feedingDifficultyFromSecretions": {
+              "type": "boolean"
+            },
+            "apnea": {
+              "type": "boolean"
+            },
+            "bronchialHypersecretion": {
+              "type": "boolean"
+            },
+            "ineffectiveCough": {
+              "type": "boolean"
+            },
+            "atelectasis": {
+              "type": "boolean"
+            },
+            "relevantComorbidity": {
+              "type": "boolean"
+            },
+            "severeExacerbation": {
+              "type": "boolean"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "decision",
+          "techniques",
+          "upperAirway",
+          "contraindicated",
+          "rationale",
+          "localComparator"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "no_ahora",
+              "diferir",
+              "no_indicada",
+              "sin_recomendacion_internacional",
+              "evaluacion_kinesica_por_comorbilidad"
+            ]
+          },
+          "techniques": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "evidence",
+                "sources"
+              ]
+            }
+          },
+          "contraindicated": {
+            "type": "array",
+            "minItems": 3
+          },
+          "rationale": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

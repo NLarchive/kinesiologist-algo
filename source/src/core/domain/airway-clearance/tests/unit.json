@@ -1,0 +1,174 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "bronquiolitis sin comorbilidad → no indicada",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "severity": "moderada"
+        }
+      ],
+      "expect": {
+        "decision": "no_indicada",
+        "techniques": [],
+        "upperAirway": [],
+        "localComparator": []
+      }
+    },
+    {
+      "name": "grave con hipersecreción: sigue no indicada + comparador",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "severity": "grave",
+          "bronchialHypersecretion": true
+        }
+      ],
+      "expect": {
+        "decision": "no_indicada"
+      },
+      "expect_length": {
+        "localComparator": 1
+      }
+    },
+    {
+      "name": "comorbilidad relevante → evaluación kinésica",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "relevantComorbidity": true
+        }
+      ],
+      "expect": {
+        "decision": "evaluacion_kinesica_por_comorbilidad",
+        "techniques": [
+          {
+            "id": "ELPr"
+          },
+          {
+            "id": "TOS_ASISTIDA"
+          }
+        ]
+      }
+    },
+    {
+      "name": "triage rojo → no ahora",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "triageLevel": "rojo",
+          "relevantComorbidity": true
+        }
+      ],
+      "expect": {
+        "decision": "no_ahora",
+        "techniques": []
+      }
+    },
+    {
+      "name": "secreciones nasales sin repercusión → no aspirar rutina",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "nasalObstruction": true
+        }
+      ],
+      "expect": {
+        "decision": "no_indicada"
+      },
+      "expect_length": {
+        "upperAirway": 1
+      }
+    },
+    {
+      "name": "secreciones con dificultad para alimentarse → aspiración superficial",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "nasalObstruction": true,
+          "feedingDifficultyFromSecretions": true
+        }
+      ],
+      "expect": {
+        "decision": "no_indicada"
+      },
+      "expect_length": {
+        "upperAirway": 2
+      }
+    },
+    {
+      "name": "apnea → aspirar vía aérea superior",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "apnea": true
+        }
+      ],
+      "expect": {
+        "upperAirway": [
+          "Aspiración de vía aérea superior indicada ante apnea, aunque no haya secreciones evidentes (NICE)."
+        ]
+      }
+    },
+    {
+      "name": "contraindicadas siempre 3",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis"
+        }
+      ],
+      "expect": null,
+      "expect_length": {
+        "contraindicated": 3
+      }
+    },
+    {
+      "name": "sibilancias grave → diferir",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "sbo",
+          "severeExacerbation": true
+        }
+      ],
+      "expect": {
+        "decision": "diferir"
+      }
+    },
+    {
+      "name": "sibilancias con hipersecreción → sin recomendación internacional + comparador GES",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "sbo",
+          "bronchialHypersecretion": true
+        }
+      ],
+      "expect": {
+        "decision": "sin_recomendacion_internacional"
+      },
+      "expect_length": {
+        "localComparator": 1
+      }
+    },
+    {
+      "name": "diagnóstico inválido",
+      "fn": "selectAirwayClearance",
+      "args": [
+        {
+          "diagnosis": "neumonia"
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    }
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "TEP: apariencia se evalúa a distancia sin tocar",
+      "fn": "getSign",
+      "args": [
+        "tep_apariencia"
+      ],
+      "expect": {
+        "group": "tep",
+        "groupLabel": "Triángulo de Evaluación Pediátrica",
+        "usedIn": [
+          "triage"
+        ],
+        "images": [
+          "tep_apariencia-test",
+          "tep_apariencia-result"
+        ],
+        "claim": "SG-01"
+      }
+    },
+    {
+      "name": "TEP: circulación cutánea alterada = palidez, moteado o cianosis",
+      "fn": "getSign",
+      "args": [
+        "tep_circulacion"
+      ],
+      "expect": {
+        "abnormal": "Palidez, piel moteada (marmórea) o cianosis."
+      }
+    },
+    {
+      "name": "retracción: grados del Tal",
+      "fn": "getSign",
+      "args": [
+        "retraccion"
+      ],
+      "expect": {
+        "abnormal": "Tal chileno MINSAL 2024: subcostal leve (+), intercostal moderada (++), o tiraje marcado con cabeceo o retracción supraesternal o supraclavicular (+++).",
+        "claim": "SG-07"
+      }
+    },
+    {
+      "name": "FR: umbrales NICE 60/70",
+      "fn": "getSign",
+      "args": [
+        "frecuencia_respiratoria"
+      ],
+      "expect": {
+        "abnormal": "En bronquiolitis, NICE indica considerar derivación si FR > 60 rpm. Una FR > 70 rpm es un ejemplo de dificultad respiratoria grave.",
+        "technique": "Contar las respiraciones durante un minuto completo con el niño tranquilo, observando el movimiento toracoabdominal."
+      }
+    },
+    {
+      "name": "oximetría: umbrales por condición",
+      "fn": "getSign",
+      "args": [
+        "oximetria"
+      ],
+      "expect": {
+        "normal": "SpO2 sobre el umbral de la condición (bronquiolitis 90%, 92% si < 6 semanas o condición de base; sibilancias: objetivo con oxígeno ≥ 92%).",
+        "claim": "SG-09",
+        "relatedClaims": [
+          "SG-14"
+        ]
+      }
+    },
+    {
+      "name": "hidratación: distingue hallazgos, derivación y alta",
+      "fn": "getSign",
+      "args": [
+        "hidratacion_ingesta"
+      ],
+      "expect": {
+        "normal": "Ingesta y pañales mojados similares a lo habitual.",
+        "abnormal": "Ingesta reducida, menos pañales mojados o signos clínicos de deshidratación. Para derivación e ingreso, revisar la vía de bronquiolitis; para el alta, usar los criterios de alta. Sin pañal mojado en 12 h es signo de alarma (NICE)."
+      }
+    },
+    {
+      "name": "GINA: tórax silente es grave",
+      "fn": "getSign",
+      "args": [
+        "gravedad_gina"
+      ],
+      "expect": {
+        "usedIn": [
+          "sbo"
+        ],
+        "claim": "SG-04",
+        "abnormal": "Somnolencia, confusión o cianosis: riesgo vital. Incapacidad para hablar o beber, o tórax silente durante la disnea: alarma grave que requiere escalamiento inmediato según el ámbito."
+      }
+    },
+    {
+      "name": "FC: bradicardia bajo p1",
+      "fn": "getSign",
+      "args": [
+        "frecuencia_cardiaca"
+      ],
+      "expect": {
+        "claim": "SG-05"
+      }
+    },
+    {
+      "name": "signo desconocido → error",
+      "fn": "getSign",
+      "args": [
+        "x"
+      ],
+      "expect_error": "UNKNOWN_SIGN"
+    },
+    {
+      "name": "signos usados por triage",
+      "fn": "signsForRoute",
+      "args": [
+        "triage"
+      ],
+      "expect": [
+        "tep_apariencia",
+        "tep_trabajo_respiratorio",
+        "tep_circulacion",
+        "cianosis",
+        "aleteo_quejido",
+        "apnea"
+      ]
+    },
+    {
+      "name": "signos usados por el Tal",
+      "fn": "signsForRoute",
+      "args": [
+        "tal"
+      ],
+      "expect": [
+        "frecuencia_respiratoria",
+        "sibilancias_crepitos",
+        "retraccion",
+        "cianosis",
+        "oximetria"
+      ]
+    },
+    {
+      "name": "ruta vacía → error",
+      "fn": "signsForRoute",
+      "args": [
+        ""
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "catálogo de 14 signos",
+      "fn": "listSigns",
+      "args": [],
+      "expect_length": {
+        "$": 14
+      }
+    },
+    {
+      "name": "28 imágenes (prueba + resultado por signo)",
+      "fn": "imageIds",
+      "args": [],
+      "expect_length": {
+        "$": 28
+      }
+    },
+    {
+      "name": "Ficha SG-02 · Frecuencia respiratoria",
+      "fn": "getSign",
+      "args": [
+        "frecuencia_respiratoria"
+      ],
+      "expect": {
+        "claim": "SG-02"
+      }
+    },
+    {
+      "name": "Ficha SG-06 · Auscultación",
+      "fn": "getSign",
+      "args": [
+        "sibilancias_crepitos"
+      ],
+      "expect": {
+        "claim": "SG-06"
+      }
+    },
+    {
+      "name": "Ficha SG-07 · Retracciones",
+      "fn": "getSign",
+      "args": [
+        "retraccion"
+      ],
+      "expect": {
+        "claim": "SG-07"
+      }
+    },
+    {
+      "name": "Ficha SG-08 · Cianosis",
+      "fn": "getSign",
+      "args": [
+        "cianosis"
+      ],
+      "expect": {
+        "claim": "SG-08"
+      }
+    },
+    {
+      "name": "Ficha SG-03 · Quejido y aleteo",
+      "fn": "getSign",
+      "args": [
+        "aleteo_quejido"
+      ],
+      "expect": {
+        "claim": "SG-03"
+      }
+    },
+    {
+      "name": "Ficha SG-09 · Umbrales de oxígeno",
+      "fn": "getSign",
+      "args": [
+        "oximetria"
+      ],
+      "expect": {
+        "claim": "SG-09"
+      }
+    },
+    {
+      "name": "Ficha SG-10 · Apnea en bronquiolitis",
+      "fn": "getSign",
+      "args": [
+        "apnea"
+      ],
+      "expect": {
+        "claim": "SG-10"
+      }
+    },
+    {
+      "name": "Ficha SG-11 · Aspiración fuera de apnea",
+      "fn": "getSign",
+      "args": [
+        "secreciones_nasales"
+      ],
+      "expect": {
+        "claim": "SG-11"
+      }
+    },
+    {
+      "name": "Ficha SG-12 · Ingesta",
+      "fn": "getSign",
+      "args": [
+        "hidratacion_ingesta"
+      ],
+      "expect": {
+        "claim": "SG-12"
+      }
+    },
+    {
+      "name": "Ficha SG-13 · Diuresis",
+      "fn": "getSign",
+      "args": [
+        "hidratacion_ingesta"
+      ],
+      "expect": {
+        "relatedClaims": [
+          "SG-13"
+        ]
+      }
+    },
+    {
+      "name": "Ficha SG-14 · Limitaciones de la oximetría",
+      "fn": "getSign",
+      "args": [
+        "oximetria"
+      ],
+      "expect": {
+        "relatedClaims": [
+          "SG-14"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "urgencia SpO2 96 sin O2 → alta",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "urgencia",
+          "ageMonths": 5,
+          "spo2": 96,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": true,
+        "unmet": [],
+        "observation": "SpO2 ≥ 95% sin oxígeno: no requiere observación para mantener saturación"
+      }
+    },
+    {
+      "name": "urgencia SpO2 93 sin observación → no listo",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "urgencia",
+          "ageMonths": 5,
+          "spo2": 93,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": false,
+        "unmet": [
+          "Observar 3-4 h en aire ambiente incluyendo un período de sueño, con SpO2 ≥ 90%"
+        ]
+      }
+    },
+    {
+      "name": "urgencia SpO2 93 observada 3 h con sueño → alta",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "urgencia",
+          "ageMonths": 5,
+          "spo2": 93,
+          "hoursObservedRoomAir": 3,
+          "sleepObserved": true,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": true
+      }
+    },
+    {
+      "name": "urgencia 4 semanas SpO2 91 observada → no (umbral 92)",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "urgencia",
+          "ageMonths": 0.9,
+          "spo2": 91,
+          "hoursObservedRoomAir": 4,
+          "sleepObserved": true,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": false,
+        "unmet": [
+          "SpO2 < 92% en aire ambiente"
+        ]
+      }
+    },
+    {
+      "name": "urgencia sin cuidador confiado",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "urgencia",
+          "ageMonths": 5,
+          "spo2": 97,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": false,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": false,
+        "unmet": [
+          "Cuidador confiado en manejar en casa"
+        ]
+      }
+    },
+    {
+      "name": "hospital 4 h con sueño SpO2 91 → alta",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "hospital",
+          "ageMonths": 6,
+          "spo2": 91,
+          "hoursObservedRoomAir": 4,
+          "sleepObserved": true,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": true
+      }
+    },
+    {
+      "name": "hospital SpO2 90 → no (> 90 requerido)",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "hospital",
+          "ageMonths": 6,
+          "spo2": 90,
+          "hoursObservedRoomAir": 4,
+          "sleepObserved": true,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "sibilancias estable con plan → alta",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "spo2": 92,
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": true
+        }
+      ],
+      "expect": {
+        "ready": true,
+        "followUp": "Control en 1-3 días y nuevamente en 2-3 meses, según contexto."
+      }
+    },
+    {
+      "name": "sibilancias sin técnica inhalatoria",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "follow_up"
+          ],
+          "spo2": 92,
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": true
+        }
+      ],
+      "expect": {
+        "ready": false
+      },
+      "expect_length": {
+        "unmet": 1
+      }
+    },
+    {
+      "name": "contexto inválido",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "casa"
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "sibilancias: 91% al aire ambiente",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "spo2": 91,
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": true
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "sibilancias: falta medición en aire ambiente",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": true
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "sibilancias: menos de una hora tras última dosis",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "spo2": 92,
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 0.99,
+          "homeResources": true
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "sibilancias: requiere nueva dosis",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "spo2": 92,
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": true,
+          "furtherSalbutamolNeeded": true
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "sibilancias: gravedad permanece moderada",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "spo2": 92,
+          "mildAfterTreatment": false,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": true
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "sibilancias: recursos domiciliarios insuficientes",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "sibilancias",
+          "clinicallyStable": true,
+          "education": [
+            "action_plan",
+            "inhaler_technique",
+            "follow_up"
+          ],
+          "spo2": 92,
+          "mildAfterTreatment": true,
+          "hoursSinceLastSalbutamol": 1,
+          "homeResources": false
+        }
+      ],
+      "expect": {
+        "ready": false
+      }
+    },
+    {
+      "name": "Edad en semanas exacta cambia umbral de alta",
+      "fn": "dischargeReadiness",
+      "args": [
+        {
+          "context": "hospital",
+          "ageMonths": 1.5,
+          "ageWeeks": 6,
+          "spo2": 91,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "hoursObservedRoomAir": 4,
+          "sleepObserved": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "ready": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "StaticBuilderContract",
+  "type": "object",
+  "functions": {
+    "planBuild": {
+      "input": [
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "type": "array",
+        "minItems": 10,
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "build": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "root"
+          ]
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "outDir",
+          "fileCount"
+        ]
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "MISSING_PATH",
+          "UNSAFE_OUTPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

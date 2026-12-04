@@ -1,0 +1,2606 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "Subgrafo del anillo core (ring 0 dominio, ring 1 puertos). Cada tarea entrega una unidad atómica con contrato, manifiesto, implementación y tests.",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ]
+  },
+  "project": {
+    "name": "Anillo core: algoritmos de dominio y puertos",
+    "parent_project": "Kine Urgencia Lactantes — algoritmos basados en evidencia",
+    "start_date": "2026-12-03",
+    "end_date": "2027-03-31",
+    "status": "In Progress",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "project_manager": {
+      "name": "Dueño/a del proyecto (por designar)",
+      "email": ""
+    }
+  },
+  "tasks": [
+    {
+      "task_id": 1,
+      "task_key": "CORE-01",
+      "task_name": "Registro bibliográfico (Vancouver) con tipo de evidencia",
+      "description": "Fuente única de citas. 22 referencias con DOI/URL; auditoría de integridad.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.evidence",
+      "path_node_id": "src/core/domain/evidence",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/evidence",
+        "slot_paths": {
+          "contract": "src/core/domain/evidence/schema.json",
+          "manifest": "src/core/domain/evidence/manifest.json",
+          "implementation": "src/core/domain/evidence/main.js",
+          "tests": "src/core/domain/evidence/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/evidence/main.js",
+        "src/core/domain/evidence/schema.json",
+        "src/core/domain/evidence/manifest.json",
+        "src/core/domain/evidence/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/evidence/main.js",
+          "src/core/domain/evidence/schema.json",
+          "src/core/domain/evidence/manifest.json",
+          "src/core/domain/evidence/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.evidence",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/evidence/main.js",
+          "src/core/domain/evidence/schema.json",
+          "src/core/domain/evidence/manifest.json",
+          "src/core/domain/evidence/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cada referencia tiene autores, título, año y DOI o URL",
+        "formatVancouver produce el formato NLM",
+        "Sin ids duplicados",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 2,
+      "task_key": "CORE-02",
+      "task_name": "Signos vitales por edad (centiles Fleming 2011)",
+      "description": "Clasificación de FR/FC por banda etaria con banderas p90/p99/p1 y umbrales NICE (FR > 60 / > 70).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.vital_signs",
+      "path_node_id": "src/core/domain/vital-signs",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/vital-signs",
+        "slot_paths": {
+          "contract": "src/core/domain/vital-signs/schema.json",
+          "manifest": "src/core/domain/vital-signs/manifest.json",
+          "implementation": "src/core/domain/vital-signs/main.js",
+          "tests": "src/core/domain/vital-signs/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/vital-signs/main.js",
+        "src/core/domain/vital-signs/schema.json",
+        "src/core/domain/vital-signs/manifest.json",
+        "src/core/domain/vital-signs/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/vital-signs/main.js",
+          "src/core/domain/vital-signs/schema.json",
+          "src/core/domain/vital-signs/manifest.json",
+          "src/core/domain/vital-signs/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.vital_signs",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/vital-signs/main.js",
+          "src/core/domain/vital-signs/schema.json",
+          "src/core/domain/vital-signs/manifest.json",
+          "src/core/domain/vital-signs/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Bandas 0-72 meses",
+        "Bordes de banda probados",
+        "Banderas NICE",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 3,
+      "task_key": "CORE-03",
+      "task_name": "Escala de Tal modificada (SpO2 2024 y cianosis 2013)",
+      "description": "Cálculo 0-12 con cortes por edad (<6 m / ≥6 m), severidad y respuesta (Δ ≥ 2).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.tal_score",
+      "path_node_id": "src/core/domain/tal-score",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/tal-score",
+        "slot_paths": {
+          "contract": "src/core/domain/tal-score/schema.json",
+          "manifest": "src/core/domain/tal-score/manifest.json",
+          "implementation": "src/core/domain/tal-score/main.js",
+          "tests": "src/core/domain/tal-score/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/tal-score/main.js",
+        "src/core/domain/tal-score/schema.json",
+        "src/core/domain/tal-score/manifest.json",
+        "src/core/domain/tal-score/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/tal-score/main.js",
+          "src/core/domain/tal-score/schema.json",
+          "src/core/domain/tal-score/manifest.json",
+          "src/core/domain/tal-score/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.tal_score",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/tal-score/main.js",
+          "src/core/domain/tal-score/schema.json",
+          "src/core/domain/tal-score/manifest.json",
+          "src/core/domain/tal-score/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Todos los cortes de FR y SpO2 probados en sus bordes",
+        "Advertencia de confiabilidad interobservador",
+        "Comparación antes/después",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 4,
+      "task_key": "CORE-04",
+      "task_name": "Triage: Triángulo de Evaluación Pediátrica + banderas rojas",
+      "description": "Gate de seguridad: rojo bloquea la kinesiterapia.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.triage",
+      "path_node_id": "src/core/domain/triage",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/triage",
+        "slot_paths": {
+          "contract": "src/core/domain/triage/schema.json",
+          "manifest": "src/core/domain/triage/manifest.json",
+          "implementation": "src/core/domain/triage/main.js",
+          "tests": "src/core/domain/triage/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/triage/main.js",
+        "src/core/domain/triage/schema.json",
+        "src/core/domain/triage/manifest.json",
+        "src/core/domain/triage/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/triage/main.js",
+          "src/core/domain/triage/schema.json",
+          "src/core/domain/triage/manifest.json",
+          "src/core/domain/triage/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.triage",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/triage/main.js",
+          "src/core/domain/triage/schema.json",
+          "src/core/domain/triage/manifest.json",
+          "src/core/domain/triage/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "8 combinaciones del TEP mapeadas",
+        "Banderas NICE/MINSAL",
+        "Factores de riesgo elevan a amarillo",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 5,
+      "task_key": "CORE-05",
+      "task_name": "Bronquiolitis: alta / reevaluación / hospitalización / UPC",
+      "description": "Criterios MINSAL 2024 con lista explícita de terapias no recomendadas y comparador internacional.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.bronchiolitis_pathway",
+      "path_node_id": "src/core/domain/bronchiolitis-pathway",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/bronchiolitis-pathway",
+        "slot_paths": {
+          "contract": "src/core/domain/bronchiolitis-pathway/schema.json",
+          "manifest": "src/core/domain/bronchiolitis-pathway/manifest.json",
+          "implementation": "src/core/domain/bronchiolitis-pathway/main.js",
+          "tests": "src/core/domain/bronchiolitis-pathway/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/bronchiolitis-pathway/main.js",
+        "src/core/domain/bronchiolitis-pathway/schema.json",
+        "src/core/domain/bronchiolitis-pathway/manifest.json",
+        "src/core/domain/bronchiolitis-pathway/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/bronchiolitis-pathway/main.js",
+          "src/core/domain/bronchiolitis-pathway/schema.json",
+          "src/core/domain/bronchiolitis-pathway/manifest.json",
+          "src/core/domain/bronchiolitis-pathway/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.bronchiolitis_pathway",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/bronchiolitis-pathway/main.js",
+          "src/core/domain/bronchiolitis-pathway/schema.json",
+          "src/core/domain/bronchiolitis-pathway/manifest.json",
+          "src/core/domain/bronchiolitis-pathway/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Criterios de derivación y hospitalización completos",
+        "Reevaluación tras medidas generales",
+        "Lista de no recomendados",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 6,
+      "task_key": "CORE-06",
+      "task_name": "SBO: hospitalización abreviada (GES 2013)",
+      "description": "Máquina de estados inicial → 1ª hora → 2ª hora con regla de subir un grado por riesgo.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.sbo_pathway",
+      "path_node_id": "src/core/domain/sbo-pathway",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/sbo-pathway",
+        "slot_paths": {
+          "contract": "src/core/domain/sbo-pathway/schema.json",
+          "manifest": "src/core/domain/sbo-pathway/manifest.json",
+          "implementation": "src/core/domain/sbo-pathway/main.js",
+          "tests": "src/core/domain/sbo-pathway/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/sbo-pathway/main.js",
+        "src/core/domain/sbo-pathway/schema.json",
+        "src/core/domain/sbo-pathway/manifest.json",
+        "src/core/domain/sbo-pathway/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/sbo-pathway/main.js",
+          "src/core/domain/sbo-pathway/schema.json",
+          "src/core/domain/sbo-pathway/manifest.json",
+          "src/core/domain/sbo-pathway/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.sbo_pathway",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/sbo-pathway/main.js",
+          "src/core/domain/sbo-pathway/schema.json",
+          "src/core/domain/sbo-pathway/manifest.json",
+          "src/core/domain/sbo-pathway/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Todas las ramas 1ª/2ª hora probadas",
+        "Cronograma 5 dosis c/10 min",
+        "Fármacos marcados como indicación médica",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 7,
+      "task_key": "CORE-07",
+      "task_name": "Selector de técnicas de desobstrucción",
+      "description": "Indicaciones restrictivas y técnicas contraindicadas con certeza Cochrane por familia de técnicas.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.airway_clearance",
+      "path_node_id": "src/core/domain/airway-clearance",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/airway-clearance",
+        "slot_paths": {
+          "contract": "src/core/domain/airway-clearance/schema.json",
+          "manifest": "src/core/domain/airway-clearance/manifest.json",
+          "implementation": "src/core/domain/airway-clearance/main.js",
+          "tests": "src/core/domain/airway-clearance/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/airway-clearance/main.js",
+        "src/core/domain/airway-clearance/schema.json",
+        "src/core/domain/airway-clearance/manifest.json",
+        "src/core/domain/airway-clearance/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/airway-clearance/main.js",
+          "src/core/domain/airway-clearance/schema.json",
+          "src/core/domain/airway-clearance/manifest.json",
+          "src/core/domain/airway-clearance/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.airway_clearance",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/airway-clearance/main.js",
+          "src/core/domain/airway-clearance/schema.json",
+          "src/core/domain/airway-clearance/manifest.json",
+          "src/core/domain/airway-clearance/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Triage rojo → no ahora",
+        "Bronquiolitis leve ambulatoria → no indicada salvo atelectasia",
+        "Contraindicadas siempre listadas",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 8,
+      "task_key": "CORE-08",
+      "task_name": "Oxigenoterapia y escalamiento a CNAF",
+      "description": "Inicio de O2, objetivo de SpO2, elegibilidad, parámetros (2 L/kg/min) y respuesta a 2 h.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.oxygen_therapy",
+      "path_node_id": "src/core/domain/oxygen-therapy",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/oxygen-therapy",
+        "slot_paths": {
+          "contract": "src/core/domain/oxygen-therapy/schema.json",
+          "manifest": "src/core/domain/oxygen-therapy/manifest.json",
+          "implementation": "src/core/domain/oxygen-therapy/main.js",
+          "tests": "src/core/domain/oxygen-therapy/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/oxygen-therapy/main.js",
+        "src/core/domain/oxygen-therapy/schema.json",
+        "src/core/domain/oxygen-therapy/manifest.json",
+        "src/core/domain/oxygen-therapy/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/oxygen-therapy/main.js",
+          "src/core/domain/oxygen-therapy/schema.json",
+          "src/core/domain/oxygen-therapy/manifest.json",
+          "src/core/domain/oxygen-therapy/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.oxygen_therapy",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/oxygen-therapy/main.js",
+          "src/core/domain/oxygen-therapy/schema.json",
+          "src/core/domain/oxygen-therapy/manifest.json",
+          "src/core/domain/oxygen-therapy/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Contraindicaciones de CNAF",
+        "Cálculo de flujo por peso",
+        "Criterios de respuesta Tal/FC/FR",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 9,
+      "task_key": "CORE-09",
+      "task_name": "Alta y educación a cuidadores",
+      "description": "Criterios de alta desde urgencia y hospital; signos de alarma para cuidadores.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.discharge",
+      "path_node_id": "src/core/domain/discharge",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/discharge",
+        "slot_paths": {
+          "contract": "src/core/domain/discharge/schema.json",
+          "manifest": "src/core/domain/discharge/manifest.json",
+          "implementation": "src/core/domain/discharge/main.js",
+          "tests": "src/core/domain/discharge/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/discharge/main.js",
+        "src/core/domain/discharge/schema.json",
+        "src/core/domain/discharge/manifest.json",
+        "src/core/domain/discharge/tests/unit.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/discharge/main.js",
+          "src/core/domain/discharge/schema.json",
+          "src/core/domain/discharge/manifest.json",
+          "src/core/domain/discharge/tests/unit.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.discharge",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/discharge/main.js",
+          "src/core/domain/discharge/schema.json",
+          "src/core/domain/discharge/manifest.json",
+          "src/core/domain/discharge/tests/unit.json"
+        ],
+        "success_signal": "Todos los casos de tests/unit.json pasan y las salidas cumplen schema.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Horas sin O2 según edad",
+        "Educación obligatoria",
+        "Signos de alarma NICE",
+        "Cero importaciones (dominio puro)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 10,
+      "task_key": "CORE-10",
+      "task_name": "Puerto de almacenamiento (solo preferencias)",
+      "description": "Contrato schema-only de get/set/remove/keys restringido a claves pref.* (sin datos de pacientes).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "Core Ports",
+      "target_unit": "ports.storage_port",
+      "path_node_id": "src/core/ports/storage-port",
+      "unit_bindings": {
+        "unit_path": "src/core/ports/storage-port",
+        "slot_paths": {
+          "contract": "src/core/ports/storage-port/schema.json",
+          "manifest": "src/core/ports/storage-port/manifest.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-1",
+        "port"
+      ],
+      "related_paths": [
+        "src/core/ports/storage-port"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/ports/storage-port"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/validate-registry.mjs",
+          "node tools/run-tests.mjs --unit infra.web_storage_adapter"
+        ],
+        "expected_outputs": [],
+        "success_signal": "El adaptador cumple el contrato del puerto (prueba de contrato)",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Sin main.js",
+        "Patrón de clave pref.* declarado"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 11,
+      "task_key": "CORE-11",
+      "task_name": "Verificación de centiles de FC 6 m-6 a con fuentes múltiples",
+      "description": "Resuelto: los 63 valores de FC (y 63 de FR) coinciden con la Web Table 5/4 del apéndice alojado por la autora (susz.me.uk) y con 5 reproducciones independientes (EM Cases, pulmtools, PMC9355312, protocolos NCT04237792/NCT02751931). Se agregaron conjuntos alternativos O'Leary 2015 (urgencia) y Bonafide 2013 (hospitalizados). Ver claims VS-01/VS-02.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.vital_signs",
+      "path_node_id": "src/core/domain/vital-signs",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/vital-signs",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence",
+        "verification"
+      ],
+      "related_paths": [
+        "src/core/domain/vital-signs/main.js",
+        "src/core/domain/vital-signs/claims.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/vital-signs/main.js",
+          "src/core/domain/vital-signs/claims.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.vital_signs",
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/vital-signs/main.js",
+          "src/core/domain/vital-signs/claims.json"
+        ],
+        "success_signal": "VS-01/VS-02 con fuente author-appendix y tests de tablas completas",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "126 valores cotejados",
+        "Fuentes alternativas registradas",
+        "verified = todas las columnas"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 12,
+      "task_key": "CORE-12",
+      "task_name": "Resolver umbral SpO2/FiO2 de CNAF con estándar internacional",
+      "description": "Resuelto sin depender de MINSAL: ninguna guía internacional usa S/F como criterio; en bronquiolitis discrimina pobremente (Santos 2024, AUC 0,64). La respuesta/falla de CNAF ahora sigue PREDICT 2025 (descenso de FR/FC/PEWS en 4-5 h) y los criterios de falla del ensayo PARIS (≥ 3 de 4, FiO2 ≥ 40%, verificados en el protocolo). S/F se muestra solo informativa. Claims O2-08/09/10.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.oxygen_therapy",
+      "path_node_id": "src/core/domain/oxygen-therapy",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/oxygen-therapy",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "hfnc",
+        "international"
+      ],
+      "related_paths": [
+        "src/core/domain/oxygen-therapy/main.js",
+        "src/core/domain/oxygen-therapy/claims.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/oxygen-therapy/main.js",
+          "src/core/domain/oxygen-therapy/claims.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.oxygen_therapy",
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/oxygen-therapy/main.js",
+          "src/core/domain/oxygen-therapy/claims.json"
+        ],
+        "success_signal": "Tests de respuesta/falla y S/F informativo pasan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Sin regla S/F",
+        "Falla PARIS implementada",
+        "Respuesta PREDICT implementada"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 8,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 13,
+      "task_key": "CORE-13",
+      "task_name": "Reemplazar URL de la orientación MINSAL 2024 por la URL oficial minsal.cl",
+      "description": "La cita usa una copia alojada en uchile.cl. Búsqueda del 2026-12-03 no encontró la URL en minsal.cl/diprece.minsal.cl; debe apuntar al repositorio oficial cuando se ubique (o solicitarla al Departamento de Enfermedades Transmisibles).",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-11",
+      "due_date": "2026-12-11",
+      "priority": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Very Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.evidence",
+      "path_node_id": "src/core/domain/evidence",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/evidence",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence"
+      ],
+      "related_paths": [
+        "src/core/domain/evidence"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/evidence"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-evidence.mjs",
+          "npm run bibliography"
+        ],
+        "expected_outputs": [],
+        "success_signal": "URL oficial en la cita y BIBLIOGRAPHY.md regenerado",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "URL oficial verificada",
+        "docs/BIBLIOGRAPHY.md regenerado"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "Búsqueda realizada: solo existe la copia de uchile.cl; el MINSAL declara el documento en revisión jurídica."
+        },
+        "PDF original de noviembre 2024 localizado en DIPRECE. Cita MINSAL-2024-BQL y bibliografía Vancouver actualizadas."
+      ],
+      "how_to_complete": "Revisar https://diprece.minsal.cl/garantias-explicitas-en-salud-auge-o-ges/infeccion-respiratoria-aguda-ira-de-manejo-ambulatorio-en-personas-menores-de-5-anos/ ; cuando aparezca el PDF oficial, cambiar url en MINSAL-2024-BQL (src/core/domain/evidence/main.js), ejecutar npm run verify y cerrar la tarea.",
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 14,
+      "task_key": "CORE-14",
+      "task_name": "Sistema de vigencia: niveles de estabilidad y fechas de revisión por afirmación",
+      "description": "Cada afirmación lleva stability (immutable 60 m · stable 36 m · guideline 12 m · emerging 6 m · local 12 m · design 24 m), last_reviewed, next_due y disparadores (p. ej. informe GINA anual). check-claims hace fallar verify si una afirmación vence. Calendario en docs/evidence/REVIEW-SCHEDULE.md.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.evidence",
+      "path_node_id": "src/core/domain/evidence",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/evidence",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence",
+        "maintenance"
+      ],
+      "related_paths": [
+        "src/core/domain/evidence/claims-policy.json",
+        "docs/evidence/REVIEW-SCHEDULE.md",
+        "tools/check-claims.mjs"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/evidence/claims-policy.json",
+          "docs/evidence/REVIEW-SCHEDULE.md",
+          "tools/check-claims.mjs"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs",
+          "node tools/check-claims.mjs --today=2027-06-10"
+        ],
+        "expected_outputs": [
+          "src/core/domain/evidence/claims-policy.json",
+          "docs/evidence/REVIEW-SCHEDULE.md",
+          "tools/check-claims.mjs"
+        ],
+        "success_signal": "Hoy pasa; con fecha futura falla por revisión vencida",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Política de niveles",
+        "Fecha de vencimiento calculada y validada",
+        "Puerta en verify"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 15,
+      "task_key": "CORE-15",
+      "task_name": "Re-basar algoritmos en el estándar internacional (MINSAL solo comparador)",
+      "description": "Bronquiolitis (NICE 2021 / PREDICT 2025 / AAP), oxígeno y CNAF (NICE, PREDICT R12/R14, PARIS), kinesiterapia (NICE, PREDICT R15-16, HAS, Cochrane), sibilancias ≤ 5 años (GINA 2025), alta (PREDICT R7, NICE, GINA). Cada resultado muestra el comparador MINSAL/GES.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 10,
+      "actual_hours": 10,
+      "complexity": "High",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/core/domain",
+      "unit_bindings": {
+        "unit_path": "src/core/domain",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "international",
+        "algorithm"
+      ],
+      "related_paths": [
+        "src/core/domain/bronchiolitis-pathway/main.js",
+        "src/core/domain/oxygen-therapy/main.js",
+        "src/core/domain/airway-clearance/main.js",
+        "src/core/domain/sbo-pathway/main.js",
+        "src/core/domain/discharge/main.js"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/bronchiolitis-pathway/main.js",
+          "src/core/domain/oxygen-therapy/main.js",
+          "src/core/domain/airway-clearance/main.js",
+          "src/core/domain/sbo-pathway/main.js",
+          "src/core/domain/discharge/main.js"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/bronchiolitis-pathway/main.js",
+          "src/core/domain/oxygen-therapy/main.js",
+          "src/core/domain/airway-clearance/main.js",
+          "src/core/domain/sbo-pathway/main.js",
+          "src/core/domain/discharge/main.js"
+        ],
+        "success_signal": "170 casos de contrato pasan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Fuente primaria internacional en cada regla de decisión",
+        "Comparador local visible"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 5,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 6,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 7,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 8,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 9,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 16,
+      "task_key": "CORE-16",
+      "task_name": "Registro de afirmaciones clínicas (claims.json por unidad) validado contra fuentes",
+      "description": "57 afirmaciones con sección, valor exacto, fuentes con rol/localizador/nivel de verificación/concordancia, tests y marcador @claim en el código. Índice: docs/evidence/claims-index.json.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 8,
+      "actual_hours": 8,
+      "complexity": "High",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/core/domain",
+      "unit_bindings": {
+        "unit_path": "src/core/domain",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence",
+        "traceability"
+      ],
+      "related_paths": [
+        "src/core/domain/evidence/claims.schema.json",
+        "docs/evidence/claims-index.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/evidence/claims.schema.json",
+          "docs/evidence/claims-index.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [
+          "src/core/domain/evidence/claims.schema.json",
+          "docs/evidence/claims-index.json"
+        ],
+        "success_signal": "57 afirmaciones trazables código↔fuente↔test",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Esquema validado",
+        "Marcadores bidireccionales",
+        "Tests existentes"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 14,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 15,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 17,
+      "task_key": "CORE-17",
+      "task_name": "Cotejar las afirmaciones con evidencia débil, parcial o en discrepancia",
+      "description": "Auditar la lista release_review del índice y documentar el respaldo directo, las discrepancias y las decisiones de implementación.",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/core/domain",
+      "unit_bindings": {
+        "unit_path": "src/core/domain",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence",
+        "verification"
+      ],
+      "related_paths": [
+        "src/core/domain",
+        "docs/VALIDACION-PRELIBERACION.md",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "docs/evidence/claims-index.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Afirmaciones pasan a validated con verification primary-text/guideline-text",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        },
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cada cifra cotejada con el PDF oficial",
+        "claims.json actualizado"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 16,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Encontradas las versiones oficiales de 2025 de GINA, incluida actualización de noviembre. Ver reports/evidence-refresh-2026-12-04.md. Se mantiene validación con advertencia para las pautas que requieren interpretación y revisión clínica.",
+        "El PDF de GINA 2025 ya está localizado. Queda el cotejo profesional de las afirmaciones y la resolución de diferencias de dosis, oxígeno y traslado. docs/VALIDACION-PRELIBERACION.md",
+        "Cotejo de fuentes registrado en reports/clinical-source-validation-2026-12-04.md.",
+        "Se incorporó evidencia directa para el CCI del Tal, la escala de saturación del Tal y el catálogo CIE-10. Las diferencias entre variantes de Tal se rastrean en ROOT-34.",
+        "Cotejadas directamente la tabla GES 2013 del Tal, las publicaciones de Dieckmann y Santos y la reevaluación de GINA. Quedan fuentes parciales o de alcance compuesto en release_review. La diferencia de nomenclatura completa del TEP consta como TRI-01.",
+        "Cotejo documental y pruebas: 86 afirmaciones clasificadas sin pendientes de respaldo. Vigencia institucional e ilustraciones se verifican en sus tareas."
+      ],
+      "needs_human": false,
+      "how_to_complete": "Priorizar guías, publicaciones y manuales originales con localizador exacto. Cambiar la afirmación cuando el alcance difiera. Buscar revisión profesional solo para las entradas que sigan sin respaldo suficiente."
+    },
+    {
+      "task_id": 18,
+      "task_key": "CORE-18",
+      "task_name": "Primera revisión programada de afirmaciones «emerging» (vence 2027-06-03)",
+      "description": "Revisión semestral: CNAF (O2-05…O2-10), certeza de técnicas kinésicas (ACL-05). Candidatos: ECA 2025 drenaje autógeno asistido vs ELPr (Clinics 2025); recomendaciones chilenas 2024 (Rev Chil Enferm Respir 2024;40(4)); estudios de predictores de falla de CNAF.",
+      "start_date": "2027-05-17",
+      "end_date": "2027-06-03",
+      "due_date": "2027-06-03",
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Lanzamiento",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/core/domain",
+      "unit_bindings": {
+        "unit_path": "src/core/domain",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence",
+        "maintenance"
+      ],
+      "related_paths": [
+        "src/core/domain"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "last_reviewed actualizado en todas las afirmaciones emerging",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/evidence-refresh-2026-12-04.md"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Búsqueda documentada",
+        "Cambios como cambios de contrato con tests"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 16,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Siete afirmaciones revisadas por fuente y ámbito. Próxima revisión 2027-06-04. Decisión de adopción de OMS queda en ROOT-25."
+      ],
+      "how_to_complete": "Repetir búsqueda (Cochrane, PubMed, PREDICT), actualizar claims.json y referencias, npm run claims:index && npm run verify.",
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 19,
+      "task_key": "CORE-19",
+      "task_name": "Guía por estado: diagnósticos diferenciales, exámenes/mediciones y tratamiento",
+      "description": "Inspirado en test-neurologico-vet (diferenciales + exámenes por localización). Nueva unidad core.clinical_guidance: para cada estado establecido por los algoritmos (bronquiolitis ambulatoria / con derivación / insuficiencia inminente; sibilancias leve / moderada-grave; hipoxemia en oxígeno) entrega diferenciales a considerar, exámenes y mediciones (rutinarios y no rutinarios), monitorización y tratamiento de soporte, cada ítem con @claim y fuente (NICE NG9, GINA 2025, PREDICT 2025).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.clinical_guidance",
+      "path_node_id": "src/core/domain/clinical-guidance",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/clinical-guidance",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "guidance"
+      ],
+      "related_paths": [
+        "src/core/domain/clinical-guidance"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/clinical-guidance"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.clinical_guidance",
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos pasan; claims trazables",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cero imports",
+        "Cada ítem con fuente y @claim",
+        "Tests de cada estado"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "Unidad implementada con tests y claims; falta integración en servicio/UI y npm run verify."
+        },
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 20,
+      "task_key": "CORE-20",
+      "task_name": "Catálogo de signos y pruebas de identificación de estados (con ids de imagen)",
+      "description": "Nueva unidad core.clinical_signs: cómo evaluar cada signo que define un estado (TEP, retracción, sibilancias, cianosis, aleteo/quejido, apnea, oximetría, hidratación, signos de gravedad GINA): técnica, hallazgo normal, hallazgo alterado, algoritmos que lo usan e ids de imágenes ilustrativas (test/resultado).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.clinical_signs",
+      "path_node_id": "src/core/domain/clinical-signs",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/clinical-signs",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "signs"
+      ],
+      "related_paths": [
+        "src/core/domain/clinical-signs"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/clinical-signs"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.clinical_signs",
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos pasan; claims trazables",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "Unidad implementada con tests y claims; falta integración en servicio/UI y npm run verify."
+        },
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 21,
+      "task_key": "CORE-21",
+      "task_name": "Modelo de informe de atención con variables oficiales (DS 41/2012, NT 231, IG Urgencia MINSAL) y datos faltantes",
+      "description": "Nueva unidad core.encounter_report: catálogo de variables oficiales del registro clínico de la atención (identificación del paciente art. 6 a), ficha y prestador b), registro de la atención c) incluida categorización, signos vitales, diagnóstico CIE-10, procedimientos y destino; decisiones del paciente d)); arma el informe y lista los datos obligatorios faltantes. Sin persistencia.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.encounter_report",
+      "path_node_id": "src/core/domain/encounter-report",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/encounter-report",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-0",
+        "domain",
+        "report"
+      ],
+      "related_paths": [
+        "src/core/domain/encounter-report"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/encounter-report"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.encounter_report",
+          "node tools/check-claims.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos pasan; claims trazables",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "Unidad implementada con tests y claims; falta integración en servicio/UI y npm run verify."
+        },
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 22,
+      "task_key": "CORE-22",
+      "task_name": "Registrar fuentes normativas y de clasificación en la bibliografía",
+      "description": "Agregar al registro bibliográfico: Decreto 41/2012 (reglamento de fichas clínicas), Norma Técnica 231 Estándares de Información en Salud (2023), Guía de implementación FHIR Atención de Urgencia (MINSAL) y CIE-10 OMS 2019. Nuevos tipos de evidencia: norma/reglamento y estándar/clasificación.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 0.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.evidence",
+      "path_node_id": "src/core/domain/evidence",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/evidence",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "evidence"
+      ],
+      "related_paths": [
+        "src/core/domain/evidence"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/evidence"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-evidence.mjs",
+          "node tools/run-tests.mjs --unit core.evidence"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Evidencia íntegra",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "Unidad implementada con tests y claims; falta integración en servicio/UI y npm run verify."
+        },
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 23,
+      "task_key": "CORE-24",
+      "task_name": "Oxígeno en sibilancias mostraba notas exclusivas de bronquiolitis (BIDS, comparador MINSAL 2024)",
+      "description": "Hallazgo durante el desarrollo (escenario e2e D): oxygenPlan agregaba siempre la nota del ECA BIDS y el comparador MINSAL 2024 de bronquiolitis, también con condition=sibilancias (GINA). Además el resultado no declaraba su condición, por lo que la guía por estado no podía distinguirla. Corrección: oxygenPlan devuelve condition y las dos notas solo se agregan en bronquiolitis; stateFor no asigna guía de bronquiolitis al oxígeno en sibilancias.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.5,
+      "actual_hours": 0.5,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.oxygen_therapy",
+      "path_node_id": "src/core/domain/oxygen-therapy",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/oxygen-therapy",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "bug",
+        "found-during-development"
+      ],
+      "related_paths": [
+        "src/core/domain/oxygen-therapy"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/oxygen-therapy"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit core.oxygen_therapy",
+          "node tools/run-tests.mjs --unit core.clinical_guidance"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Caso «sibilancias SpO2 93 inicia O2» sin notas de bronquiolitis",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 24,
+      "task_key": "CORE-23",
+      "task_name": "Confirmar con la institución y el texto íntegro de la NT 231 las variables del informe",
+      "description": "Las variables del art. 6 del DS 41/2012 están verificadas en el texto oficial, pero: (1) los dominios de sexo y previsión, (2) las listas de procedimientos y destinos, (3) si el informe debe incluir variables propias del DAU (medio de llegada, procedencia, hora de egreso) y (4) la vigencia de la guía FHIR de urgencia (borrador) requieren confirmación institucional. Claims REP-01 y REP-03 quedan validated-with-caveat.",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-23",
+      "due_date": "2026-12-23",
+      "priority": "High",
+      "status": "In Progress",
+      "progress_percentage": 20,
+      "estimated_hours": 2,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "core.encounter_report",
+      "path_node_id": "src/core/domain/encounter-report",
+      "unit_bindings": {
+        "unit_path": "src/core/domain/encounter-report",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/core/domain/encounter-report",
+        "docs/VALIDACION-PRELIBERACION.md",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "docs/evidence/claims-index.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/encounter-report"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs",
+          "node tools/run-tests.mjs --unit core.encounter_report"
+        ],
+        "expected_outputs": [],
+        "success_signal": "REP-01/REP-03 pasan a validated; listas ajustadas"
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        },
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        },
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 21,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Encontrado el portal oficial de NT 231 y el Manual de Registro de Atenciones Diarias de Urgencia de DEIS. La institución debe confirmar los dominios y la forma de integración.",
+        "Preparada la revisión de un informe con datos ficticios contra NT 231 y el registro local. docs/VALIDACION-PRELIBERACION.md",
+        "Cotejo de fuentes registrado en reports/clinical-source-validation-2026-12-04.md."
+      ],
+      "needs_human": true,
+      "help_needed": "Unidad de calidad / registros clínicos de la institución y el texto íntegro de la NT 231 publicado en minsal.cl.",
+      "how_to_complete": "Revisar con la institución las secciones de src/core/domain/encounter-report/main.js (PATIENT, CARE); ajustar choices y tests; actualizar REP-01/03 en claims.json; npm run claims:index && npm run verify."
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "optional_fields": [
+    "project.description",
+    "project.budget",
+    "project.budget_spent",
+    "project.stakeholders",
+    "project.tags",
+    "project.milestones",
+    "project.sprints",
+    "project.risks",
+    "project.change_log",
+    "project.closure",
+    "project_structure",
+    "unit_registry",
+    "tasks[].description",
+    "tasks[].acceptance_criteria",
+    "tasks[].category_name",
+    "tasks[].subcategory_name",
+    "tasks[].target_unit",
+    "tasks[].path_node_id",
+    "tasks[].unit_bindings",
+    "tasks[].sprint_name",
+    "tasks[].complexity",
+    "tasks[].blocker_reason",
+    "tasks[].estimated_hours",
+    "tasks[].actual_hours",
+    "tasks[].is_critical_path",
+    "tasks[].tags",
+    "tasks[].related_paths",
+    "tasks[].execution_context",
+    "tasks[].verification",
+    "tasks[].assigned_workers",
+    "tasks[].reviewer",
+    "tasks[].dependencies",
+    "tasks[].subtasks",
+    "tasks[].attachments",
+    "tasks[].links",
+    "tasks[].comments",
+    "categories",
+    "workers",
+    "tasks[].task_key",
+    "tasks[].child_graph",
+    "tasks[].needs_human",
+    "tasks[].help_needed",
+    "tasks[].how_to_complete",
+    "tasks[].verification.evidence",
+    "parent_link",
+    "definition_of_done"
+  ],
+  "navigation": {
+    "rootModule": "src/core/node.tasks.json",
+    "modules": [
+      {
+        "path": "src/core/node.tasks.json",
+        "label": "Core",
+        "name": "Anillo core: algoritmos de dominio y puertos",
+        "taskIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    ]
+  },
+  "parent_link": {
+    "graph": "node.tasks.json",
+    "task_id": 3,
+    "note": "Al cerrar todas las tareas de este subgrafo, marcar la tarea padre como Done (lo verifica tools/check-task-graph.mjs)."
+  }
+}

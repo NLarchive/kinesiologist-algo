@@ -1,0 +1,84 @@
+{
+  "version": "1.1.0",
+  "updated": "2026-12-04",
+  "evidence_hierarchy": [
+    "1. Guías internacionales con metodología GRADE/AGREE (NICE, PREDICT/Australasia, AAP, GINA, HAS)",
+    "2. Revisiones sistemáticas Cochrane",
+    "3. Ensayos clínicos aleatorizados",
+    "4. Estudios de validación de instrumentos y observacionales",
+    "5. Documentos nacionales (MINSAL/GES): solo comparador local, nunca regla principal"
+  ],
+  "stability_tiers": {
+    "immutable": {
+      "interval_months": 60,
+      "meaning": "Dato publicado fijo (tabla de un estudio, definición original de un instrumento, aritmética). Solo cambia por fe de erratas o retractación."
+    },
+    "stable": {
+      "interval_months": 36,
+      "meaning": "Instrumento validado o revisión sistemática de valores normales; cambia solo con nuevas validaciones mayores."
+    },
+    "guideline": {
+      "interval_months": 12,
+      "meaning": "Umbral o recomendación de guía clínica (NICE, PREDICT, AAP, GINA). Revisar anualmente y ante cada actualización de la guía."
+    },
+    "emerging": {
+      "interval_months": 6,
+      "meaning": "Área con investigación activa o evidencia de certeza baja (CNAF, predictores de falla, técnicas kinésicas). Revisar semestralmente."
+    },
+    "local": {
+      "interval_months": 12,
+      "meaning": "Comparador nacional (MINSAL/GES). Revisar cada año antes de la Campaña de Invierno (abril)."
+    },
+    "design": {
+      "interval_months": 24,
+      "meaning": "Decisión de implementación (niveles de color, compuertas, conversiones). Revisar con cambios de producto o retroalimentación clínica."
+    }
+  },
+  "verification_levels": {
+    "guideline-text": "Se leyó el texto de recomendaciones de la guía (página oficial o PMC)",
+    "author-appendix": "Se leyó el apéndice/tabla publicado por los autores",
+    "full-text-summary": "Se leyó el documento completo mediante lectura asistida y resumen (requiere confirmación humana del número exacto)",
+    "primary-text": "Se leyó el texto primario (artículo o protocolo) con citas literales",
+    "abstract": "Solo se verificó el resumen (abstract)",
+    "secondary": "Verificado a través de una reproducción secundaria independiente"
+  },
+  "source_roles": {
+    "primary": "Fundamenta la regla implementada",
+    "supporting": "Concuerda y refuerza",
+    "comparator": "Regla distinta mostrada como comparación",
+    "alternative": "Conjunto de datos alternativo válido",
+    "corroboration": "Reproducción que confirma el dato"
+  },
+  "rules": [
+    "Cada regla clínica del código lleva un marcador @claim <ID> y una entrada en el claims.json de su unidad.",
+    "Cada afirmación enlaza por lo menos una fuente primaria y un caso de prueba salvo las excepciones del validador. En cada cotejo nuevo, conservar localizador exacto, fecha, nivel de lectura, ámbito, concordancia y nota que resuma el hallazgo para cada fuente.",
+    "Para dosificación, oxígeno y traslado, contrastar primero el texto oficial de la guía aplicable; añadir estudios originales, revisiones sistemáticas o consensos de sociedades científicas cuando aporten corroboración o aclaren diferencias de ámbito.",
+    "Si la implementación discrepa, registrar validation.status = discrepancy y una fuente divergente con nota. La preliberación requiere resolver la discrepancia.",
+    "Una afirmación vencida (hoy > next_due) hace fallar npm run verify hasta que se revise.",
+    "Cambiar un umbral = actualizar claims.json, tests de borde, last_reviewed, y dejar clinical_review en pending.",
+    "Una afirmación clínica claramente respaldada por texto directo, concordante y aplicable de una fuente registrada puede cerrar por evidencia documental. Los estudios se aplican a los resultados y poblaciones que evalúan. Las normas oficiales se aplican a datos normativos.",
+    "Una afirmación parcial o de respaldo débil se completa con una fuente directa concordante o una revisión profesional identificada. Las discrepancias sin resolver y los cambios solicitados bloquean el cierre.",
+    "Las decisiones de implementación explícitas se registran por separado y conservan las referencias a su contexto.",
+    "La descripción original de un instrumento o método sustenta su definición y componentes; las afirmaciones de rendimiento requieren estudios de validación."
+  ],
+  "documentary_review": {
+    "verification": [
+      "guideline-text",
+      "primary-text",
+      "author-appendix"
+    ],
+    "reference_types": [
+      "guideline-national",
+      "guideline-international",
+      "systematic-review",
+      "rct",
+      "validation-study",
+      "observational",
+      "medical-textbook",
+      "university-course",
+      "regulation",
+      "standard",
+      "clinical-method"
+    ]
+  }
+}

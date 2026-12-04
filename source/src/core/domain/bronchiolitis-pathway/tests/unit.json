@@ -1,0 +1,613 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "umbral 92% en < 6 semanas",
+      "fn": "saturationThreshold",
+      "args": [
+        {
+          "under6Weeks": true,
+          "comorbidity": false
+        }
+      ],
+      "expect": 92
+    },
+    {
+      "name": "umbral 92% con comorbilidad",
+      "fn": "saturationThreshold",
+      "args": [
+        {
+          "under6Weeks": false,
+          "comorbidity": true
+        }
+      ],
+      "expect": 92
+    },
+    {
+      "name": "umbral 90% ≥ 6 semanas sin comorbilidad",
+      "fn": "saturationThreshold",
+      "args": [
+        {
+          "under6Weeks": false,
+          "comorbidity": false
+        }
+      ],
+      "expect": 90
+    },
+    {
+      "name": "edad en semanas desde meses",
+      "fn": "ageInWeeks",
+      "args": [
+        {
+          "ageMonths": 1
+        }
+      ],
+      "expect": 4.348571428571429
+    },
+    {
+      "name": "5 meses SpO2 96 hospital → domicilio",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 5,
+          "spo2": 96
+        }
+      ],
+      "expect": {
+        "disposition": "alta_domicilio",
+        "saturationThreshold": 90,
+        "oxygen": {
+          "indicated": false
+        }
+      }
+    },
+    {
+      "name": "5 meses SpO2 91 hospital → domicilio (≥ 90)",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 5,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "disposition": "alta_domicilio"
+      }
+    },
+    {
+      "name": "5 meses SpO2 89 hospital → hospitalizar + O2",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 5,
+          "spo2": 89
+        }
+      ],
+      "expect": {
+        "disposition": "hospitalizar",
+        "oxygen": {
+          "indicated": true
+        }
+      }
+    },
+    {
+      "name": "4 semanas SpO2 91 → hospitalizar (umbral 92)",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 1,
+          "ageWeeks": 4,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "disposition": "hospitalizar",
+        "under6Weeks": true,
+        "saturationThreshold": 92
+      }
+    },
+    {
+      "name": "comorbilidad SpO2 91 → hospitalizar",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 8,
+          "spo2": 91,
+          "comorbidity": true
+        }
+      ],
+      "expect": {
+        "disposition": "hospitalizar",
+        "saturationThreshold": 92
+      }
+    },
+    {
+      "name": "apnea → hospitalizar",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 8,
+          "spo2": 97,
+          "apnea": true
+        }
+      ],
+      "expect": {
+        "disposition": "hospitalizar"
+      }
+    },
+    {
+      "name": "ingesta 75% → hospitalizar",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 8,
+          "spo2": 97,
+          "fluidIntakePct": 75
+        }
+      ],
+      "expect": {
+        "disposition": "hospitalizar"
+      }
+    },
+    {
+      "name": "ingesta 80% → domicilio",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 8,
+          "spo2": 97,
+          "fluidIntakePct": 80
+        }
+      ],
+      "expect": {
+        "disposition": "alta_domicilio"
+      }
+    },
+    {
+      "name": "FR 71 → hospitalizar (dificultad grave)",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 8,
+          "spo2": 97,
+          "rr": 71
+        }
+      ],
+      "expect": {
+        "disposition": "hospitalizar"
+      }
+    },
+    {
+      "name": "agotamiento → escalar",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 3,
+          "spo2": 93,
+          "exhaustion": true
+        }
+      ],
+      "expect": {
+        "disposition": "escalar_alta_complejidad",
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "con O2 y SpO2 88 → escalar",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 88,
+          "onOxygen": true
+        }
+      ],
+      "expect": {
+        "disposition": "escalar_alta_complejidad"
+      }
+    },
+    {
+      "name": "FiO2 55% → gas capilar",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 95,
+          "onOxygen": true,
+          "fio2": 55,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "SAPU apnea → derivación emergencia",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "ageMonths": 4,
+          "spo2": 96,
+          "apnea": true
+        }
+      ],
+      "expect": {
+        "disposition": "derivacion_emergencia"
+      }
+    },
+    {
+      "name": "SAPU cianosis central → derivación emergencia",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "ageMonths": 4,
+          "spo2": 96,
+          "centralCyanosis": true
+        }
+      ],
+      "expect": {
+        "disposition": "derivacion_emergencia"
+      }
+    },
+    {
+      "name": "SAPU FR 62 → considerar derivación",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "ageMonths": 4,
+          "spo2": 96,
+          "rr": 62
+        }
+      ],
+      "expect": {
+        "disposition": "considerar_derivacion",
+        "considerReferralReasons": [
+          "FR > 60"
+        ]
+      }
+    },
+    {
+      "name": "SAPU SpO2 91 → considerar derivación",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "ageMonths": 4,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "disposition": "considerar_derivacion"
+      }
+    },
+    {
+      "name": "SAPU sin criterios → domicilio",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "ageMonths": 4,
+          "spo2": 96
+        }
+      ],
+      "expect": {
+        "disposition": "alta_domicilio"
+      }
+    },
+    {
+      "name": "comparador MINSAL difiere (SpO2 92)",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 6,
+          "spo2": 92,
+          "firstObstructiveEpisode": true
+        }
+      ],
+      "expect": {
+        "disposition": "alta_domicilio",
+        "localComparator": {
+          "result": "hospitalizar"
+        }
+      }
+    },
+    {
+      "name": "SpO2 inválida",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 120
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "setting inválido",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "casa",
+          "ageMonths": 4,
+          "spo2": 96
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "FiO2 alta sin deterioro grave",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 95,
+          "onOxygen": true,
+          "fio2": 55
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      }
+    },
+    {
+      "name": "FiO2 de 50% con deterioro grave",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 95,
+          "onOxygen": true,
+          "fio2": 50,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      }
+    },
+    {
+      "name": "FiO2 superior a 50% con deterioro grave",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 95,
+          "onOxygen": true,
+          "fio2": 50.1,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "FiO2 indicada sin oxigenoterapia activa",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 95,
+          "fio2": 55,
+          "severeWorseningDistress": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": false
+      }
+    },
+    {
+      "name": "Sospecha de insuficiencia sin lectura de FiO2",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "setting": "hospital",
+          "ageMonths": 4,
+          "spo2": 95,
+          "suspectedRespiratoryFailure": true
+        }
+      ],
+      "expect": {
+        "capillaryBloodGas": true
+      }
+    },
+    {
+      "name": "Edad en meses sin semanas confirmadas usa 92%",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 1.5,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "saturationThreshold": 92
+      }
+    },
+    {
+      "name": "Seis semanas confirmadas usa 90%",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 1.5,
+          "ageWeeks": 6,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "saturationThreshold": 90
+      }
+    },
+    {
+      "name": "Oxígeno activo no se rotula como aire ambiente en APS",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 5,
+          "spo2": 91,
+          "onOxygen": true,
+          "setting": "aps_sapu"
+        }
+      ],
+      "expect": {
+        "considerReferralReasons": []
+      }
+    },
+    {
+      "name": "APS ingesta 75% requiere valorar riesgo",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 5,
+          "spo2": 96,
+          "fluidIntakePct": 75,
+          "setting": "aps_sapu"
+        }
+      ],
+      "expect": {
+        "disposition": "considerar_derivacion",
+        "considerReferralReasons": [
+          "Ingesta de 50 a 75% de lo habitual: valorar factores de riesgo y juicio clínico"
+        ]
+      }
+    },
+    {
+      "name": "MINSAL: Tal inicial no sustituye Tal posterior IRA",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 6,
+          "spo2": 96,
+          "firstObstructiveEpisode": true,
+          "talLatest": 6
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "sin_criterio_registrado"
+        }
+      }
+    },
+    {
+      "name": "MINSAL: Tal 6 después de medidas IRA",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 6,
+          "spo2": 96,
+          "firstObstructiveEpisode": true,
+          "talAfterIRA": 6
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "hospitalizar"
+        }
+      }
+    },
+    {
+      "name": "MINSAL: Dificultad respiratoria con SpO2 normal",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 6,
+          "spo2": 96,
+          "firstObstructiveEpisode": true,
+          "respiratoryDistress": true
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "hospitalizar"
+        }
+      }
+    },
+    {
+      "name": "MINSAL: Riesgo social por dificultad de acceso",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 6,
+          "spo2": 96,
+          "firstObstructiveEpisode": true,
+          "socialConcerns": true
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "hospitalizar"
+        }
+      }
+    },
+    {
+      "name": "MINSAL: Mala tolerancia oral",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 6,
+          "spo2": 96,
+          "firstObstructiveEpisode": true,
+          "poorOralTolerance": true
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "hospitalizar"
+        }
+      }
+    },
+    {
+      "name": "MINSAL: Episodio no confirmado",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 6,
+          "spo2": 96
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "confirmar_primer_episodio"
+        }
+      }
+    },
+    {
+      "name": "MINSAL: Desde 12 meses queda fuera del comparador",
+      "fn": "bronchiolitisDisposition",
+      "args": [
+        {
+          "ageMonths": 12,
+          "spo2": 96,
+          "firstObstructiveEpisode": true
+        }
+      ],
+      "expect": {
+        "localComparator": {
+          "result": "fuera_de_ambito"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "VitalSignsContract",
+  "type": "object",
+  "functions": {
+    "ageBand": {
+      "input": [
+        {
+          "type": "number",
+          "minimum": 0
+        }
+      ],
+      "output": {
+        "enum": [
+          "0-3m",
+          "3-6m",
+          "6-9m",
+          "9-12m",
+          "12-18m",
+          "18-24m",
+          "2-3a",
+          "3-4a",
+          "4-6a"
+        ]
+      }
+    },
+    "classifyVitals": {
+      "input": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "rr": {
+              "type": "number"
+            },
+            "hr": {
+              "type": "number"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "band",
+          "flags",
+          "level"
+        ],
+        "properties": {
+          "band": {
+            "type": "string"
+          },
+          "flags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "level": {
+            "enum": [
+              "rojo",
+              "amarillo",
+              "verde"
+            ]
+          },
+          "rr": {
+            "type": "object",
+            "required": [
+              "value",
+              "centile"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "centile": {
+                "enum": [
+                  "<p1",
+                  "p1-p10",
+                  "p10-p90",
+                  "p90-p99",
+                  ">p99"
+                ]
+              }
+            }
+          },
+          "hr": {
+            "type": "object",
+            "required": [
+              "value",
+              "centile"
+            ],
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "centile": {
+                "enum": [
+                  "<p1",
+                  "p1-p10",
+                  "p10-p90",
+                  "p90-p99",
+                  ">p99"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "referenceFor": {
+      "input": [
+        {
+          "type": "number"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "band",
+          "rr",
+          "hr",
+          "verified"
+        ]
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT",
+          "OUT_OF_RANGE"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

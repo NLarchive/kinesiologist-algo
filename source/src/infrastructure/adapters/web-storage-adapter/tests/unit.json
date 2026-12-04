@@ -1,0 +1,48 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "ida y vuelta de preferencia",
+      "fn": "contractRoundTrip",
+      "args": [
+        "pref.theme",
+        "dark"
+      ],
+      "expect": {
+        "read": "dark",
+        "keys": [
+          "pref.theme"
+        ],
+        "afterRemove": null,
+        "backend": "custom"
+      }
+    },
+    {
+      "name": "rechaza datos de paciente",
+      "fn": "contractRoundTrip",
+      "args": [
+        "patient.name",
+        "x"
+      ],
+      "expect_error": "INVALID_KEY"
+    },
+    {
+      "name": "rechaza valor largo",
+      "fn": "contractRoundTrip",
+      "args": [
+        "pref.note",
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "expect_error": "INVALID_VALUE"
+    }
+  ],
+  "port_contract": {
+    "port": "src/core/ports/storage-port/schema.json",
+    "factory": "createWebStorageAdapter",
+    "factory_args": [
+      {
+        "storage": "$memoryStorage"
+      }
+    ]
+  }
+}

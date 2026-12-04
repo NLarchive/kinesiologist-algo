@@ -1,0 +1,15 @@
+{
+  "id": "core.encounter_report",
+  "name": "Encounter report with official Chilean record variables",
+  "version": "1.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Informe de atención con las variables mínimas de la ficha clínica (DS 41/2012 art. 6), estructura de la atención de urgencia (NT 231, IG MINSAL), diagnóstico CIE-10, hallazgos y guía por estado; lista de datos obligatorios faltantes. Puro: sin persistencia.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": ["CITATIONS", "ICD10", "SECTIONS", "isValidRun", "reportTemplate", "prefillFromResults", "buildReport", "reportToText"],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": ["DECRETO-41-2012", "MINSAL-NT231-2023", "MINSAL-FHIR-URG-2026", "WHO-ICD10-2019"]
+}

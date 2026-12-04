@@ -1,0 +1,21 @@
+{
+  "id": "gateway.kine_cli",
+  "name": "Kinesiology CLI",
+  "version": "1.0.0",
+  "type": "gateway",
+  "layer": "gateway/cli",
+  "description": "Interfaz de línea de comandos para auditoría y verificación de algoritmos.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "run"
+  ],
+  "relations": [
+    {
+      "kind": "delegate",
+      "ref": "app.assessment_service"
+    }
+  ],
+  "lifecycle": "stable"
+}

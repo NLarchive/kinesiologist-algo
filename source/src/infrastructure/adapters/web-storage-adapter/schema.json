@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WebStorageAdapterContract",
+  "type": "object",
+  "functions": {
+    "createWebStorageAdapter": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object"
+      }
+    },
+    "contractRoundTrip": {
+      "input": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "read",
+          "keys",
+          "afterRemove",
+          "backend"
+        ],
+        "properties": {
+          "read": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "afterRemove": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_KEY",
+          "INVALID_VALUE"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  },
+  "implements": "ports.storage_port"
+}

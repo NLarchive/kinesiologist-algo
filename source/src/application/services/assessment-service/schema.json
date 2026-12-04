@@ -1,0 +1,967 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AssessmentServiceContract",
+  "type": "object",
+  "functions": {
+    "viewTriage": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewTal": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewBronchiolitis": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewSbo": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewClearance": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewOxygen": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewHfnc": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewHfncResponse": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewDischarge": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewVitals": {
+      "input": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "viewTalCompare": {
+      "input": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "kind",
+          "badge",
+          "headline",
+          "details",
+          "actions",
+          "cautions",
+          "citations"
+        ],
+        "properties": {
+          "badge": {
+            "type": "object",
+            "required": [
+              "level",
+              "label"
+            ],
+            "properties": {
+              "level": {
+                "enum": [
+                  "rojo",
+                  "amarillo",
+                  "verde",
+                  "info"
+                ]
+              }
+            }
+          },
+          "headline": {
+            "type": "string",
+            "minLength": 3
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cautions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "citation",
+                "typeLabel"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "bibliography": {
+      "input": [],
+      "output": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "n",
+            "id",
+            "citation",
+            "typeLabel",
+            "usedBy"
+          ]
+        }
+      }
+    },
+    "buildEncounterSummary": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "preferencesRoundTrip": {
+      "input": [
+        {
+          "type": "object"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "saved",
+          "read",
+          "fallback"
+        ]
+      }
+    },
+    "guidanceView": {
+      "input": [
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "state",
+          "title",
+          "differentials",
+          "exams",
+          "monitoring",
+          "treatment",
+          "avoid",
+          "citations",
+          "claims"
+        ],
+        "properties": {
+          "citations": {
+            "type": "array",
+            "minItems": 1
+          },
+          "differentials": {
+            "type": "array",
+            "minItems": 1
+          },
+          "exams": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "viewReport": {
+      "input": [
+        {
+          "type": "object",
+          "properties": {
+            "values": {
+              "type": "object"
+            },
+            "views": {
+              "type": "object"
+            },
+            "generatedAt": {
+              "type": "string"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "title",
+          "sections",
+          "findings",
+          "guidance",
+          "missing",
+          "completeness",
+          "complete",
+          "text",
+          "disclaimer",
+          "citations"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 100
+          },
+          "citations": {
+            "type": "array",
+            "minItems": 4
+          }
+        }
+      }
+    },
+    "reportPrefill": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "properties": {
+          "fr": { "type": "number" },
+          "fc": { "type": "number" },
+          "tal": { "type": "number" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT",
+          "OUT_OF_RANGE",
+          "UNEXPECTED"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

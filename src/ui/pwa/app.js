@@ -340,7 +340,8 @@ function home() {
         h('a', { class: 'tile alt', href: '#/informe' }, h('span', { class: 'ico' }, '🧾'), h('span', { class: 'name' }, 'Informe de atención')),
         h('a', { class: 'tile alt', href: '#/guia-signos' }, h('span', { class: 'ico' }, '🔎'), h('span', { class: 'name' }, 'Guía de signos')),
         h('a', { class: 'tile alt', href: '#/bibliografia' }, h('span', { class: 'ico' }, '📚'), h('span', { class: 'name' }, 'Bibliografía')),
-        h('a', { class: 'tile alt', href: '#/acerca' }, h('span', { class: 'ico' }, 'ℹ️'), h('span', { class: 'name' }, 'Acerca / ajustes'))))];
+        h('a', { class: 'tile alt', href: '#/acerca' }, h('span', { class: 'ico' }, 'ℹ️'), h('span', { class: 'name' }, 'Acerca / ajustes'))),
+      h('p', { class: 'small muted' }, 'Un proyecto de ', h('a', { href: 'https://nlarchive.cl/' }, 'NLarchive SpA')))];
 }
 
 function algorithmPage(p) {
@@ -419,6 +420,11 @@ function aboutPage() {
         h('li', {}, 'La escala de Tal modificada tiene baja confiabilidad interobservador en población chilena: reevaluar con el mismo evaluador.'),
         h('li', {}, 'Privacidad: no se almacenan datos de pacientes; solo la preferencia de tema.'),
         h('li', {}, 'Funciona sin conexión una vez instalada (agregar a pantalla de inicio).'))),
+    h('section', { class: 'card' }, h('h2', {}, 'Autoría y licencia'),
+      h('p', {}, 'Autor: Nicolás Iván Larenas Bustamante.'),
+      h('p', {}, 'Copyright 2026 ', h('a', { href: 'https://nlarchive.cl/' }, 'NLarchive SpA'), '.'),
+      h('p', {}, h('a', { href: 'https://github.com/NLarchive/kinesiologist-algo/blob/main/LICENSE' }, 'Apache License 2.0'),
+        ' · ', h('a', { href: 'https://github.com/NLarchive/kinesiologist-algo' }, 'Código en GitHub'))),
     h('p', { class: 'small muted' }, `Versión ${APP_VERSION}`))];
 }
 

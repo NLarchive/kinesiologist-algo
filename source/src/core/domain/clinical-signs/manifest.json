@@ -1,0 +1,37 @@
+{
+  "id": "core.clinical_signs",
+  "name": "Bedside signs/tests that identify each state (with image ids)",
+  "version": "1.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Catálogo de signos y pruebas de cabecera usados por los algoritmos: técnica, hallazgo normal, hallazgo alterado, rutas que lo usan e ids de imágenes (prueba/resultado) registradas en src/ui/pwa/images/images.json.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "GROUPS",
+    "SIGNS",
+    "getSign",
+    "signsForRoute",
+    "listSigns",
+    "imageIds"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "DIECKMANN-2010",
+    "HORECZKO-2013",
+    "TAL-1983",
+    "GOLAN-TRIPTO-2018",
+    "NICE-NG9",
+    "GINA-2025",
+    "PREDICT-2025",
+    "FLEMING-2011",
+    "WHO-POCKET-2013",
+    "OPEN-RN-SKILLS",
+    "MINSAL-2013-GES-IRA",
+    "MINSAL-2024-BQL",
+    "GINA-2026"
+  ]
+}

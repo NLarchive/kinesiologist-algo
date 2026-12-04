@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PwaUiContract",
+  "type": "object",
+  "routes": {
+    "algorithms": [
+      "triage",
+      "signos",
+      "tal",
+      "bronquiolitis",
+      "sbo",
+      "desobstruccion",
+      "oxigeno",
+      "alta"
+    ],
+    "static": [
+      "",
+      "cuidadores",
+      "bibliografia",
+      "resumen",
+      "acerca",
+      "informe",
+      "guia-signos"
+    ]
+  },
+  "page_spec": {
+    "type": "object",
+    "required": [
+      "route",
+      "title",
+      "short",
+      "icon",
+      "step",
+      "intro",
+      "sections"
+    ],
+    "properties": {
+      "route": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "step": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 9
+      },
+      "sections": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "required": [
+            "title",
+            "fields",
+            "sample"
+          ],
+          "properties": {
+            "fields": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "signs": {
+                    "type": "array",
+                    "items": { "type": "string" },
+                    "uniqueItems": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "view_contract": "app.assessment_service view model (badge, headline, details, actions, cautions, citations)",
+  "privacy": "Ningún dato clínico ni del paciente se persiste; solo pref.theme vía ports.storage_port. Borradores, resultados y datos del informe viven en memoria y se borran al cerrar o con «Borrar sesión».",
+  "images": {
+    "registry": "src/ui/pwa/images/images.json",
+    "required": [
+      "id",
+      "signId",
+      "kind",
+      "title",
+      "alt",
+      "prompt",
+      "path",
+      "status"
+    ],
+    "status": [
+      "pending",
+      "ready"
+    ]
+  }
+}

@@ -1,0 +1,725 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.oxygen_therapy",
+  "file": "src/core/domain/oxygen-therapy/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "O2-01",
+      "section": "Oxígeno › umbral bronquiolitis",
+      "statement": "Iniciar O2 con SpO2 persistente < 90% (≥ 6 semanas) o < 92% (< 6 semanas o condición de base).",
+      "type": "threshold",
+      "value": {
+        "default": 90,
+        "under6weeks_or_comorbidity": 92
+      },
+      "code": {
+        "marker": "@claim O2-01",
+        "symbol": "oxygenThreshold"
+      },
+      "tests": [
+        "core.oxygen_therapy#umbral bronquiolitis ≥ 6 sem",
+        "core.oxygen_therapy#umbral bronquiolitis 5 semanas",
+        "core.oxygen_therapy#umbral bronquiolitis con comorbilidad",
+        "core.oxygen_therapy#SpO2 89 inicia O2",
+        "core.oxygen_therapy#SpO2 91 no inicia O2 (≥ 6 sem)"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9, recomendación 1.4.4",
+          "scope": "Bronquiolitis, oxígeno durante manejo hospitalario",
+          "agreement": "agrees",
+          "note": "Los dos umbrales persistentes dependen de edad y enfermedad de base. El objetivo de esta comparación es el inicio del oxígeno, no el umbral de derivación desde atención primaria.",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R12b",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "CUNNINGHAM-2015",
+          "role": "supporting",
+          "locator": "ECA BIDS",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "SpO2 ≤ 93%",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo documental directo del alcance, entorno y regla implementada con los localizadores y notas de sources.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "O2-02",
+      "section": "Oxígeno › sibilancias",
+      "statement": "En sibilancias agudas o exacerbación de asma hasta los 5 años, iniciar oxígeno con SpO2 < 92% estando despierto y mantener SpO2 ≥ 92% con oxígeno.",
+      "type": "threshold",
+      "value": {
+        "start_lt": 92,
+        "target_ge": 92
+      },
+      "code": {
+        "marker": "@claim O2-02",
+        "symbol": "oxygenThreshold"
+      },
+      "tests": [
+        "core.oxygen_therapy#sibilancias SpO2 93 no inicia O2",
+        "core.oxygen_therapy#umbral sibilancias GINA 2026",
+        "core.oxygen_therapy#Sibilancias 91 despierto",
+        "core.oxygen_therapy#Sibilancias 92 despierto",
+        "core.oxygen_therapy#Sibilancias 91 dormido",
+        "core.oxygen_therapy#Sibilancias 92 ya recibe oxígeno"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-4; What's new 2025",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-4, 12-5 y 12-7, pp. 220–221 y 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "El 94% pertenece a la caracterización de presentación leve en aire ambiente. La lógica separa inicio despierto de la titulación con suplemento.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-4 p. 206",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "agrees",
+          "note": "La edición anterior respalda el objetivo implementado de ≥94%, que quedó superado en GINA 2026.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Treatment, Oxygen",
+          "scope": "Urgencia pediátrica",
+          "agreement": "partial",
+          "note": "Coincide en tratar con prioridad la hipoxemia por debajo del 92%; usa su propio rango objetivo.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Texto oficial y comprobación de la regla en los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Cambió en 2025: revisar en cada informe GINA anual."
+    },
+    {
+      "id": "O2-03",
+      "section": "Oxígeno › trabajo respiratorio",
+      "statement": "En bronquiolitis, el trabajo respiratorio aumentado aislado sin hipoxemia no indica oxígeno.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim O2-03",
+        "symbol": "oxygenPlan"
+      },
+      "tests": [
+        "core.oxygen_therapy#trabajo respiratorio solo no indica O2",
+        "core.oxygen_therapy#Sibilancias fuera del ámbito de PREDICT y gasometría NG9",
+        "core.oxygen_therapy#Bronquiolitis con trabajo aumentado sin hipoxemia"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R12a (i)–(iii)",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "La condición bronquiolitis delimita el mensaje. La guía indica tratar la hipoxemia y no usar oxígeno por el trabajo respiratorio aislado.",
+          "checked": "2026-12-04",
+          "locator_url": "https://predict.org.au/bronchiolitis-guideline/respiratory-support/"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "O2 ante dificultad respiratoria",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto oficial con la implementación y los casos de frontera.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "O2-04",
+      "section": "Oxígeno › gas capilar",
+      "statement": "En bronquiolitis, considerar gas capilar ante sospecha de insuficiencia respiratoria inminente o deterioro respiratorio grave con requerimiento de FiO2 > 50%.",
+      "type": "threshold",
+      "value": {
+        "fio2_gt": 50
+      },
+      "code": {
+        "marker": "@claim O2-04",
+        "symbol": "oxygenPlan"
+      },
+      "tests": [
+        "core.oxygen_therapy#FiO2 60% gas capilar",
+        "core.oxygen_therapy#FiO2 alta sin deterioro grave",
+        "core.oxygen_therapy#FiO2 de 50% con deterioro grave",
+        "core.oxygen_therapy#FiO2 superior a 50% con deterioro grave",
+        "core.oxygen_therapy#FiO2 indicada sin oxigenoterapia activa",
+        "core.oxygen_therapy#Sospecha de insuficiencia sin lectura de FiO2",
+        "core.oxygen_therapy#Sibilancias fuera del ámbito de PREDICT y gasometría NG9"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 1.4.10; signos de 1.1.10",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "La recomendación 1.4.10 contempla dos indicaciones independientes. En deterioro grave requiere FiO2 > 50%; el texto de fundamento se refiere a requerimiento de oxígeno, no al ajuste del equipo en forma aislada.",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto oficial con la implementación y los casos de frontera.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "O2-05",
+      "section": "CNAF › escalar en vez de CNAF",
+      "statement": "El cribado de CNAF distingue contraindicaciones de inicio, valoración especializada previa y deterioro que requiere escalamiento inmediato. Los hallazgos de emergencia tienen prioridad. Los límites e indicaciones de seguimiento dependen del protocolo asistencial.",
+      "type": "contraindication",
+      "value": null,
+      "code": {
+        "marker": "@claim O2-05",
+        "symbol": "HFNC_SAFETY"
+      },
+      "tests": [
+        "core.oxygen_therapy#insuficiencia inminente → escalar",
+        "core.oxygen_therapy#CNAF contraindicada por neumotórax significativo",
+        "core.oxygen_therapy#CNAF requiere revisión por malformación craneofacial",
+        "core.oxygen_therapy#CNAF escalamiento prevalece sobre revisión"
+      ],
+      "sources": [
+        {
+          "ref": "CHQ-NHF-2025",
+          "role": "primary",
+          "locator": "Secciones 4, 5, 13 y 15, pp. 4–5 y 10–11",
+          "locator_url": "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0016/180214/gdl-70025.pdf#page=4",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Seguridad y escalamiento de CNAF pediátrica en el protocolo de Queensland",
+          "note": "Las contraindicaciones y consultas previas son distintas del escalamiento por deterioro clínico. Los parámetros de monitorización específicos del centro quedan fuera de este cribado."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9, §§1.1.10 y 1.4, insuficiencia inminente y CPAP",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "partial",
+          "note": "Respalda evaluar cuidados intensivos y considerar CPAP ante insuficiencia inminente; no enumera como universales todos los elementos de la lista de CNAF del producto.",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "Criterios de exclusión (malformación craneofacial)",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Contraindicaciones de CNAF",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nuevos ECA de CNAF en bronquiolitis"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "La lista combina NICE, exclusiones del ensayo y el comparador nacional; requiere revisión clínica."
+    },
+    {
+      "id": "O2-06",
+      "section": "CNAF › indicación",
+      "statement": "Considerar CNAF en hipoxémico que falla con bajo flujo o en enfermedad grave antes de CPAP; no de primera línea en moderada hipoxémica; no usar sin hipoxemia.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim O2-06",
+        "symbol": "hfncEligibility"
+      },
+      "tests": [
+        "core.oxygen_therapy#hipoxémico que falló bajo flujo → considerar CNAF",
+        "core.oxygen_therapy#grave → CNAF antes de CPAP",
+        "core.oxygen_therapy#moderada hipoxémica → bajo flujo primero",
+        "core.oxygen_therapy#sin hipoxemia → no CNAF"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R14(i)–(iv), tabla 1 y figura 3",
+          "scope": "Lactantes con bronquiolitis en urgencias, salas y cuidados intensivos",
+          "agreement": "agrees",
+          "note": "Distingue hipoxemia, fallo del bajo flujo y enfermedad grave. La indicación es condicional.",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "ECA: menos escalamiento fuera de UCI",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "KEPREOTES-2017",
+          "role": "supporting",
+          "locator": "ECA: CNAF como rescate",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "WHO-BQL-2026",
+          "role": "supporting",
+          "locator": "Cap. 6, §6.5, recomendación 2 y observaciones",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK622567/",
+          "scope": "Menores de 2 años hospitalizados con bronquiolitis aguda e hipoxemia",
+          "agreement": "partial",
+          "note": "La OMS sugiere CNAF en la población hospitalizada con certeza baja. Sus observaciones favorecen iniciar bajo flujo en la mayoría y escalar si persiste hipoxemia o dificultad grave. Su ámbito no es equivalente a toda la vía.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "PREDICT condicional"
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Nueva versión de la guía australasiana (PREDICT)",
+          "Nuevos ECA de CNAF en bronquiolitis"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo documental directo del alcance, entorno y regla implementada con los localizadores y notas de sources.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "O2-07",
+      "section": "CNAF › flujo",
+      "statement": "Flujo inicial 2 L/kg/min; FiO2 titulada al umbral de SpO2.",
+      "type": "formula",
+      "value": {
+        "l_per_kg_min": 2,
+        "max_lpm": 25
+      },
+      "code": {
+        "marker": "@claim O2-07",
+        "symbol": "hfncSettings"
+      },
+      "tests": [
+        "core.oxygen_therapy#CNAF 6.5 kg",
+        "core.oxygen_therapy#CNAF 15 kg tope 25 L/min"
+      ],
+      "sources": [
+        {
+          "ref": "PARIS-2015",
+          "role": "primary",
+          "locator": "Methods: «2L/kg/min (up to a maximum of 25 L/min)»",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "Métodos del ECA (vía comentario Breathe 2019 y ANZCTR)",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Nuevos ECA de CNAF en bronquiolitis"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "O2-08",
+      "section": "CNAF › respuesta",
+      "statement": "Respuesta = descenso de FR, FC o PEWS dentro de 4-5 h; escalar en cualquier momento ante dificultad grave.",
+      "type": "threshold",
+      "value": {
+        "window_hours": [
+          4,
+          5
+        ]
+      },
+      "code": {
+        "marker": "@claim O2-08",
+        "symbol": "hfncResponse"
+      },
+      "tests": [
+        "core.oxygen_therapy#mejora FR → mantener",
+        "core.oxygen_therapy#sin mejoría < 4 h → reevaluar",
+        "core.oxygen_therapy#sin mejoría ≥ 4 h → escalar",
+        "core.oxygen_therapy#dificultad grave → escalar ahora",
+        "core.oxygen_therapy#PEWS baja → mejora"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "Figura 3 (algoritmo de soporte respiratorio)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Tal ↓ ≥ 2 y FC/FR ↓ ≥ 20% a 2 h",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "O2-09",
+      "section": "CNAF › falla",
+      "statement": "Falla = ≥ 3 de 4: taquicardia persistente, taquipnea persistente, hipoxemia persistente (FiO2 ≥ 40%), revisión médica gatillada por escala de alerta.",
+      "type": "threshold",
+      "value": {
+        "min_criteria": 3,
+        "fio2_ge": 40
+      },
+      "code": {
+        "marker": "@claim O2-09",
+        "symbol": "hfncResponse"
+      },
+      "tests": [
+        "core.oxygen_therapy#3 de 4 criterios Franklin → falla"
+      ],
+      "sources": [
+        {
+          "ref": "PARIS-2015",
+          "role": "primary",
+          "locator": "Methods: 4 criterios de falla, «FiO2 ≥ 40 % to maintain SpO2 ≥ 92 % (or ≥94 %)»",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "Resultado primario (resumen)",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Nuevos ECA de CNAF en bronquiolitis"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "En el ensayo la falla además requería necesidad de escalar tratamiento o nivel de atención."
+    },
+    {
+      "id": "O2-10",
+      "section": "CNAF › razón SpO2/FiO2",
+      "statement": "La razón SpO2/FiO2 se muestra como dato informativo. En la cohorte de Santos de lactantes con bronquiolitis tratados con CNAF, la discriminación de intubación a 12 h fue baja (AUC 0,64).",
+      "type": "comparator",
+      "value": {
+        "decision_rule": null
+      },
+      "code": {
+        "marker": "@claim O2-10",
+        "symbol": "hfncResponse"
+      },
+      "tests": [
+        "core.oxygen_therapy#S/F informativo"
+      ],
+      "sources": [
+        {
+          "ref": "SANTOS-2024",
+          "role": "primary",
+          "locator": "Tabla 4 y Resultados, análisis a las 12 h",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://doi.org/10.1371/journal.pone.0309523.t004",
+          "scope": "Lactantes con bronquiolitis tratados con CNAF, resultado de intubación y horizonte de 12 h",
+          "note": "AUC 0,64, IC95% 0,48–0,74 a las 12 h. Es el resultado de la cohorte, sin convertir el punto de corte exploratorio en regla clínica."
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "S/F < 195",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Dirección ambigua en el documento."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nuevos estudios de predictores de falla de CNAF"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo directo del artículo original y la afirmación mostrada.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

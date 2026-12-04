@@ -1,0 +1,35 @@
+{
+  "id": "ui.pwa",
+  "name": "Offline PWA",
+  "version": "1.0.0",
+  "type": "unit",
+  "layer": "ui",
+  "description": "PWA offline (serie de páginas de algoritmos) para kinesiólogos de urgencia pediátrica; tema oscuro, insignias por color.",
+  "entry": "app.js",
+  "contracts": "schema.json",
+  "tests": "tests/ui.json",
+  "exports": [
+    "render",
+    "APP_VERSION"
+  ],
+  "relations": [
+    {
+      "kind": "depends_on",
+      "ref": "app.assessment_service"
+    },
+    {
+      "kind": "composition_root_injects",
+      "ref": "infra.web_storage_adapter"
+    }
+  ],
+  "lifecycle": "active_development",
+  "assets": [
+    "index.html",
+    "styles.css",
+    "pages.js",
+    "composition-root.js",
+    "sw.js",
+    "manifest.webmanifest",
+    "icons/"
+  ]
+}

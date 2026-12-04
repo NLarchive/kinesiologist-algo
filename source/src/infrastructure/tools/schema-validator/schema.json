@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SchemaValidatorContract",
+  "type": "object",
+  "functions": {
+    "validate": {
+      "input": [
+        {
+          "type": [
+            "object",
+            "boolean"
+          ]
+        },
+        {}
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "valid",
+          "errors"
+        ],
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "assertValid": {
+      "input": [
+        {
+          "type": "object"
+        },
+        {},
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "const": true
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "CONTRACT_VIOLATION"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

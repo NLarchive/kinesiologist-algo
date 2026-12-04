@@ -1,0 +1,1802 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "Subgrafo ring 3 (UI): PWA offline con páginas de algoritmos.",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ]
+  },
+  "project": {
+    "name": "Anillo UI: PWA serie de páginas",
+    "parent_project": "Kine Urgencia Lactantes — algoritmos basados en evidencia",
+    "start_date": "2026-12-03",
+    "end_date": "2027-03-31",
+    "status": "In Progress",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "project_manager": {
+      "name": "Dueño/a del proyecto (por designar)",
+      "email": ""
+    }
+  },
+  "tasks": [
+    {
+      "task_id": 1,
+      "task_key": "UI-01",
+      "task_name": "Shell de la app: router hash, tema oscuro/claro, sistema visual",
+      "description": "Mobile-first, alto contraste, insignias rojo/amarillo/verde, objetivos táctiles ≥ 48 px.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-3",
+        "ui"
+      ],
+      "related_paths": [
+        "src/ui/pwa/index.html",
+        "src/ui/pwa/styles.css",
+        "src/ui/pwa/app.js"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/index.html",
+          "src/ui/pwa/styles.css",
+          "src/ui/pwa/app.js"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [
+          "src/ui/pwa/index.html",
+          "src/ui/pwa/styles.css",
+          "src/ui/pwa/app.js"
+        ],
+        "success_signal": "Todas las rutas renderizan sin errores de consola (navegador headless)",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Sin innerHTML/eval",
+        "Tema persistido vía puerto"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 2,
+      "task_key": "UI-02",
+      "task_name": "Serie de 8 páginas de algoritmos (especificaciones declarativas)",
+      "description": "Triage, signos vitales, Tal, bronquiolitis, SBO, desobstrucción, oxígeno/CNAF, alta. Resultado en vivo con evidencia desplegable.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 4,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "algorithms"
+      ],
+      "related_paths": [
+        "src/ui/pwa/pages.js"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/pages.js"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [
+          "src/ui/pwa/pages.js"
+        ],
+        "success_signal": "Cada muestra de sección calcula vía el servicio real",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Campos condicionales (showIf)",
+        "Errores de contrato mostrados al usuario"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 3,
+      "task_key": "UI-03",
+      "task_name": "Temporizador de hospitalización abreviada",
+      "description": "5 dosis c/10 min + reevaluación a los 60 min, con vibración.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "sbo"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Página SBO renderiza el temporizador",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Se limpia al cambiar de ruta"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 4,
+      "task_key": "UI-04",
+      "task_name": "Hoja imprimible para cuidadores",
+      "description": "Signos de alarma y cuidados en lenguaje simple, imprimible/PDF.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "education"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Ruta #/cuidadores renderiza",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Estilos de impresión"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 5,
+      "task_key": "UI-05",
+      "task_name": "Bibliografía, resumen del encuentro y ajustes",
+      "description": "Bibliografía filtrable por algoritmo; resumen copiable (solo en memoria); tema.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1.5,
+      "actual_hours": 1.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Rutas renderizan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Resumen no se persiste"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 6,
+      "task_key": "UI-06",
+      "task_name": "PWA offline: service worker, manifest, íconos",
+      "description": "Precache de todos los módulos del navegador; íconos 192/512/maskable.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1.5,
+      "actual_hours": 1.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "pwa",
+        "offline"
+      ],
+      "related_paths": [
+        "src/ui/pwa/sw.js",
+        "src/ui/pwa/manifest.webmanifest",
+        "src/ui/pwa/icons/"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/sw.js",
+          "src/ui/pwa/manifest.webmanifest",
+          "src/ui/pwa/icons/"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [
+          "src/ui/pwa/sw.js",
+          "src/ui/pwa/manifest.webmanifest",
+          "src/ui/pwa/icons/"
+        ],
+        "success_signal": "Todo módulo del navegador está precacheado y existe",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cache versionado",
+        "Fallback offline"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 7,
+      "task_key": "UI-07",
+      "task_name": "Prueba de humo en navegador headless",
+      "description": "Playwright opcional: recorre todas las rutas y completa el formulario Tal (detectó y permitió corregir un bug de renderizado de campos).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "testing"
+      ],
+      "related_paths": [
+        "tools/ui-smoke.mjs"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "tools/ui-smoke.mjs"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "UI_SMOKE_BROWSER=1 node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [
+          "tools/ui-smoke.mjs"
+        ],
+        "success_signal": "19/19 verificaciones UI con navegador",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Falla si hay errores de consola"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 8,
+      "task_key": "UI-08",
+      "task_name": "Código QR de la hoja para cuidadores",
+      "description": "Generar QR que apunte a la URL pública de #/cuidadores para entregar a las familias. Depende del despliegue (tarea raíz #14).",
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-15",
+      "due_date": "2027-01-15",
+      "priority": "Medium",
+      "status": "Not Started",
+      "progress_percentage": 0,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Lanzamiento",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "education"
+      ],
+      "related_paths": [
+        "src/ui/pwa",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "QR visible e imprimible en #/cuidadores"
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "QR generado sin dependencias externas en runtime",
+        "Apunta a URL HTTPS definitiva"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 4,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 14,
+          "type": "FS",
+          "lag_days": 0,
+          "graph": "node.tasks.json"
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Preparado el procedimiento de impresión y prueba del QR tras disponer de la URL final. docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "needs_human": true,
+      "help_needed": "Se necesita la URL definitiva de despliegue (tarea raíz #14).",
+      "how_to_complete": "Con la URL decidida, generar el QR como SVG estático en build (sin librería en runtime) e insertarlo en la hoja."
+    },
+    {
+      "task_id": 9,
+      "task_key": "UI-09",
+      "task_name": "Auditoría de accesibilidad en dispositivos reales",
+      "description": "Contraste WCAG AA, lectores de pantalla (TalkBack/VoiceOver), uso con guantes y en penumbra.",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "Medium",
+      "status": "In Progress",
+      "progress_percentage": 45,
+      "estimated_hours": 3,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "a11y"
+      ],
+      "related_paths": [
+        "src/ui/pwa",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Informe de accesibilidad sin hallazgos críticos"
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        },
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        }
+      ],
+      "acceptance_criteria": [
+        "Contraste AA en ambos temas",
+        "Navegable con lector de pantalla"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Auditoría Chromium/axe en 320, 768 y 1440 px completada; se corrigieron los dos hallazgos iniciales. Faltan dispositivos reales, TalkBack/VoiceOver y condiciones de uso de urgencia.",
+        "Preparado el recorrido para TalkBack, VoiceOver, ambos temas y condiciones de urgencia. docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "needs_human": true,
+      "help_needed": "Prueba en teléfonos reales del equipo (Android/iOS) y en el entorno de urgencia.",
+      "how_to_complete": "Ejecutar Lighthouse/axe en el sitio desplegado, probar con TalkBack/VoiceOver, registrar hallazgos como nuevas tareas UI-1x."
+    },
+    {
+      "task_id": 10,
+      "task_key": "UI-10",
+      "task_name": "Validación de lenguaje de la hoja con cuidadores",
+      "description": "Comprobar comprensión (alfabetización en salud) de los signos de alarma con familias reales.",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-23",
+      "due_date": "2026-12-23",
+      "priority": "Medium",
+      "status": "Not Started",
+      "progress_percentage": 0,
+      "estimated_hours": 2,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "education",
+        "health-literacy"
+      ],
+      "related_paths": [
+        "src/ui/pwa",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "≥ 80% de cuidadores identifican correctamente los signos de alarma"
+      },
+      "assigned_workers": [
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        }
+      ],
+      "acceptance_criteria": [
+        "Texto ajustado según retroalimentación"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 4,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Preparado el protocolo de comprensión y registro anónimo. Falta autorización y evaluación con cuidadores. docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "needs_human": true,
+      "help_needed": "Aplicación con cuidadores en el servicio (requiere personal clínico y, según institución, autorización).",
+      "how_to_complete": "Entrevista breve (teach-back) a 10-15 cuidadores; ajustar CAREGIVER_RED_FLAGS y la hoja; re-ejecutar npm run verify."
+    },
+    {
+      "task_id": 11,
+      "task_key": "UI-11",
+      "task_name": "UI adaptada a las vías internacionales",
+      "description": "Bronquiolitis por contexto (APS/SAPU vs hospital), página de sibilancias GINA, indicación/respuesta/falla de CNAF, alta por contexto y temporizador 3 dosis c/20 min.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 3,
+      "actual_hours": 3,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "international"
+      ],
+      "related_paths": [
+        "src/ui/pwa/pages.js",
+        "src/ui/pwa/app.js"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/pages.js",
+          "src/ui/pwa/app.js"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "UI_SMOKE_BROWSER=1 node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [
+          "src/ui/pwa/pages.js",
+          "src/ui/pwa/app.js"
+        ],
+        "success_signal": "19/19 verificaciones UI con navegador",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Muestras de cada sección calculan vía servicio"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 12,
+      "task_key": "UI-12",
+      "task_name": "Mostrar en la UI la vigencia y el estado de cada afirmación",
+      "description": "Panel «Afirmaciones y vigencia» en cada resultado: ID, sección, última/próxima revisión, nivel de estabilidad y estado de revisión clínica. Datos desde src/core/domain/evidence/claims-index.js (generado y verificado por check-claims).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ui",
+        "evidence"
+      ],
+      "related_paths": [
+        "src/ui/pwa/app.js",
+        "src/core/domain/evidence/claims-index.js"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/app.js",
+          "src/core/domain/evidence/claims-index.js"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs",
+          "UI_SMOKE_BROWSER=1 node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [
+          "src/ui/pwa/app.js",
+          "src/core/domain/evidence/claims-index.js"
+        ],
+        "success_signal": "Índice JS sincronizado con claims.json; UI sin errores",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Módulo generado precacheado",
+        "check-claims falla si está desactualizado"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 11,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 13,
+      "task_key": "UI-13",
+      "task_name": "Mostrar la guía por estado junto a cada resultado",
+      "description": "Cada tarjeta de resultado con estado establecido (bronquiolitis, SBO, oxígeno/CNAF) muestra «Próximos pasos»: diferenciales, exámenes/mediciones y tratamiento con fuentes; se incluye en resumen e informe.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 1.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-3",
+        "ui"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Muestras calculan guía vía servicio",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 14,
+      "task_key": "UI-14",
+      "task_name": "Guía de signos con imágenes (registro JSON de imágenes con título, alt y prompt)",
+      "description": "Bloque «Cómo evaluar» en cada campo ligado a un signo y página de atlas #/guia-signos. Registro src/ui/pwa/images/images.json: cada imagen con id, título, alt, prompt de generación, ruta y estado (pending/ready). Mientras esté pending se muestra un marcador con el texto alternativo.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-3",
+        "ui",
+        "images"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Todo signo tiene imágenes registradas; imágenes ready existen y se precachean",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 15,
+      "task_key": "UI-15",
+      "task_name": "Informe de atención imprimible con variables oficiales y datos faltantes",
+      "description": "Página #/informe: formulario en memoria (nunca persistido) con las variables oficiales, incorpora las evaluaciones de la sesión y su guía por estado, lista de datos obligatorios faltantes, copiar e imprimir/PDF.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-3",
+        "ui",
+        "report"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Muestra del informe calcula vía servicio; sin almacenamiento de datos del paciente",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 16,
+      "task_key": "UI-18",
+      "task_name": "Impresión ilegible en tema oscuro (hoja para cuidadores e informe)",
+      "description": "Hallazgo durante la prueba en navegador: @media print ponía texto negro y fondo de página blanco, pero las tarjetas (.card) conservaban el fondo oscuro de --surface, dejando texto negro sobre azul oscuro al imprimir o guardar PDF en tema oscuro (tema por defecto). Afectaba también a la hoja para cuidadores existente. Corrección: en impresión se fuerza la paleta clara redefiniendo las variables CSS.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 0.3,
+      "actual_hours": 0.3,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [
+        "bug",
+        "found-during-development",
+        "print"
+      ],
+      "related_paths": [
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Captura en modo print: fondo blanco y texto negro",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "npm run verify: 8/8 puertas pasan (233 casos de contrato, 22 verificaciones UI, 77 afirmaciones). Prueba en navegador ejecutada en copia aislada con Chrome headless: todas las rutas sin errores de consola; guía, signos e informe verificados con capturas."
+        }
+      ]
+    },
+    {
+      "task_id": 17,
+      "task_key": "UI-16",
+      "task_name": "Generar las 28 ilustraciones de signos a partir de images.json",
+      "description": "Se produjeron y registraron 28 borradores reemplazables. Las escenas proceden de ImageGen y los cuadros de datos y comparaciones son programáticos.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa/images",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa/images",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/ui/pwa/images"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/images"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "28/28 imágenes con status ready y archivo existente",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        },
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 14,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "28 WebP de 1536×1024, cada uno ≤200 KB. Chromium verificó que todos se decodifican sin conexión. La aprobación clínica continúa en UI-17."
+      ],
+      "needs_human": false,
+      "help_needed": "",
+      "how_to_complete": "Por cada entrada: generar con prompt → exportar WebP 1536x1024 ≤ 200 KB en path → status: ready → npm run test:ui (falla si falta el archivo o hay archivos sin registrar). Subir CACHE en sw.js."
+    },
+    {
+      "task_id": 18,
+      "task_key": "UI-17",
+      "task_name": "Revisión clínica de las ilustraciones",
+      "description": "Un kinesiólogo/a pediátrico/a revisa que cada ilustración muestre correctamente la técnica y el hallazgo (anatomía del lactante, grados de retracción, cianosis, etc.) y marca clinicalReview: approved en images.json.",
+      "start_date": "2026-12-14",
+      "end_date": "2026-12-23",
+      "due_date": "2026-12-23",
+      "priority": "High",
+      "status": "Not Started",
+      "progress_percentage": 0,
+      "estimated_hours": 2,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "ui.pwa",
+      "path_node_id": "src/ui/pwa/images",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa/images",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/ui/pwa/images",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa/images"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "28/28 con clinicalReview approved"
+      },
+      "assigned_workers": [
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 17,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Preparado el cotejo de las 28 figuras. Su aprobación es comprobada por la puerta de preliberación. docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "needs_human": true,
+      "help_needed": "Profesional clínico habilitado.",
+      "how_to_complete": "Abrir #/guia-signos, revisar cada figura contra la técnica descrita; corregir prompt y regenerar si es necesario; marcar clinicalReview."
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "optional_fields": [
+    "project.description",
+    "project.budget",
+    "project.budget_spent",
+    "project.stakeholders",
+    "project.tags",
+    "project.milestones",
+    "project.sprints",
+    "project.risks",
+    "project.change_log",
+    "project.closure",
+    "project_structure",
+    "unit_registry",
+    "tasks[].description",
+    "tasks[].acceptance_criteria",
+    "tasks[].category_name",
+    "tasks[].subcategory_name",
+    "tasks[].target_unit",
+    "tasks[].path_node_id",
+    "tasks[].unit_bindings",
+    "tasks[].sprint_name",
+    "tasks[].complexity",
+    "tasks[].blocker_reason",
+    "tasks[].estimated_hours",
+    "tasks[].actual_hours",
+    "tasks[].is_critical_path",
+    "tasks[].tags",
+    "tasks[].related_paths",
+    "tasks[].execution_context",
+    "tasks[].verification",
+    "tasks[].assigned_workers",
+    "tasks[].reviewer",
+    "tasks[].dependencies",
+    "tasks[].subtasks",
+    "tasks[].attachments",
+    "tasks[].links",
+    "tasks[].comments",
+    "categories",
+    "workers",
+    "tasks[].task_key",
+    "tasks[].child_graph",
+    "tasks[].needs_human",
+    "tasks[].help_needed",
+    "tasks[].how_to_complete",
+    "tasks[].verification.evidence",
+    "parent_link",
+    "definition_of_done"
+  ],
+  "navigation": {
+    "rootModule": "src/ui/node.tasks.json",
+    "modules": [
+      {
+        "path": "src/ui/node.tasks.json",
+        "label": "UI",
+        "name": "Anillo UI: PWA serie de páginas",
+        "taskIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      }
+    ]
+  },
+  "parent_link": {
+    "graph": "node.tasks.json",
+    "task_id": 9,
+    "note": "Al cerrar todas las tareas de este subgrafo, marcar la tarea padre como Done (lo verifica tools/check-task-graph.mjs)."
+  }
+}

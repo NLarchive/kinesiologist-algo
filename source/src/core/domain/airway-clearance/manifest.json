@@ -1,0 +1,34 @@
+{
+  "id": "core.airway_clearance",
+  "name": "Airway clearance selector (international)",
+  "version": "2.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Kinesiterapia torácica y aspiración de vía aérea superior según NICE, PREDICT 2025, AAP, HAS y Cochrane 2023; comparadores MINSAL/GES.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "TECHNIQUES",
+    "CONTRAINDICATED",
+    "selectAirwayClearance"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "NICE-NG9",
+    "PREDICT-2025",
+    "AAP-2014",
+    "HAS-2019",
+    "COCHRANE-CPT-2023",
+    "GAJDOS-2010",
+    "CONESA-SEGURA-2019",
+    "GOMES-2016",
+    "MUSSMAN-2013",
+    "GINA-2026",
+    "CASTRO-RODRIGUEZ-2014",
+    "MINSAL-2024-BQL",
+    "MINSAL-2013-GES-IRA"
+  ]
+}

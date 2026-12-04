@@ -1,0 +1,22 @@
+{
+  "id": "infra.web_storage_adapter",
+  "name": "Web storage adapter",
+  "version": "1.0.0",
+  "type": "tool",
+  "layer": "infrastructure/adapters",
+  "description": "localStorage con respaldo en memoria; solo claves pref.*",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "createWebStorageAdapter",
+    "contractRoundTrip"
+  ],
+  "relations": [
+    {
+      "kind": "implements",
+      "ref": "ports.storage_port"
+    }
+  ],
+  "lifecycle": "stable"
+}

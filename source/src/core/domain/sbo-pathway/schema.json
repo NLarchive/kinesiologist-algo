@@ -1,0 +1,240 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WheezeUnder5Contract",
+  "type": "object",
+  "functions": {
+    "sboStep": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "stage",
+            "ageMonths"
+          ],
+          "properties": {
+            "stage": {
+              "enum": [
+                "inicial",
+                "hora1",
+                "hora3_4"
+              ]
+            },
+            "ageMonths": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 71
+            },
+            "spo2": {
+              "type": "number"
+            },
+            "rr": {
+              "type": "number"
+            },
+            "hr": {
+              "type": "number"
+            },
+            "recurrentWheeze": {
+              "type": "boolean"
+            },
+            "alteredConsciousness": {
+              "type": "boolean"
+            },
+            "speechWordsOnly": {
+              "type": "boolean"
+            },
+            "unableToSpeakOrDrink": {
+              "type": "boolean"
+            },
+            "accessoryMuscles": {
+              "type": "boolean"
+            },
+            "centralCyanosis": {
+              "type": "boolean"
+            },
+            "quietChest": {
+              "type": "boolean"
+            },
+            "persistentTachypneaAfter3Doses": {
+              "type": "boolean"
+            },
+            "unsafeHome": {
+              "type": "boolean"
+            },
+            "respondedToTreatment": {
+              "type": "boolean"
+            },
+            "setting": {
+              "enum": [
+                "aps_sapu",
+                "hospital"
+              ]
+            },
+            "onOxygen": {
+              "type": "boolean"
+            },
+            "sleeping": {
+              "type": "boolean"
+            },
+            "noResponseToInitialBronchodilator": {
+              "type": "boolean"
+            },
+            "assessedSeverity": {
+              "enum": [
+                "leve",
+                "moderada",
+                "grave",
+                "riesgo_vital"
+              ]
+            },
+            "lifeThreateningConsciousness": {
+              "type": "boolean"
+            },
+            "pramScore": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            },
+            "unableToLieDown": {
+              "type": "boolean"
+            },
+            "inspiratoryWheezeOnly": {
+              "type": "boolean"
+            },
+            "markedRetractions": {
+              "type": "boolean"
+            },
+            "response": {
+              "enum": [
+                "mejoria_marcada",
+                "mejoria_parcial",
+                "sin_mejoria",
+                "deterioro"
+              ]
+            },
+            "frequentSalbutamol": {
+              "type": "boolean"
+            },
+            "persistentDyspneaAfterSteroids": {
+              "type": "boolean"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "stage",
+          "severity",
+          "severeFeatures",
+          "transferReasons",
+          "decision",
+          "next",
+          "actions",
+          "cautions"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "usar_via_bronquiolitis",
+              "traslado_inmediato_hospital",
+              "tratar_y_observar_1h",
+              "tratar_1a_hora_reevaluar",
+              "mejoria_continuar_observacion",
+              "sin_respuesta_considerar_ingreso",
+              "estable_evaluar_alta",
+              "derivar_hospital",
+              "escalar_evaluacion_hospitalaria",
+              "registrar_respuesta"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "leve",
+              "moderada",
+              "grave",
+              "riesgo_vital",
+              null
+            ]
+          },
+          "next": {
+            "enum": [
+              "hora1",
+              "hora3_4",
+              null
+            ]
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1
+          }
+        }
+      }
+    },
+    "severeFeatures": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "immediateTransfer": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "haSchedule": {
+      "input": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "integer"
+        }
+      ],
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "dose",
+            "minute"
+          ]
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

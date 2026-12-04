@@ -1,0 +1,205 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "banda 0 meses",
+      "fn": "ageBand",
+      "args": [
+        0
+      ],
+      "expect": "0-3m"
+    },
+    {
+      "name": "límite superior 0-3m",
+      "fn": "ageBand",
+      "args": [
+        2.99
+      ],
+      "expect": "0-3m"
+    },
+    {
+      "name": "3 meses pasa a 3-6m",
+      "fn": "ageBand",
+      "args": [
+        3
+      ],
+      "expect": "3-6m"
+    },
+    {
+      "name": "71.9 meses",
+      "fn": "ageBand",
+      "args": [
+        71.9
+      ],
+      "expect": "4-6a"
+    },
+    {
+      "name": "fuera de rango 72 meses",
+      "fn": "ageBand",
+      "args": [
+        72
+      ],
+      "expect_error": "OUT_OF_RANGE"
+    },
+    {
+      "name": "edad negativa",
+      "fn": "ageBand",
+      "args": [
+        -1
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "2 meses normal",
+      "fn": "classifyVitals",
+      "args": [
+        2,
+        {
+          "rr": 50,
+          "hr": 150
+        }
+      ],
+      "expect": {
+        "level": "verde",
+        "flags": [],
+        "rr": {
+          "centile": "p10-p90"
+        },
+        "hr": {
+          "centile": "p10-p90"
+        }
+      }
+    },
+    {
+      "name": "2 meses FR 62: >p90 y NICE >60",
+      "fn": "classifyVitals",
+      "args": [
+        2,
+        {
+          "rr": 62
+        }
+      ],
+      "expect": {
+        "level": "amarillo",
+        "flags": [
+          "taquipnea_sobre_p90",
+          "nice_fr_mayor_60"
+        ]
+      }
+    },
+    {
+      "name": "4 meses FR 72 FC 185",
+      "fn": "classifyVitals",
+      "args": [
+        4,
+        {
+          "rr": 72,
+          "hr": 185
+        }
+      ],
+      "expect": {
+        "level": "rojo",
+        "flags": [
+          "taquipnea_sobre_p99",
+          "nice_fr_mayor_70",
+          "taquicardia_sobre_p99"
+        ]
+      }
+    },
+    {
+      "name": "10 meses bradicardia",
+      "fn": "classifyVitals",
+      "args": [
+        10,
+        {
+          "hr": 85
+        }
+      ],
+      "expect": {
+        "level": "rojo",
+        "flags": [
+          "bradicardia_bajo_p1"
+        ],
+        "hr": {
+          "centile": "<p1"
+        }
+      }
+    },
+    {
+      "name": "FR inválida",
+      "fn": "classifyVitals",
+      "args": [
+        10,
+        {
+          "rr": -3
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "FC 6-9m tabla completa",
+      "fn": "referenceFor",
+      "args": [
+        7
+      ],
+      "expect": {
+        "hr": {
+          "p1": 98,
+          "p10": 114,
+          "p25": 123,
+          "p50": 134,
+          "p75": 143,
+          "p90": 152,
+          "p99": 168
+        },
+        "verified": {
+          "hr": [
+            "p1",
+            "p10",
+            "p25",
+            "p50",
+            "p75",
+            "p90",
+            "p99"
+          ]
+        }
+      }
+    },
+    {
+      "name": "FC 2-3a tabla completa",
+      "fn": "referenceFor",
+      "args": [
+        30
+      ],
+      "expect": {
+        "hr": {
+          "p1": 76,
+          "p10": 92,
+          "p25": 100,
+          "p50": 110,
+          "p75": 119,
+          "p90": 128,
+          "p99": 142
+        }
+      }
+    },
+    {
+      "name": "FR 12-18m tabla completa",
+      "fn": "referenceFor",
+      "args": [
+        14
+      ],
+      "expect": {
+        "rr": {
+          "p1": 21,
+          "p10": 28,
+          "p25": 32,
+          "p50": 35,
+          "p75": 42,
+          "p90": 46,
+          "p99": 53
+        }
+      }
+    }
+  ]
+}

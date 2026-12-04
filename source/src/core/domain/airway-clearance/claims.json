@@ -1,0 +1,504 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.airway_clearance",
+  "file": "src/core/domain/airway-clearance/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "ACL-01",
+      "section": "Desobstrucción › kinesiterapia torácica",
+      "statement": "No realizar kinesiterapia torácica en bronquiolitis sin comorbilidad relevante, en cualquier gravedad.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-01",
+        "symbol": "selectAirwayClearance"
+      },
+      "tests": [
+        "core.airway_clearance#bronquiolitis sin comorbilidad → no indicada",
+        "core.airway_clearance#grave con hipersecreción: sigue no indicada + comparador"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Chest physiotherapy",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R15 (condicional)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "AAP-2014",
+          "role": "supporting",
+          "locator": "No usar fisioterapia torácica",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "HAS-2019",
+          "role": "supporting",
+          "locator": "Kinesiterapia de desobstrucción no recomendada",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "COCHRANE-CPT-2023",
+          "role": "supporting",
+          "locator": "Conclusiones de los autores",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Caso a caso en moderada-grave",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de la revisión Cochrane CD004873",
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nueva versión de la guía australasiana (PREDICT)",
+          "Publicación de la revisión de la guía AAP (vigente desde 2014, reafirmada 2019)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "ACL-02",
+      "section": "Desobstrucción › comorbilidad",
+      "statement": "Con comorbilidad relevante (p. ej. AME, traqueomalacia grave) y dificultad para movilizar secreciones: evaluación kinésica.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-02",
+        "symbol": "selectAirwayClearance"
+      },
+      "tests": [
+        "core.airway_clearance#comorbilidad relevante → evaluación kinésica"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Physiotherapy assessment with comorbidities",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "ACL-03",
+      "section": "Desobstrucción › aspiración nasal",
+      "statement": "Aspiración nasal no rutinaria; considerar aspiración superficial si las secreciones causan dificultad respiratoria o para alimentarse.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-03",
+        "symbol": "upperAirwayPlan"
+      },
+      "tests": [
+        "core.airway_clearance#secreciones nasales sin repercusión → no aspirar rutina",
+        "core.airway_clearance#secreciones con dificultad para alimentarse → aspiración superficial"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Upper airway suctioning",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R16a i-ii (condicional)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "ACL-04",
+      "section": "Desobstrucción › apnea y aspiración profunda",
+      "statement": "Aspirar vía aérea superior ante apnea aun sin secreciones; no usar aspiración profunda de rutina.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-04",
+        "symbol": "upperAirwayPlan"
+      },
+      "tests": [
+        "core.airway_clearance#apnea → aspirar vía aérea superior"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Suction in apnoea",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R16b (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MUSSMAN-2013",
+          "role": "supporting",
+          "locator": "Mayor estadía con aspiración profunda",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "ACL-05",
+      "section": "Desobstrucción › certeza por técnica",
+      "statement": "Las técnicas espiratorias lentas pueden reducir transitoriamente la gravedad de la bronquiolitis moderada con certeza baja. Un ensayo en lactantes hospitalizados observó menos efectos adversos inmediatos con desobstrucción rinofaríngea retrógrada que con aspiración nasofaríngea.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-05",
+        "symbol": "TECHNIQUES"
+      },
+      "tests": [
+        "core.airway_clearance#comorbilidad relevante → evaluación kinésica"
+      ],
+      "sources": [
+        {
+          "ref": "COCHRANE-CPT-2023",
+          "role": "primary",
+          "locator": "Resultados y conclusiones; comparación de técnicas espiratorias lentas; características del ensayo Gomes 2016",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "locator_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10070603/",
+          "scope": "Lactantes de hasta 24 meses con bronquiolitis aguda; DRR frente a aspiración en un ensayo",
+          "note": "Evidencia de certeza baja para reducción transitoria de gravedad con técnicas lentas en bronquiolitis moderada. La comparación con aspiración se basa en un ensayo con resultados inmediatos."
+        },
+        {
+          "ref": "CONESA-SEGURA-2019",
+          "role": "supporting",
+          "locator": "ECA FIBARRIX",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "GOMES-2016",
+          "role": "supporting",
+          "locator": "ECA DRR vs aspiración",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "locator_url": "https://repositorio.pucrs.br/dspace/handle/10923/12876",
+          "scope": "Lactantes hospitalizados con bronquiolitis viral aguda",
+          "note": "El resumen del ensayo informa menor esfuerzo respiratorio y menos complicaciones inmediatas. Los resultados se mantienen acotados a esta comparación y población."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "emerging",
+      "review": {
+        "interval_months": 6,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-06-04",
+        "triggers": [
+          "Actualización de la revisión Cochrane CD004873"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo de texto original, alcance e implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Candidatos para la próxima revisión: ECA 2025 (Clinics) drenaje autógeno asistido vs ELPr en no hospitalizados; recomendaciones chilenas 2024 (Rev Chil Enferm Respir)."
+    },
+    {
+      "id": "ACL-06",
+      "section": "Desobstrucción › no usar",
+      "statement": "No usar percusión/vibración, espiración forzada ni aspiración profunda de rutina.",
+      "type": "contraindication",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-06",
+        "symbol": "CONTRAINDICATED"
+      },
+      "tests": [
+        "core.airway_clearance#contraindicadas siempre 3"
+      ],
+      "sources": [
+        {
+          "ref": "COCHRANE-CPT-2023",
+          "role": "primary",
+          "locator": "Certeza alta: sin beneficio; eventos adversos con técnicas forzadas",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "GAJDOS-2010",
+          "role": "supporting",
+          "locator": "ECA multicéntrico",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "HAS-2019",
+          "role": "supporting",
+          "locator": "Técnicas tradicionales contraindicadas",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R16b",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": [
+          "Actualización de la revisión Cochrane CD004873",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "ACL-07",
+      "section": "Desobstrucción › sibilancias",
+      "statement": "La vía aguda GINA 2026 para niños de hasta cinco años omite kinesiterapia torácica. La aplicación la difiere ante exacerbación grave para priorizar evaluación y tratamiento agudo. Un ensayo de espiración lenta y tos asistida añadidas al tratamiento ambulatorio de lactantes no encontró mejoría en el alta en la primera hora.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim ACL-07",
+        "symbol": "selectAirwayClearance"
+      },
+      "tests": [
+        "core.airway_clearance#sibilancias grave → diferir",
+        "core.airway_clearance#sibilancias con hipersecreción → sin recomendación internacional + comparador GES"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Capítulo 12 (ausencia de recomendación)",
+          "verification": "full-text-summary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Afirmación por ausencia: confirmar en lectura humana."
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "comparator",
+          "locator": "Kinesiterapia con Tal ≤ 8 e hipersecreción",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Cap. 12, Boxes 12-4, 12-5 y 12-7",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "La vía GINA define las prioridades del manejo grave y omite kinesiterapia. Diferir es una decisión de la aplicación durante la fase aguda; la omisión no demuestra una contraindicación general.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "CASTRO-RODRIGUEZ-2014",
+          "role": "supporting",
+          "locator": "Resumen de autores y tabla de extracción NICE NG9, apéndice I, pp. 432–434",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK328407/bin/appi-et8.pdf#page=1",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "ECA en lactantes ambulatorios con sibilancias agudas; espiración lenta y tos asistida más tratamiento habitual",
+          "note": "El resumen de autores y la extracción de NICE coinciden en el resultado primario. No se extrapola a una contraindicación en todo niño con broncoespasmo."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de la guía GES IRA baja",
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "id": "core.bronchiolitis_pathway",
+  "name": "Bronchiolitis disposition pathway (international)",
+  "version": "2.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Derivación, hospitalización, escalamiento y alta en bronquiolitis según NICE NG9 (2021), PREDICT 2025 y AAP 2014; MINSAL como comparador.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "NOT_RECOMMENDED",
+    "ageInWeeks",
+    "saturationThreshold",
+    "bronchiolitisDisposition"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "NICE-NG9",
+    "PREDICT-2025",
+    "AAP-2014",
+    "CUNNINGHAM-2015",
+    "COCHRANE-BD-2014",
+    "COCHRANE-CPT-2023",
+    "HAS-2019",
+    "MINSAL-2024-BQL"
+  ]
+}

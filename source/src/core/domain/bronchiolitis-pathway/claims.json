@@ -1,0 +1,581 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.bronchiolitis_pathway",
+  "file": "src/core/domain/bronchiolitis-pathway/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "BQL-01",
+      "section": "Bronquiolitis › edad",
+      "statement": "El umbral de seis semanas usa semanas confirmadas. Con edad de hasta dos meses y sin semanas confirmadas, la aplicación aplica provisionalmente el umbral de SpO2 de 92%.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-01",
+        "symbol": "bronchiolitisDisposition"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#Edad en meses sin semanas confirmadas usa 92%",
+        "core.bronchiolitis_pathway#Seis semanas confirmadas usa 90%"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §§1.3.2 y 1.4.4",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "El corte clínico de seis semanas proviene de NICE. El umbral provisional cuando falta edad exacta es una decisión conservadora de la aplicación.",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ],
+      "evidence": {
+        "standard": "design",
+        "strength": null
+      },
+      "stability": "immutable",
+      "review": {
+        "interval_months": 60,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2031-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "design-decision",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-02",
+      "section": "Bronquiolitis › umbral SpO2",
+      "statement": "SpO2 persistente < 90% (≥ 6 semanas) o < 92% (< 6 semanas o condición de base) para ingreso y oxígeno.",
+      "type": "threshold",
+      "value": {
+        "default": 90,
+        "under6weeks_or_comorbidity": 92
+      },
+      "code": {
+        "marker": "@claim BQL-02",
+        "symbol": "saturationThreshold"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#umbral 92% en < 6 semanas",
+        "core.bronchiolitis_pathway#umbral 92% con comorbilidad",
+        "core.bronchiolitis_pathway#umbral 90% ≥ 6 semanas sin comorbilidad",
+        "core.bronchiolitis_pathway#5 meses SpO2 91 hospital → domicilio (≥ 90)",
+        "core.bronchiolitis_pathway#4 semanas SpO2 91 → hospitalizar (umbral 92)"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Admission / oxygen thresholds (2021)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R12b (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "AAP-2014",
+          "role": "supporting",
+          "locator": "O2 no necesario si SpO2 > 90%",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "CUNNINGHAM-2015",
+          "role": "supporting",
+          "locator": "ECA BIDS: 90% equivalente a 94%",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "SpO2 ≤ 93%",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "NICE 2021; PREDICT R12b; ECA"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva orientación MINSAL / Campaña de Invierno",
+          "Nueva versión de la guía australasiana (PREDICT)",
+          "Publicación de la revisión de la guía AAP (vigente desde 2014, reafirmada 2019)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-03",
+      "section": "Bronquiolitis › derivación inmediata",
+      "statement": "APS/SAPU: apnea, gravemente enfermo, dificultad grave (quejido, retracción marcada, FR > 70) o cianosis central → derivación de emergencia.",
+      "type": "threshold",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-03",
+        "symbol": "bronchiolitisDisposition"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#SAPU apnea → derivación emergencia",
+        "core.bronchiolitis_pathway#SAPU cianosis central → derivación emergencia"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §1.2.1, derivación de emergencia",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "La fuente confirma el escalamiento inmediato por apnea observada o referida, aspecto grave, dificultad respiratoria grave o cianosis central.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Recomendación NICE"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo documental directo del alcance, entorno y regla implementada con los localizadores y notas de sources.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-04",
+      "section": "Bronquiolitis › considerar derivación",
+      "statement": "En APS, considerar derivación por FR > 60, dificultad para amamantar, ingesta de 50 a 75% valorada según el riesgo y el juicio clínico, deshidratación o SpO2 persistente < 92% en aire ambiente. La aplicación también señala explícitamente la ingesta inferior a la mitad para evaluar hidratación y posible derivación.",
+      "type": "threshold",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-04",
+        "symbol": "bronchiolitisDisposition"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#SAPU FR 62 → considerar derivación",
+        "core.bronchiolitis_pathway#SAPU SpO2 91 → considerar derivación",
+        "core.bronchiolitis_pathway#Oxígeno activo no se rotula como aire ambiente en APS",
+        "core.bronchiolitis_pathway#APS ingesta 75% requiere valorar riesgo"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §§1.2.2–1.2.4 y guía completa p. 123",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "NG9 exige valorar factores de riesgo con la ingesta de 50–75%; la guía completa explica el uso de ese rango. La aplicación señala por separado la ingesta aún menor como alerta de valoración, sin convertirla en traslado automático.",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations#when-to-refer"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Recomendación NICE (considerar)"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-05",
+      "section": "Bronquiolitis › hospitalización",
+      "statement": "Urgencia hospitalaria: apnea, SpO2 bajo el umbral, ingesta ≤ 75% o dificultad grave persistente → hospitalizar.",
+      "type": "threshold",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-05",
+        "symbol": "bronchiolitisDisposition"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#5 meses SpO2 89 hospital → hospitalizar + O2",
+        "core.bronchiolitis_pathway#apnea → hospitalizar",
+        "core.bronchiolitis_pathway#ingesta 75% → hospitalizar",
+        "core.bronchiolitis_pathway#ingesta 80% → domicilio",
+        "core.bronchiolitis_pathway#FR 71 → hospitalizar (dificultad grave)"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Admission criteria",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "Hidratación inadecuada < 50% (sección 3.1.9)",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "PREDICT define ingesta inadecuada como < 50%; NICE admite con 50-75%."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Recomendación NICE"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-06",
+      "section": "Bronquiolitis › escalamiento",
+      "statement": "Insuficiencia inminente (agotamiento, apneas recurrentes o incapacidad para mantener SpO2 con oxígeno) lleva a escalar y considerar CPAP. En bronquiolitis, considerar gas capilar ante sospecha de insuficiencia respiratoria inminente o deterioro respiratorio grave con requerimiento de FiO2 > 50%.",
+      "type": "threshold",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-06",
+        "symbol": "bronchiolitisDisposition"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#agotamiento → escalar",
+        "core.bronchiolitis_pathway#con O2 y SpO2 88 → escalar",
+        "core.bronchiolitis_pathway#FiO2 55% → gas capilar",
+        "core.bronchiolitis_pathway#FiO2 alta sin deterioro grave",
+        "core.bronchiolitis_pathway#FiO2 de 50% con deterioro grave",
+        "core.bronchiolitis_pathway#FiO2 superior a 50% con deterioro grave",
+        "core.bronchiolitis_pathway#FiO2 indicada sin oxigenoterapia activa",
+        "core.bronchiolitis_pathway#Sospecha de insuficiencia sin lectura de FiO2"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 1.1.10, 1.4.5 y 1.4.10",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "scope": "Lactantes y niños con bronquiolitis",
+          "note": "La recomendación 1.4.10 contempla dos indicaciones independientes. En deterioro grave requiere FiO2 > 50%; el texto de fundamento se refiere a requerimiento de oxígeno, no al ajuste del equipo en forma aislada."
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R18 (condicional)",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "R18 apoya considerar CPAP en insuficiencia inminente; la indicación de gasometría se fundamenta en NICE."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "NICE; PREDICT R18"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto oficial con la implementación y los casos de frontera.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-07",
+      "section": "Bronquiolitis › factores de riesgo",
+      "statement": "Los factores de riesgo, la distancia y la situación social se consideran al decidir alta o derivación.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-07",
+        "symbol": "bronchiolitisDisposition"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#SAPU sin criterios → domicilio"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Risk factors when deciding",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R2, R7",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-08",
+      "section": "Bronquiolitis › no recomendado",
+      "statement": "No usar salbutamol, ipratropio, adrenalina, corticoides, suero hipertónico, antibióticos de rutina, montelukast ni kinesiterapia torácica.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-08",
+        "symbol": "NOT_RECOMMENDED"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#5 meses SpO2 96 hospital → domicilio"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Medications not to use; chest physiotherapy",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R8a, R9, R10, R11a, R15, R19 (fuerte/condicional)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "AAP-2014",
+          "role": "supporting",
+          "locator": "Key action statements",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "COCHRANE-BD-2014",
+          "role": "supporting",
+          "locator": "Broncodilatadores sin beneficio",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "PREDICT fuerte (β2, adrenalina, corticoides)"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)",
+          "Publicación de la revisión de la guía AAP (vigente desde 2014, reafirmada 2019)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "BQL-09",
+      "section": "Bronquiolitis › comparador local",
+      "statement": "Para un primer episodio obstructivo confirmado en menores de 12 meses, el comparador de urgencia muestra criterios de hospitalización de MINSAL 2024: edad <3 meses, dificultad respiratoria, SpO2 ≤93% en aire, Tal ≥6 después de medidas generales de Sala IRA, apneas, mala tolerancia oral, comorbilidad importante o riesgo social.",
+      "type": "comparator",
+      "value": null,
+      "code": {
+        "marker": "@claim BQL-09",
+        "symbol": "minsalComparator"
+      },
+      "tests": [
+        "core.bronchiolitis_pathway#comparador MINSAL difiere (SpO2 92)",
+        "core.bronchiolitis_pathway#MINSAL: Tal inicial no sustituye Tal posterior IRA",
+        "core.bronchiolitis_pathway#MINSAL: Tal 6 después de medidas IRA",
+        "core.bronchiolitis_pathway#MINSAL: Dificultad respiratoria con SpO2 normal",
+        "core.bronchiolitis_pathway#MINSAL: Riesgo social por dificultad de acceso",
+        "core.bronchiolitis_pathway#MINSAL: Mala tolerancia oral",
+        "core.bronchiolitis_pathway#MINSAL: Episodio no confirmado",
+        "core.bronchiolitis_pathway#MINSAL: Desde 12 meses queda fuera del comparador"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "pp. 9 y 30, definición e indicaciones de hospitalización en urgencia",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=30",
+          "note": "El comparador limita su resultado a los criterios de ingreso registrados. La orientación se encuentra en revisión jurídica según DIPRECE."
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "local",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

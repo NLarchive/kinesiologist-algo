@@ -1,0 +1,653 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "< 12 meses primer episodio → vía bronquiolitis",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 8
+        }
+      ],
+      "expect": {
+        "decision": "usar_via_bronquiolitis",
+        "severity": null
+      }
+    },
+    {
+      "name": "leve SpO2 96 → tratar y observar",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 96,
+          "rr": 30,
+          "assessedSeverity": "leve"
+        }
+      ],
+      "expect": {
+        "severity": "leve",
+        "decision": "tratar_y_observar_1h",
+        "next": "hora1"
+      },
+      "expect_length": {
+        "actions": 2
+      }
+    },
+    {
+      "name": "moderada SpO2 93 → 1ª hora",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 93,
+          "rr": 34,
+          "assessedSeverity": "moderada"
+        }
+      ],
+      "expect": {
+        "severity": "moderada",
+        "decision": "tratar_1a_hora_reevaluar"
+      },
+      "expect_length": {
+        "actions": 4
+      }
+    },
+    {
+      "name": "SpO2 91 → grave y traslado",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 91
+        }
+      ],
+      "expect": {
+        "severity": "grave",
+        "decision": "traslado_inmediato_hospital",
+        "next": null
+      }
+    },
+    {
+      "name": "FR 44 → grave y traslado",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 44
+        }
+      ],
+      "expect": {
+        "severity": "grave",
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "FC aislada no asigna gravedad",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 30,
+          "hr": 185
+        }
+      ],
+      "expect": {
+        "severity": null
+      }
+    },
+    {
+      "name": "PRAM 8 indica grave desde 2 años",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 50,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 30,
+          "hr": 160,
+          "pramScore": 8
+        }
+      ],
+      "expect": {
+        "severity": "grave",
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "PRAM 3 indica leve desde 2 años",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 96,
+          "rr": 30,
+          "hr": 160,
+          "pramScore": 3
+        }
+      ],
+      "expect": {
+        "severity": "leve"
+      }
+    },
+    {
+      "name": "En hospital, mejoría parcial → observación",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora1",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 30,
+          "respondedToTreatment": true,
+          "setting": "hospital",
+          "response": "mejoria_parcial"
+        }
+      ],
+      "expect": {
+        "decision": "mejoria_continuar_observacion",
+        "next": "hora1"
+      }
+    },
+    {
+      "name": "En hospital, sin mejoría → considerar ingreso",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora1",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 30,
+          "respondedToTreatment": false,
+          "setting": "hospital",
+          "response": "sin_mejoria"
+        }
+      ],
+      "expect": {
+        "decision": "sin_respuesta_considerar_ingreso"
+      }
+    },
+    {
+      "name": "Reevaluación: sin respuesta a pauta inicial → traslado",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora1",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 30,
+          "noResponseToInitialBronchodilator": true
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital"
+      },
+      "expect_length": {
+        "transferReasons": 1
+      }
+    },
+    {
+      "name": "En reevaluación, mejoría marcada con gravedad leve → evaluar alta",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 96,
+          "rr": 28,
+          "respondedToTreatment": true,
+          "response": "mejoria_marcada",
+          "assessedSeverity": "leve"
+        }
+      ],
+      "expect": {
+        "decision": "estable_evaluar_alta"
+      }
+    },
+    {
+      "name": "En APS, sin mejoría → traslado inmediato",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 30,
+          "response": "sin_mejoria"
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "etapa inválida",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora9",
+          "ageMonths": 30,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "3 dosis cada 20 min",
+      "fn": "haSchedule",
+      "args": [],
+      "expect": [
+        {
+          "dose": 1,
+          "minute": 0
+        },
+        {
+          "dose": 2,
+          "minute": 20
+        },
+        {
+          "dose": 3,
+          "minute": 40
+        }
+      ]
+    },
+    {
+      "name": "Reevaluación: cianosis con mejoría aparente → traslado",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 40,
+          "respondedToTreatment": true,
+          "centralCyanosis": true
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital",
+        "next": null
+      }
+    },
+    {
+      "name": "Reevaluación: taquipnea persiste tras tres administraciones",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 40,
+          "respondedToTreatment": true,
+          "persistentTachypneaAfter3Doses": true
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "Reevaluación: lectura 91 en aire ambiente → traslado",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 91,
+          "rr": 40,
+          "respondedToTreatment": true
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "Lectura 91 con oxígeno → evaluación urgente",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 91,
+          "rr": 40,
+          "respondedToTreatment": true,
+          "onOxygen": true
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital",
+        "transferReasons": []
+      }
+    },
+    {
+      "name": "SpO2 92 no inicia suplemento",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 92,
+          "rr": 40,
+          "respondedToTreatment": true
+        }
+      ],
+      "expect": {
+        "oxygen": "SpO2 ≥ 92% en aire ambiente: no iniciar oxígeno por saturación."
+      }
+    },
+    {
+      "name": "En reposo durante el sueño, repetir medición despierto",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 93,
+          "rr": 40,
+          "respondedToTreatment": true,
+          "sleeping": true
+        }
+      ],
+      "expect": {
+        "oxygen": "Verificar SpO2 estando despierto para decidir inicio de oxígeno (GINA 2026)."
+      }
+    },
+    {
+      "name": "Urgencia hospitalaria: señal de alarma → escalamiento",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 40,
+          "respondedToTreatment": true,
+          "setting": "hospital",
+          "quietChest": true
+        }
+      ],
+      "expect": {
+        "decision": "escalar_evaluacion_hospitalaria"
+      }
+    },
+    {
+      "name": "Entorno impide manejo seguro en atención primaria",
+      "fn": "sboStep",
+      "args": [
+        {
+          "stage": "hora3_4",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 95,
+          "rr": 40,
+          "respondedToTreatment": true,
+          "unsafeHome": true
+        }
+      ],
+      "expect": {
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "GINA 2026: moderada en hospital",
+      "fn": "sboStep",
+      "args": [
+        {
+          "setting": "hospital",
+          "assessedSeverity": "moderada",
+          "stage": "inicial",
+          "ageMonths": 30,
+          "spo2": 96,
+          "rr": 35,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect": {
+        "actions": [
+          "Salbutamol 4-6 inhalaciones por aerocámara, 100 mcg por inhalación y una inhalación a la vez, o 2,5 mg por nebulización. Hasta 3 administraciones si se requieren, separadas por 20-30 min.",
+          "Agregar ipratropio 4 inhalaciones (20 mcg por inhalación) o 250 mcg nebulizado con salbutamol hasta 3 veces, separadas por 20-30 min, según indicación.",
+          "Iniciar corticoide sistémico según indicación: prednisolona oral 1-2 mg/kg (máximo 20 mg en menores de 2 años y 30 mg entre 2 y 5 años) o dexametasona oral 0,3-0,6 mg/kg (máximo 12 mg).",
+          "Evaluar respuesta a la hora o antes según evolución."
+        ]
+      }
+    },
+    {
+      "name": "GINA 2026: moderada en APS",
+      "fn": "sboStep",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "assessedSeverity": "moderada",
+          "stage": "inicial",
+          "ageMonths": 30,
+          "spo2": 96,
+          "rr": 35,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect": {
+        "actions": [
+          "Salbutamol 4 inhalaciones por aerocámara, 100 mcg por inhalación y una inhalación a la vez, o 2,5 mg por nebulización. Hasta 3 administraciones si se requieren, separadas por 20-30 min.",
+          "Si está disponible, agregar ipratropio 4 inhalaciones (20 mcg por inhalación) con salbutamol hasta 3 veces si se requiere.",
+          "Iniciar corticoide sistémico según indicación: prednisolona oral 1-2 mg/kg (máximo 20 mg en menores de 2 años y 30 mg entre 2 y 5 años) o dexametasona oral 0,3-0,6 mg/kg (máximo 12 mg).",
+          "Evaluar respuesta a la hora o antes según evolución."
+        ]
+      }
+    },
+    {
+      "name": "GINA 2026: sin gravedad evaluada",
+      "fn": "sboStep",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "stage": "inicial",
+          "ageMonths": 30,
+          "spo2": 96,
+          "rr": 35,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect": {
+        "actions": [
+          "Registrar la gravedad evaluada por el equipo tratante para mostrar la pauta inicial por contexto.",
+          "Evaluar respuesta a la hora o antes según evolución."
+        ]
+      }
+    },
+    {
+      "name": "GINA 2026: grave en APS inicia estabilización durante traslado",
+      "fn": "sboStep",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "assessedSeverity": "grave",
+          "stage": "inicial",
+          "ageMonths": 30,
+          "spo2": 96,
+          "rr": 35,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect": {
+        "actions": [
+          "Traslado inmediato al hospital. Durante el traslado, continuar salbutamol, titular oxígeno si se requiere y comenzar corticoide sistémico según indicación médica.",
+          "Salbutamol 4-6 inhalaciones por aerocámara, 100 mcg por inhalación y una inhalación a la vez, o 2,5 mg por nebulización. Cada 20 min durante la estabilización y el traslado según indicación médica.",
+          "Si está disponible, agregar ipratropio 4 inhalaciones (20 mcg por inhalación) con salbutamol hasta 3 veces si se requiere.",
+          "Iniciar corticoide sistémico según indicación: prednisolona oral 1-2 mg/kg (máximo 20 mg en menores de 2 años y 30 mg entre 2 y 5 años) o dexametasona oral 0,3-0,6 mg/kg (máximo 12 mg)."
+        ]
+      }
+    },
+    {
+      "name": "PRAM 11 indica riesgo vital",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "hora1",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true,
+          "pramScore": 11,
+          "setting": "hospital"
+        }
+      ],
+      "expect": {
+        "severity": "riesgo_vital",
+        "decision": "escalar_evaluacion_hospitalaria"
+      }
+    },
+    {
+      "name": "PRAM a 23 meses no determina gravedad",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 23,
+          "stage": "inicial",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true,
+          "pramScore": 11
+        }
+      ],
+      "expect": {
+        "severity": null
+      }
+    },
+    {
+      "name": "SpO2 de 94 aislada no determina gravedad",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "inicial",
+          "rr": 39,
+          "spo2": 94,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect": {
+        "severity": null
+      }
+    },
+    {
+      "name": "Cianosis indica riesgo vital",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "hora1",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true,
+          "centralCyanosis": true
+        }
+      ],
+      "expect": {
+        "severity": "riesgo_vital",
+        "decision": "traslado_inmediato_hospital"
+      }
+    },
+    {
+      "name": "En hospital, deterioro temprano → reevaluación inmediata",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "hora1",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true,
+          "setting": "hospital",
+          "response": "deterioro"
+        }
+      ],
+      "expect": {
+        "decision": "escalar_evaluacion_hospitalaria"
+      }
+    },
+    {
+      "name": "En hospital, broncodilatador frecuente impide evaluación de alta",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "hora1",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true,
+          "setting": "hospital",
+          "frequentSalbutamol": true,
+          "assessedSeverity": "leve",
+          "response": "mejoria_marcada"
+        }
+      ],
+      "expect": {
+        "decision": "sin_respuesta_considerar_ingreso"
+      }
+    },
+    {
+      "name": "En hospital, disnea persistente tras corticoide → considerar ingreso",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "hora1",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true,
+          "setting": "hospital",
+          "persistentDyspneaAfterSteroids": true,
+          "response": "mejoria_parcial"
+        }
+      ],
+      "expect": {
+        "decision": "sin_respuesta_considerar_ingreso"
+      }
+    },
+    {
+      "name": "Sin evaluación de respuesta no se asigna destino",
+      "fn": "sboStep",
+      "args": [
+        {
+          "ageMonths": 24,
+          "stage": "hora1",
+          "rr": 39,
+          "spo2": 95,
+          "recurrentWheeze": true
+        }
+      ],
+      "expect": {
+        "decision": "registrar_respuesta"
+      }
+    }
+  ]
+}

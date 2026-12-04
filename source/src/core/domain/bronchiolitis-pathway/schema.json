@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BronchiolitisPathwayContract",
+  "type": "object",
+  "functions": {
+    "bronchiolitisDisposition": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "ageMonths",
+            "spo2"
+          ],
+          "properties": {
+            "setting": {
+              "enum": [
+                "aps_sapu",
+                "hospital"
+              ]
+            },
+            "ageMonths": {
+              "type": "number",
+              "minimum": 0
+            },
+            "ageWeeks": {
+              "type": "number",
+              "minimum": 0
+            },
+            "spo2": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100
+            },
+            "rr": {
+              "type": "number"
+            },
+            "fluidIntakePct": {
+              "type": "number"
+            },
+            "fio2": {
+              "type": "number"
+            },
+            "talLatest": {
+              "type": "integer"
+            },
+            "apnea": {
+              "type": "boolean"
+            },
+            "seriouslyUnwell": {
+              "type": "boolean"
+            },
+            "severeDistress": {
+              "type": "boolean"
+            },
+            "centralCyanosis": {
+              "type": "boolean"
+            },
+            "dehydration": {
+              "type": "boolean"
+            },
+            "comorbidity": {
+              "type": "boolean"
+            },
+            "riskFactors": {
+              "type": "boolean"
+            },
+            "onOxygen": {
+              "type": "boolean"
+            },
+            "exhaustion": {
+              "type": "boolean"
+            },
+            "recurrentApnea": {
+              "type": "boolean"
+            },
+            "socialConcerns": {
+              "type": "boolean"
+            },
+            "difficultyBreastfeeding": {
+              "type": "boolean"
+            },
+            "severeWorseningDistress": {
+              "type": "boolean"
+            },
+            "suspectedRespiratoryFailure": {
+              "type": "boolean"
+            },
+            "firstObstructiveEpisode": {
+              "type": "boolean"
+            },
+            "respiratoryDistress": {
+              "type": "boolean"
+            },
+            "poorOralTolerance": {
+              "type": "boolean"
+            },
+            "talAfterIRA": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 12
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "disposition",
+          "setting",
+          "under6Weeks",
+          "saturationThreshold",
+          "oxygen",
+          "nextSteps",
+          "notRecommended",
+          "localComparator",
+          "warnings"
+        ],
+        "properties": {
+          "disposition": {
+            "enum": [
+              "escalar_alta_complejidad",
+              "derivacion_emergencia",
+              "hospitalizar",
+              "considerar_derivacion",
+              "alta_domicilio"
+            ]
+          },
+          "saturationThreshold": {
+            "enum": [
+              90,
+              92
+            ]
+          },
+          "nextSteps": {
+            "type": "array",
+            "minItems": 1
+          },
+          "notRecommended": {
+            "type": "array",
+            "minItems": 6
+          }
+        }
+      }
+    },
+    "saturationThreshold": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "enum": [
+          90,
+          92
+        ]
+      }
+    },
+    "ageInWeeks": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "number"
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

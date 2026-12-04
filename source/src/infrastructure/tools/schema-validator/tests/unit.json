@@ -1,0 +1,112 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "entero válido",
+      "fn": "validate",
+      "args": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        5
+      ],
+      "expect": {
+        "valid": true,
+        "errors": []
+      }
+    },
+    {
+      "name": "entero bajo mínimo",
+      "fn": "validate",
+      "args": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        -1
+      ],
+      "expect": {
+        "valid": false
+      },
+      "expect_length": {
+        "errors": 1
+      }
+    },
+    {
+      "name": "objeto con requerido y adicional",
+      "fn": "validate",
+      "args": [
+        {
+          "type": "object",
+          "required": [
+            "a"
+          ],
+          "properties": {
+            "a": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "b": 1
+        }
+      ],
+      "expect": {
+        "valid": false
+      },
+      "expect_length": {
+        "errors": 2
+      }
+    },
+    {
+      "name": "enum",
+      "fn": "validate",
+      "args": [
+        {
+          "enum": [
+            "leve",
+            "grave"
+          ]
+        },
+        "moderada"
+      ],
+      "expect": {
+        "valid": false
+      }
+    },
+    {
+      "name": "anyOf nulo",
+      "fn": "validate",
+      "args": [
+        {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        null
+      ],
+      "expect": {
+        "valid": true
+      }
+    },
+    {
+      "name": "assertValid lanza",
+      "fn": "assertValid",
+      "args": [
+        {
+          "type": "string"
+        },
+        1,
+        "x"
+      ],
+      "expect_error": "CONTRACT_VIOLATION"
+    }
+  ]
+}

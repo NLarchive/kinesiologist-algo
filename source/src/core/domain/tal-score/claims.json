@@ -1,0 +1,623 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.tal_score",
+  "file": "src/core/domain/tal-score/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "TAL-01",
+      "section": "Tal › ítem FR",
+      "statement": "Cortes de FR: < 6 m ≤40/41-55/56-70/≥71; ≥ 6 m ≤30/31-45/46-60/≥61.",
+      "type": "threshold",
+      "value": {
+        "lt6m": [
+          40,
+          55,
+          70
+        ],
+        "ge6m": [
+          30,
+          45,
+          60
+        ]
+      },
+      "code": {
+        "marker": "@claim TAL-01",
+        "symbol": "respiratoryRateItem"
+      },
+      "tests": [
+        "core.tal_score#FR item 5.9m 40",
+        "core.tal_score#FR item 5.9m 41",
+        "core.tal_score#FR item 6m 31",
+        "core.tal_score#FR item 6m 61",
+        "core.tal_score#límite 6 meses usa cortes ≥6m"
+      ],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "Tabla del Modified Tal Score",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "note": "Validación internacional del instrumento; tabla confirmada vía documentos nacionales."
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "Confirma los intervalos, pero los encabezados dicen menor y mayor de seis meses, sin resolver el día exacto de corte.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "supporting",
+          "locator": "Tabla 1 p. 19",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "scope": "Variante chilena del Tal modificado con cianosis para menores de 3 años según GES 2013",
+          "note": "La tabla define las dos bandas como menor de 6 meses y desde los 6 meses cumplidos y confirma los cuatro intervalos."
+        }
+      ],
+      "evidence": {
+        "standard": "validation-study",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": [
+          "Actualización de la guía GES IRA baja",
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo directo de la tabla 1 del documento oficial GES 2013."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TAL-02",
+      "section": "Tal › ítem sibilancias",
+      "statement": "Sibilancias 0-3: ausentes / espiratorias con fonendo / insp.-esp. con fonendo / audibles sin fonendo.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim TAL-02",
+        "symbol": "ITEM_DESCRIPTORS"
+      },
+      "tests": [
+        "core.tal_score#lactante 4m moderada",
+        "core.tal_score#sibilancias fuera de rango"
+      ],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "Componentes del MTS",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "Confirma la progresión y el uso del estetoscopio en los niveles 2 y 3; no lo especifica en el nivel 1 e incluye crepitaciones.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "supporting",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "locator": "Tabla 1 p. 19",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "checked": "2026-12-04",
+          "scope": "Variante chilena del Tal modificado con cianosis para menores de 3 años según GES 2013",
+          "note": "Confirma las cuatro categorías incluidas la primera con fonendoscopio y la última audible a distancia."
+        }
+      ],
+      "evidence": {
+        "standard": "validation-study",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo directo de la tabla 1 del documento oficial GES 2013."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TAL-03",
+      "section": "Tal › ítem SpO2",
+      "statement": "SpO2 ≥95→0, 92-94→1, 90-91→2, ≤89→3 (reemplaza cianosis).",
+      "type": "threshold",
+      "value": {
+        "cuts": [
+          95,
+          92,
+          90
+        ]
+      },
+      "code": {
+        "marker": "@claim TAL-03",
+        "symbol": "spo2Item"
+      },
+      "tests": [
+        "core.tal_score#SpO2 95",
+        "core.tal_score#SpO2 94",
+        "core.tal_score#SpO2 92",
+        "core.tal_score#SpO2 91",
+        "core.tal_score#SpO2 90",
+        "core.tal_score#SpO2 89"
+      ],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "El MTS reemplaza «cianosis» por SpO2",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "La tabla de la variante chilena muestra los cuatro cortes de SpO2 en aire ambiente junto a sus descriptores de cianosis.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis"
+        }
+      ],
+      "evidence": {
+        "standard": "validation-study",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo de los cuatro intervalos contra la tabla clínica publicada."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TAL-04",
+      "section": "Tal › ítem cianosis",
+      "statement": "Cianosis 0-3 de la variante chilena del Tal modificado (GES 2013): ausente / peribucal al llanto / peribucal en reposo / generalizada en reposo.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim TAL-04",
+        "symbol": "ITEM_DESCRIPTORS"
+      },
+      "tests": [
+        "core.tal_score#variante cianosis GES 2013"
+      ],
+      "sources": [
+        {
+          "ref": "TAL-1983",
+          "role": "comparator",
+          "locator": "Escala original",
+          "verification": "secondary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Referencia histórica. Este registro atribuye el conjunto de descriptores a la tabla chilena de 2013."
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "primary",
+          "locator": "Tabla 1 p. 19",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "scope": "Variante chilena del Tal modificado con cianosis para menores de 3 años según GES 2013",
+          "note": "La tabla ministerial identifica esta como variante chilena con cianosis y confirma las cuatro categorías."
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "verification": "guideline-text",
+          "locator": "Tabla 2 p. 18, descriptores de cianosis",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "scope": "Comparación con la variante chilena en bronquiolitis",
+          "note": "Confirma la progresión de cianosis en el cuadro chileno. No certifica por sí sola la atribución a la publicación original de 1983."
+        }
+      ],
+      "evidence": {
+        "standard": "validation-study",
+        "strength": null
+      },
+      "stability": "immutable",
+      "review": {
+        "interval_months": 60,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2031-12-04",
+        "triggers": [
+          "Actualización de la guía GES IRA baja"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo directo de la tabla 1 del documento oficial GES 2013."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TAL-05",
+      "section": "Tal › ítem retracción",
+      "statement": "Musculatura accesoria 0–3 en la tabla chilena: ausente, hundimiento leve o subcostal, hundimiento moderado o intercostal, y hundimiento moderado o marcado con cabeceo o tiraje supraesternal o supraclavicular.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim TAL-05",
+        "symbol": "ITEM_DESCRIPTORS"
+      },
+      "tests": [
+        "core.tal_score#2m máximo"
+      ],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "Componentes del MTS (uso de musculatura accesoria)",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "Los descriptores de la aplicación usan la progresión de la tabla 2 chilena, que incluye cabeceo y tiraje supraesternal o supraclavicular en el nivel 3.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis"
+        }
+      ],
+      "evidence": {
+        "standard": "validation-study",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo directo de la columna correspondiente en la tabla 2 chilena.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TAL-06",
+      "section": "Tal › gravedad",
+      "statement": "Total 0-12: ≤5 leve, 6-8 moderada, ≥9 grave.",
+      "type": "threshold",
+      "value": {
+        "leve": "≤5",
+        "moderada": "6-8",
+        "grave": "≥9"
+      },
+      "code": {
+        "marker": "@claim TAL-06",
+        "symbol": "severityFor"
+      },
+      "tests": [
+        "core.tal_score#8m sin signos",
+        "core.tal_score#lactante 4m moderada",
+        "core.tal_score#2m máximo"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "primary",
+          "locator": "Evaluación de gravedad, p. 18 y tabla 2",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "scope": "Clasificación local de bronquiolitis con Tal modificado",
+          "note": "La versión oficial confirma las tres categorías del puntaje local. Describir gravedad de Tal no equivale a decidir ingreso o pronóstico."
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "supporting",
+          "locator": "Clasificación del SBO",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "supporting",
+          "locator": "Puntaje 0-12",
+          "verification": "secondary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "El estudio valida el puntaje; los cortes de categoría provienen de las guías nacionales."
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": [
+          "Actualización de la guía GES IRA baja",
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo documental de la afirmación con las fuentes y sus ámbitos registrados.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Ninguna guía internacional adopta estos cortes para decisiones; se usan solo como descriptor."
+    },
+    {
+      "id": "TAL-07",
+      "section": "Tal › comparación de mediciones",
+      "statement": "La comparación muestra la diferencia aritmética entre dos puntajes de Tal. La aplicación usa esa cifra como dato descriptivo que se interpreta con la evaluación clínica.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim TAL-07",
+        "symbol": "compareTal"
+      },
+      "tests": [
+        "core.tal_score#diferencia Tal -3",
+        "core.tal_score#diferencia Tal -1",
+        "core.tal_score#diferencia Tal 2",
+        "core.tal_score#diferencia Tal 0"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "primary",
+          "locator": "Tabla 2 p. 18 y tratamiento p. 30",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=30",
+          "scope": "Bronquiolitis según orientación técnica chilena",
+          "note": "El documento permite describir cambios con el puntaje y desaconseja la prueba de salbutamol de rutina. No se corroboró con ese localizador el par de corte Δ≥2 y plazo ≤20 min. No atribuir ambos valores como recomendación de esta guía."
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "p. 34, Prueba terapéutica con broncodilatador",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=34",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "scope": "Prueba selectiva con salbutamol en pacientes hospitalizados según la orientación chilena",
+          "note": "El documento contiene el criterio de caída ≥2 en ≤20 minutos por el mismo evaluador para esta prueba específica y señala la falta de evidencia que la sustente. La comparación general de la PWA sigue siendo descriptiva."
+        }
+      ],
+      "evidence": {
+        "standard": "design",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2028-12-04",
+        "triggers": [
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "design-decision",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Se conserva el cambio observado sin atribuir eficacia clínica a un umbral o plazo sin respaldo directo."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Sin diferencia mínima clínicamente importante validada internacionalmente (un estudio la está estableciendo: NCT06946264)."
+    },
+    {
+      "id": "TAL-08",
+      "section": "Tal › confiabilidad",
+      "statement": "El estudio multicéntrico de Concepción encontró baja confiabilidad interobservador (CCI 0,17). Como decisión de aplicación, se prefiere reevaluación con el mismo observador.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim TAL-08",
+        "symbol": "computeModifiedTal"
+      },
+      "tests": [
+        "core.tal_score#lactante 4m moderada"
+      ],
+      "sources": [
+        {
+          "ref": "LUARTE-2019",
+          "role": "primary",
+          "locator": "Resultados, Confiabilidad interobservador, p. e343",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.sap.org.ar/docs/publicaciones/archivosarg/2019/2019_117_4.pdf#page=128",
+          "scope": "Dos servicios de urgencia de Concepción, medición entre médicos y kinesiólogos",
+          "note": "El estudio reportó CCI 0,17 (IC95% 0,03–0,35). La preferencia por un mismo evaluador en el seguimiento es la aplicación práctica del producto ante baja concordancia."
+        },
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "supporting",
+          "locator": "CCI entre grupos de médicos",
+          "verification": "abstract",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Mejor confiabilidad en Israel."
+        }
+      ],
+      "evidence": {
+        "standard": "validation-study",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": []
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo del resultado numérico en el artículo original y atribución explícita de su aplicación."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TAL-09",
+      "section": "Tal › uso",
+      "statement": "No usar puntajes formales para predecir hospitalización o estadía; el Tal solo describe gravedad.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim TAL-09",
+        "symbol": "computeModifiedTal"
+      },
+      "tests": [
+        "core.tal_score#lactante 4m moderada"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R6 (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "PREDICT R6 débil"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

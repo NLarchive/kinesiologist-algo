@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UrgentCareEncounterContract",
+  "type": "object",
+  "properties": {
+    "input": {
+      "type": "object",
+      "required": [
+        "ageMonths",
+        "diagnosis",
+        "triage",
+        "vitals",
+        "spo2",
+        "tal",
+        "clearance",
+        "oxygen"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "ageMonths": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 72
+        },
+        "diagnosis": {
+          "enum": [
+            "bronquiolitis",
+            "sbo"
+          ]
+        },
+        "triage": {
+          "type": "object",
+          "required": [
+            "pat"
+          ],
+          "properties": {
+            "pat": {
+              "type": "object",
+              "required": [
+                "appearanceAbnormal",
+                "breathingAbnormal",
+                "circulationAbnormal"
+              ],
+              "properties": {
+                "appearanceAbnormal": {
+                  "type": "boolean"
+                },
+                "breathingAbnormal": {
+                  "type": "boolean"
+                },
+                "circulationAbnormal": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "redFlags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "riskFactors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "vitals": {
+          "type": "object",
+          "required": [
+            "rr"
+          ],
+          "properties": {
+            "rr": {
+              "type": "number"
+            },
+            "hr": {
+              "type": "number"
+            }
+          }
+        },
+        "spo2": {
+          "type": "number",
+          "minimum": 50,
+          "maximum": 100
+        },
+        "tal": {
+          "type": "object",
+          "required": [
+            "wheeze",
+            "retractions"
+          ]
+        },
+        "bronchiolitis": {
+          "type": "object"
+        },
+        "sbo": {
+          "type": "object"
+        },
+        "clearance": {
+          "type": "object"
+        },
+        "oxygen": {
+          "type": "object"
+        },
+        "discharge": {
+          "type": "object"
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": [
+        "status",
+        "path",
+        "levels",
+        "steps",
+        "summary"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "completed",
+            "halted"
+          ]
+        },
+        "path": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "disposition": {
+          "type": "string"
+        },
+        "talTotal": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "levels": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "rojo",
+              "amarillo",
+              "verde",
+              "info"
+            ]
+          }
+        },
+        "steps": {
+          "type": "object"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 40
+        },
+        "guidanceStates": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "bql_ambulatoria",
+              "bql_hospitalaria",
+              "bql_insuficiencia",
+              "sib_leve",
+              "sib_grave",
+              "hipoxemia_o2"
+            ]
+          }
+        },
+        "report": {
+          "type": "object",
+          "required": [
+            "diagnostico",
+            "destino",
+            "missing",
+            "findings"
+          ],
+          "properties": {
+            "missing": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "findings": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      }
+    }
+  }
+}

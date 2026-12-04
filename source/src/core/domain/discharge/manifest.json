@@ -1,0 +1,25 @@
+{
+  "id": "core.discharge",
+  "name": "Discharge readiness (international)",
+  "version": "2.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Alta desde urgencia (PREDICT 2025 R7), post hospitalización (NICE 2021) y en sibilancias (GINA 2025); signos de alarma NICE.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "CAREGIVER_RED_FLAGS",
+    "EDUCATION_ITEMS",
+    "dischargeReadiness"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "PREDICT-2025",
+    "NICE-NG9",
+    "GINA-2026",
+    "MINSAL-2024-BQL"
+  ]
+}

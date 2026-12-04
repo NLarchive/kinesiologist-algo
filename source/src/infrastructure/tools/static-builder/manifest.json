@@ -1,0 +1,18 @@
+{
+  "id": "infra.static_builder",
+  "name": "Static site builder",
+  "version": "1.0.0",
+  "type": "tool",
+  "layer": "infrastructure/tools",
+  "description": "Copia los anillos servidos al navegador a dist/ preservando rutas relativas.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "BROWSER_PATHS",
+    "planBuild",
+    "build"
+  ],
+  "relations": [],
+  "lifecycle": "stable"
+}

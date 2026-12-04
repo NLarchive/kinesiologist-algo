@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TriageContract",
+  "type": "object",
+  "functions": {
+    "assessTriage": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "pat"
+          ],
+          "properties": {
+            "pat": {
+              "type": "object",
+              "required": [
+                "appearanceAbnormal",
+                "breathingAbnormal",
+                "circulationAbnormal"
+              ]
+            },
+            "redFlags": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "riskFactors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "conditionContext": {
+              "type": "string"
+            },
+            "roomAirSpo2": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 100
+            },
+            "youngOrUnderlyingCondition": {
+              "type": "boolean"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "pat",
+          "level",
+          "kinesiologyAllowedNow",
+          "reasons",
+          "actions"
+        ],
+        "properties": {
+          "level": {
+            "enum": [
+              "rojo",
+              "amarillo",
+              "verde"
+            ]
+          },
+          "kinesiologyAllowedNow": {
+            "type": "boolean"
+          },
+          "reasons": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "classifyPAT": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "key",
+          "category",
+          "abnormalSides"
+        ]
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

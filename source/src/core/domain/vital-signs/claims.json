@@ -1,0 +1,334 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.vital_signs",
+  "file": "src/core/domain/vital-signs/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "VS-01",
+      "section": "Signos vitales › centiles de FR",
+      "statement": "Centiles p1-p99 de frecuencia respiratoria por banda de edad 0-6 años.",
+      "type": "reference-data",
+      "value": {
+        "source_table": "Web Table 4",
+        "bands": 9
+      },
+      "code": {
+        "marker": "@claim VS-01",
+        "symbol": "RR"
+      },
+      "tests": [
+        "core.vital_signs#FR 12-18m tabla completa",
+        "core.vital_signs#2 meses FR 62: >p90 y NICE >60"
+      ],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Web appendix, Web Table 4",
+          "verification": "author-appendix",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "OLEARY-2015",
+          "role": "alternative",
+          "locator": "Centiles de FR en urgencia pediátrica",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Población de urgencia; el resumen indica que APLS debería revisar FR de lactantes. Comparador, no usado en umbrales."
+        },
+        {
+          "ref": "BONAFIDE-2013",
+          "role": "alternative",
+          "locator": "Curvas de percentiles en hospitalizados",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Niños hospitalizados; comparador."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Revisión sistemática (69 estudios)"
+      },
+      "stability": "immutable",
+      "review": {
+        "interval_months": 60,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2031-12-03",
+        "triggers": []
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "corroboration": [
+        {
+          "url": "https://cdn.clinicaltrials.gov/large-docs/92/NCT04237792/Prot_000.pdf",
+          "what": "Reproducción íntegra de Web Table 4 (protocolo NCT04237792, apéndice 7)"
+        },
+        {
+          "url": "https://emergencymedicinecases.com/wp-content/uploads/2017/03/Pedatric-HR-Pocket-Card-Ep-89-PALS-pdf.pdf",
+          "what": "Columna p90 0-24 meses"
+        }
+      ]
+    },
+    {
+      "id": "VS-02",
+      "section": "Signos vitales › centiles de FC",
+      "statement": "Centiles p1-p99 de frecuencia cardiaca por banda de edad 0-6 años; los 63 valores coinciden con el apéndice de la autora (CORE-11 cerrado).",
+      "type": "reference-data",
+      "value": {
+        "source_table": "Web Table 5",
+        "bands": 9
+      },
+      "code": {
+        "marker": "@claim VS-02",
+        "symbol": "HR"
+      },
+      "tests": [
+        "core.vital_signs#FC 6-9m tabla completa",
+        "core.vital_signs#FC 2-3a tabla completa",
+        "core.vital_signs#4 meses FR 72 FC 185",
+        "core.vital_signs#10 meses bradicardia"
+      ],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Web appendix, Web Table 5 (copia alojada por S. Fleming)",
+          "verification": "author-appendix",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "OLEARY-2015",
+          "role": "alternative",
+          "locator": "Centiles de FC en urgencia",
+          "verification": "abstract",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Mediana de FC en urgencia mayor que Fleming: útil para interpretar al niño enfermo."
+        },
+        {
+          "ref": "BONAFIDE-2013",
+          "role": "alternative",
+          "locator": "Curvas de percentiles en hospitalizados",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Revisión sistemática (143 346 niños)"
+      },
+      "stability": "immutable",
+      "review": {
+        "interval_months": 60,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2031-12-03",
+        "triggers": []
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "corroboration": [
+        {
+          "url": "http://www.susz.me.uk/pubs/Fleming2011_Lancet_Webappendix.pdf",
+          "what": "Apéndice web completo (autora)"
+        },
+        {
+          "url": "https://emergencymedicinecases.com/wp-content/uploads/2017/03/Pedatric-HR-Pocket-Card-Ep-89-PALS-pdf.pdf",
+          "what": "p90 0-24 meses: 164/159/152/145/140/135"
+        },
+        {
+          "url": "https://pulmtools.com/tools/pediatric-vital-signs-calculator",
+          "what": "p1-p99 y mediana 6-12 meses"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9355312/table/T1",
+          "what": "Medianas y p10 0 meses-8 años"
+        },
+        {
+          "url": "https://cdn.clinicaltrials.gov/large-docs/31/NCT02751931/SAP_001.pdf",
+          "what": "Filas 3-4 y 4-6 años completas"
+        }
+      ]
+    },
+    {
+      "id": "VS-03",
+      "section": "Signos vitales › clasificación",
+      "statement": "Sobre p90 = alerta (amarillo); sobre p99 o bajo p1 = alarma (rojo).",
+      "type": "design-decision",
+      "value": {
+        "amber": ">p90",
+        "red": ">p99 o <p1"
+      },
+      "code": {
+        "marker": "@claim VS-03",
+        "symbol": "centileBand"
+      },
+      "tests": [
+        "core.vital_signs#2 meses normal",
+        "core.vital_signs#4 meses FR 72 FC 185"
+      ],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Discusión: centiles propuestos como puntos de corte",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Los autores proponen centiles; la asignación de colores es decisión de diseño."
+        }
+      ],
+      "evidence": {
+        "standard": "design",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2028-12-03",
+        "triggers": []
+      },
+      "validation": {
+        "status": "design-decision",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Fuentes secundarias advierten que p1/p99 no son límites de alarma validados al lado de la cama."
+    },
+    {
+      "id": "VS-04",
+      "section": "Signos vitales › FR > 60",
+      "statement": "FR > 60 rpm: considerar derivación a hospital (bronquiolitis).",
+      "type": "threshold",
+      "value": {
+        "rr_gt": 60
+      },
+      "code": {
+        "marker": "@claim VS-04",
+        "symbol": null
+      },
+      "tests": [
+        "core.vital_signs#2 meses FR 62: >p90 y NICE >60"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones: «Consider referral… respiratory rate over 60»",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Recomendación NICE (considerar)"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "VS-05",
+      "section": "Signos vitales › FR > 70",
+      "statement": "FR > 70 rpm: dificultad respiratoria grave, derivación inmediata.",
+      "type": "threshold",
+      "value": {
+        "rr_gt": 70
+      },
+      "code": {
+        "marker": "@claim VS-05",
+        "symbol": null
+      },
+      "tests": [
+        "core.vital_signs#4 meses FR 72 FC 185"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones: derivación inmediata, «respiratory rate over 70»",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Recomendación NICE"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

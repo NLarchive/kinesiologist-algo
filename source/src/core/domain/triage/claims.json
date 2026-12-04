@@ -1,0 +1,311 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.triage",
+  "file": "src/core/domain/triage/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "TRI-01",
+      "section": "Triage › TEP",
+      "statement": "El TEP observa apariencia, trabajo respiratorio y circulación cutánea. La aplicación registra ocho combinaciones posibles. Para apariencia normal con trabajo respiratorio y circulación alterados, utiliza una descripción local de los dos hallazgos.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim TRI-01",
+        "symbol": "PAT_CATEGORIES"
+      },
+      "tests": [
+        "core.triage#estable",
+        "core.triage#dificultad respiratoria",
+        "core.triage#insuficiencia respiratoria",
+        "core.triage#falla cardiopulmonar"
+      ],
+      "sources": [
+        {
+          "ref": "DIECKMANN-2010",
+          "role": "primary",
+          "locator": "pp. 312–315, figura 1 y tabla 4",
+          "verification": "primary-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://media.emscimprovement.center/documents/Pediatric_Assessment_Triangle_Dieckmann_Article.pdf#page=3",
+          "note": "La tabla 4 presenta siete categorías clínicas. La combinación 011, con apariencia normal y las otras dos dimensiones alteradas, se etiqueta descriptivamente en la aplicación."
+        },
+        {
+          "ref": "FERNANDEZ-2017",
+          "role": "supporting",
+          "locator": "Revisión de utilidad en urgencias",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "HORECZKO-2013",
+          "role": "supporting",
+          "locator": "Precisión aplicado por enfermería",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": []
+      },
+      "validation": {
+        "status": "design-decision",
+        "method": "Cotejo con Dieckmann, tabla 4, y distinción de una etiqueta descriptiva de la aplicación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "La combinación trabajo respiratorio + circulación sin alteración de apariencia no es categoría clásica: decisión de implementación."
+    },
+    {
+      "id": "TRI-02",
+      "section": "Triage › banderas rojas",
+      "statement": "El triage conserva señales de emergencia y clasifica la saturación en aire ambiente por condición y ámbito. En fiebre, despertar solo con estímulo prolongado y llene capilar aislado ≥3 s son hallazgos intermedios; los signos de shock o alteración importante de conciencia prevalecen. Los colores del resultado orientan la prioridad de la evaluación kinésica.",
+      "type": "threshold",
+      "value": {
+        "febrile_ng143": {
+          "locator": "§§1.2.5–1.2.9 y 1.5.21",
+          "link": "https://www.nice.org.uk/guidance/ng143/chapter/recommendations",
+          "intermediate": "Despierta solo con estímulo prolongado o llene capilar ≥3 s",
+          "high": "No despierta o no se mantiene despierto al ser estimulado; no responde a señales sociales",
+          "oxygen": "SpO2 <92% en aire o signos de shock"
+        },
+        "bronchiolitis_ng9_primary": {
+          "locator": "§§1.1.10 y 1.2.1–1.2.2",
+          "room_air_spo2_below_92": "considerar derivación"
+        },
+        "bronchiolitis_ng9_secondary": {
+          "locator": "§1.3.2",
+          "room_air_spo2": "<90% si ≥6 semanas sin condición de base; <92% si <6 semanas o condición de base"
+        },
+        "wheeze_gina_2026": {
+          "locator": "Cuadros 12-1 y 12-3",
+          "room_air_spo2_below_92": "traslado inmediato en primaria"
+        },
+        "bronchiolitis_minsal_2024": {
+          "locator": "pp. 30 y 35",
+          "spo2_93_or_lower": "criterio de hospitalización",
+          "perfusion": "Llene capilar prolongado en contexto de deterioro clínico"
+        }
+      },
+      "code": {
+        "marker": "@claim TRI-02",
+        "symbol": "RED_FLAGS"
+      },
+      "tests": [
+        "core.triage#apnea con TEP normal",
+        "core.triage#Fiebre: despertar solo con estímulo prolongado",
+        "core.triage#Fiebre: llene capilar aislado",
+        "core.triage#Fiebre: signos de shock prevalecen",
+        "core.triage#Bronquiolitis primaria: 91 considera derivación",
+        "core.triage#Bronquiolitis hospital: 90 sin condiciones no cruza el umbral",
+        "core.triage#Bronquiolitis hospital: 91 en menor de 6 semanas",
+        "core.triage#Sibilancias primaria: 91 indica traslado",
+        "core.triage#Sibilancias primaria: 92 no cruza el umbral",
+        "core.triage#Comparador MINSAL: 93 es criterio de hospitalización"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG143",
+          "role": "primary",
+          "locator": "Tabla 2; §§1.2.5–1.2.9 y 1.5.21",
+          "locator_url": "https://www.nice.org.uk/guidance/ng143/chapter/recommendations",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "note": "El llene capilar aislado y el despertar solo con estímulo prolongado son intermedios en fiebre; la señal de saturación respalda la indicación de oxígeno."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §§1.2.1–1.2.2",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "partial",
+          "note": "Los signos de gravedad ameritan derivación inmediata en bronquiolitis. SpO₂ persistentemente <92% respirando aire se enumera como motivo para considerar derivación, con un nivel de urgencia distinto del traslado por asma.",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "GINA-2025",
+          "role": "supporting",
+          "locator": "Box 12-3",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Criterios de traslado (llene capilar ≥ 3 s)",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "supporting",
+          "locator": "Box 12-3, p. 219",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, atención primaria",
+          "agreement": "partial",
+          "note": "Verifica el criterio de SpO₂ <92% en aire ambiente para traslado por exacerbación asmática. No valida por sí solo los umbrales o hallazgos combinados del triage general.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=220",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "Recomendación NICE"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Informe GINA anual (cada mayo)",
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "La aplicación no usa la tabla de fiebre como algoritmo de sepsis; preserva el TEP y escala signos de shock. Criterios de ingreso o derivación se muestran según contexto."
+    },
+    {
+      "id": "TRI-03",
+      "section": "Triage › factores de riesgo",
+      "statement": "Enfermedad pulmonar crónica, cardiopatía significativa, < 3 meses, prematurez (< 32 sem), neuromuscular, inmunodeficiencia; PREDICT agrega humo de tabaco y condiciones genéticas.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim TRI-03",
+        "symbol": "RISK_FACTORS"
+      },
+      "tests": [
+        "core.triage#menor de 3 meses sube a amarillo",
+        "core.triage#exposición a humo es factor de riesgo"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Factores de riesgo de enfermedad grave",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R2 (fuerte)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "NICE; PREDICT R2 fuerte"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "TRI-04",
+      "section": "Triage › compuerta",
+      "statement": "Triage rojo bloquea cualquier intervención kinésica hasta estabilización médica.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim TRI-04",
+        "symbol": "assessTriage"
+      },
+      "tests": [
+        "core.triage#insuficiencia respiratoria"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Derivación inmediata ante signos de gravedad",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "La compuerta es inferencia de diseño a partir de las recomendaciones."
+        }
+      ],
+      "evidence": {
+        "standard": "design",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2028-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "design-decision",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

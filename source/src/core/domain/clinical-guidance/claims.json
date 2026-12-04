@@ -1,0 +1,529 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.clinical_guidance",
+  "file": "src/core/domain/clinical-guidance/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "CG-01",
+      "section": "Guía por estado › diferenciales de bronquiolitis",
+      "statement": "Considerar neumonía (y sepsis) si fiebre > 39 °C y/o crépitos focales persistentes; considerar sibilancias inducidas por virus o asma de inicio precoz en lactantes mayores con sibilancias persistentes sin crépitos, episodios recurrentes o atopia personal/familiar.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-01",
+        "symbol": "BRONCHIOLITIS_DIFFERENTIALS"
+      },
+      "tests": [
+        "core.clinical_guidance#bronquiolitis domicilio: diferenciales neumonía y sibilancias virales"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones 1.1 (diagnóstico): neumonía > 39 °C / crépitos focales; sibilancias virales/asma precoz",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-02",
+      "section": "Guía por estado › exámenes en bronquiolitis",
+      "statement": "SpO2 en todo lactante con sospecha (también en APS si hay oxímetro); evaluar hidratación; NO exámenes de sangre de rutina; NO radiografía de rutina (puede simular neumonía), considerarla si se plantea UCI; gas capilar no rutinario, considerar con deterioro respiratorio grave que requiere FiO2 > 50% o ante sospecha de insuficiencia respiratoria inminente.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-02",
+        "symbol": "BRONCHIOLITIS_EXAMS"
+      },
+      "tests": [
+        "core.clinical_guidance#bronquiolitis domicilio: SpO2 e hidratación de rutina; sangre y radiografía no",
+        "core.clinical_guidance#bronquiolitis hospitalaria: gas capilar no rutinario con FiO2 > 50%",
+        "core.clinical_guidance#hipoxemia en O2: oximetría, radiografía y gas capilar"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 1.3.1–1.3.8 y 1.4.9–1.4.10",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "scope": "Lactantes y niños con sospecha o diagnóstico de bronquiolitis",
+          "note": "El gas capilar se considera en deterioro grave con requerimiento de FiO2 > 50% o con sospecha de insuficiencia inminente."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Lectura de recomendaciones oficiales y cotejo con la guía mostrada.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-03",
+      "section": "Guía por estado › reevaluación",
+      "statement": "En cada reevaluación repetir FR, esfuerzo y SpO2; la escala de Tal debe aplicarla el mismo evaluador por su baja confiabilidad interobservador.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-03",
+        "symbol": "REASSESSMENT"
+      },
+      "tests": [
+        "core.clinical_guidance#reevaluación: Tal por el mismo evaluador"
+      ],
+      "sources": [
+        {
+          "ref": "LUARTE-2019",
+          "role": "primary",
+          "locator": "Resultados: CCI interobservador 0,17 (Tal modificado, población chilena)",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "NICE-NG9",
+          "role": "supporting",
+          "locator": "Recomendaciones 1.3 (SpO2 en la evaluación)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2028-12-03",
+        "triggers": [
+          "Nuevo estudio de confiabilidad del Tal",
+          "Retroalimentación del piloto"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-04",
+      "section": "Guía por estado › soporte en bronquiolitis",
+      "statement": "Sonda NG/OG si no ingiere suficiente por boca; fluidos isotónicos IV si no tolera la sonda o hay insuficiencia inminente; considerar CPAP en insuficiencia inminente; aspirar vía aérea superior ante apnea aunque no haya secreciones.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-04",
+        "symbol": "BRONCHIOLITIS_SUPPORT"
+      },
+      "tests": [
+        "core.clinical_guidance#bronquiolitis hospitalaria: gas capilar no rutinario con FiO2 > 50%",
+        "core.clinical_guidance#insuficiencia inminente: CPAP y fluidos IV"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones 1.4 (manejo): fluidos por sonda/IV isotónicos, CPAP en insuficiencia inminente, aspiración ante apnea",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-05",
+      "section": "Guía por estado › diferenciales de sibilancias ≤ 5 años",
+      "statement": "La guía muestra los diagnósticos diferenciales de asma en niños de hasta 5 años del cuadro 10-4 de GINA 2026 con pistas propias para cada condición, incluida tuberculosis.",
+      "type": "reference-data",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-05",
+        "symbol": "WHEEZE_DIFFERENTIALS"
+      },
+      "tests": [
+        "core.clinical_guidance#sibilancias leve: 13 diferenciales GINA y SpO2 previa"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Cap. ≤ 5 años, tabla de diagnósticos diferenciales comunes",
+          "verification": "secondary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Lista tomada de una reproducción secundaria del capítulo GINA; la pista clínica («sospechar ante…») es síntesis del agente. Confirmar contra el PDF oficial (CORE-17)."
+        },
+        {
+          "ref": "GINA-2026",
+          "role": "primary",
+          "verification": "guideline-text",
+          "checked": "2026-12-04",
+          "locator": "Box 10-4, p. 199",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=200",
+          "scope": "Diagnóstico diferencial de asma en niños de 5 años o menos",
+          "agreement": "agrees",
+          "note": "Cotejo fila por fila. El cuadro incluye tuberculosis ante tos húmeda persistente o en el diagnóstico diferencial de una presentación focal. Cada pista remite a su propia condición."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Nueva edición anual de GINA (capítulo ≤ 5 años)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo de texto original, alcance e implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-06",
+      "section": "Guía por estado › mediciones en sibilancias ≤ 5 años",
+      "statement": "Medir SpO2 antes de oxígeno o broncodilatador. SpO2 < 92% al ingreso se asocia con mayor morbilidad y probable hospitalización. Reevaluar gravedad a la hora o antes.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-06",
+        "symbol": "WHEEZE_EXAMS"
+      },
+      "tests": [
+        "core.clinical_guidance#sibilancias leve: 13 diferenciales GINA y SpO2 previa"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "primary",
+          "locator": "Cap. ≤ 5 años, evaluación de la exacerbación (oximetría de pulso)",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "note": "Cifra 92% confirmada por lectura asistida; confirmar literal (CORE-17)."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Evaluación inicial pp. 215–217 y reevaluación en Boxes 12-5/12-7",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "La guía establece oximetría antes de tratamiento, asociación de mayor morbilidad por debajo del 92% y reevaluación a una hora o antes.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Nueva edición anual de GINA (capítulo ≤ 5 años)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto oficial y la sección de reevaluación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-07",
+      "section": "Guía por estado › cuidado en domicilio",
+      "statement": "Antes del alta: información de seguridad y signos de alarma (verbal y escrita); aseo/aspiración nasal solo si las secreciones dificultan respirar o alimentarse; seguimiento local.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-07",
+        "symbol": "HOME_CARE"
+      },
+      "tests": [
+        "core.clinical_guidance#bronquiolitis domicilio: diferenciales neumonía y sibilancias virales"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendación 1.6.1 (información clave de seguridad) y 1.4 (aspiración no rutinaria)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R7 (criterios de alta segura) y aspiración nasal",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-08",
+      "section": "Guía por estado › composición de estados",
+      "statement": "Seis estados con guía específica (bronquiolitis domicilio / derivación-hospitalización / insuficiencia inminente; sibilancias leve / moderada-grave; hipoxemia en O2), cada uno combina los ítems con fuente CG-01…07 y remite a las vías que contienen fármacos y dosis.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-08",
+        "symbol": "STATES"
+      },
+      "tests": [
+        "core.clinical_guidance#sibilancias grave: tratamiento remite a vía SBO",
+        "core.clinical_guidance#lista de 6 estados"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Estructura de la guía (diagnóstico, evaluación, manejo)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "GINA-2025",
+          "role": "supporting",
+          "locator": "Cap. ≤ 5 años (manejo de exacerbaciones)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2028-12-03",
+        "triggers": [
+          "Retroalimentación del piloto",
+          "Cambio de vías"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "CG-09",
+      "section": "Guía por estado › asignación del estado",
+      "statement": "La guía contextual se elige por disposición en bronquiolitis, respuesta y gravedad en SBO, oxígeno iniciado o escalamiento de CNAF. En SBO, evaluación inicial sin gravedad y reevaluación sin respuesta registrada quedan pendientes. Mejoría en observación usa la guía leve solo si se documenta gravedad leve. En sibilancias, el oxígeno pertenece a la vía SBO.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim CG-09",
+        "symbol": "stateFor"
+      },
+      "tests": [
+        "core.clinical_guidance#estado: bronquiolitis alta → ambulatoria",
+        "core.clinical_guidance#estado: SBO moderada → sib_grave",
+        "core.clinical_guidance#estado: falla CNAF → insuficiencia",
+        "core.clinical_guidance#estado: oxígeno iniciado → hipoxemia",
+        "core.clinical_guidance#estado: oxígeno en sibilancias → sin guía de bronquiolitis",
+        "core.clinical_guidance#estado: SBO sin gravedad inicial registrada",
+        "core.clinical_guidance#estado: SBO mejoría parcial moderada"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R8a (< 12 meses primer episodio = bronquiolitis) y escalamiento de CNAF",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "GINA-2025",
+          "role": "supporting",
+          "locator": "Cap. ≤ 5 años (gravedad y respuesta a la 1ª hora)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "GINA-2026",
+          "role": "supporting",
+          "locator": "Boxes 12-5 y 12-7",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "note": "La guía sustenta las categorías clínicas y su reevaluación; la elección de tarjeta es un diseño del producto."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2028-12-04",
+        "triggers": [
+          "Cambio en las decisiones de las vías"
+        ]
+      },
+      "validation": {
+        "status": "design-decision",
+        "method": "Comprobación del mapeo de estados del producto y de sus referencias clínicas.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

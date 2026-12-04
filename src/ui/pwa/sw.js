@@ -1,6 +1,6 @@
 // The static builder assigns a cache version from the deployed files.
 // tools/ui-smoke.mjs verifies that every browser module is listed here and exists.
-const CACHE_VERSION = '60280dd4a420746e0b4ad394ea9fc7bb828e55d5b280cbc2e1ef1bf39511ec9f';
+const CACHE_VERSION = 'f164bed85c890cddb894287e9c5bcce38bff2983e3d263298914832ab1018b7c';
 const DOMAIN = ['evidence', 'vital-signs', 'tal-score', 'triage', 'bronchiolitis-pathway', 'sbo-pathway', 'airway-clearance', 'oxygen-therapy', 'discharge', 'clinical-guidance', 'clinical-signs', 'encounter-report'];
 const PRECACHE = [
   './', './index.html', './styles.css', './app.js', './pages.js', './composition-root.js', './manifest.webmanifest',

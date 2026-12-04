@@ -1,0 +1,4093 @@
+{
+  "generated": "2026-12-04",
+  "note": "Generado por tools/check-claims.mjs --write. Editar los claims.json de cada unidad, no este archivo.",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "summary": {
+    "total": 86,
+    "by_stability": {
+      "immutable": 5,
+      "design": 7,
+      "guideline": 47,
+      "stable": 14,
+      "local": 6,
+      "emerging": 7
+    },
+    "by_validation": {
+      "validated": 80,
+      "design-decision": 6
+    },
+    "by_release_review": {
+      "documentary": 80,
+      "design-decision": 6
+    },
+    "release_review_open": 0,
+    "by_standard": {
+      "international": 68,
+      "design": 5,
+      "validation-study": 6,
+      "national": 7
+    },
+    "clinical_review_pending": 86,
+    "unresolved_discrepancies": 0,
+    "next_due": "2027-06-04"
+  },
+  "claims": [
+    {
+      "id": "VS-01",
+      "unit": "core.vital_signs",
+      "file": "src/core/domain/vital-signs/claims.json",
+      "section": "Signos vitales › centiles de FR",
+      "statement": "Centiles p1-p99 de frecuencia respiratoria por banda de edad 0-6 años.",
+      "stability": "immutable",
+      "next_due": "2031-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "FLEMING-2011"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "FLEMING-2011"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Web appendix, Web Table 4",
+          "verification": "author-appendix",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1016/S0140-6736(10)62226-X"
+        },
+        {
+          "ref": "OLEARY-2015",
+          "role": "alternative",
+          "locator": "Centiles de FR en urgencia pediátrica",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Población de urgencia; el resumen indica que APLS debería revisar FR de lactantes. Comparador, no usado en umbrales.",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4518754"
+        },
+        {
+          "ref": "BONAFIDE-2013",
+          "role": "alternative",
+          "locator": "Curvas de percentiles en hospitalizados",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Niños hospitalizados; comparador.",
+          "link": "https://doi.org/10.1542/peds.2012-2443"
+        }
+      ]
+    },
+    {
+      "id": "VS-02",
+      "unit": "core.vital_signs",
+      "file": "src/core/domain/vital-signs/claims.json",
+      "section": "Signos vitales › centiles de FC",
+      "statement": "Centiles p1-p99 de frecuencia cardiaca por banda de edad 0-6 años; los 63 valores coinciden con el apéndice de la autora (CORE-11 cerrado).",
+      "stability": "immutable",
+      "next_due": "2031-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "FLEMING-2011"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "FLEMING-2011"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Web appendix, Web Table 5 (copia alojada por S. Fleming)",
+          "verification": "author-appendix",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1016/S0140-6736(10)62226-X"
+        },
+        {
+          "ref": "OLEARY-2015",
+          "role": "alternative",
+          "locator": "Centiles de FC en urgencia",
+          "verification": "abstract",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Mediana de FC en urgencia mayor que Fleming: útil para interpretar al niño enfermo.",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4518754"
+        },
+        {
+          "ref": "BONAFIDE-2013",
+          "role": "alternative",
+          "locator": "Curvas de percentiles en hospitalizados",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1542/peds.2012-2443"
+        }
+      ]
+    },
+    {
+      "id": "VS-03",
+      "unit": "core.vital_signs",
+      "file": "src/core/domain/vital-signs/claims.json",
+      "section": "Signos vitales › clasificación",
+      "statement": "Sobre p90 = alerta (amarillo); sobre p99 o bajo p1 = alarma (rojo).",
+      "stability": "design",
+      "next_due": "2028-12-03",
+      "validation": "design-decision",
+      "release_review": {
+        "status": "design-decision"
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "FLEMING-2011"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Discusión: centiles propuestos como puntos de corte",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Los autores proponen centiles; la asignación de colores es decisión de diseño.",
+          "link": "https://doi.org/10.1016/S0140-6736(10)62226-X"
+        }
+      ]
+    },
+    {
+      "id": "VS-04",
+      "unit": "core.vital_signs",
+      "file": "src/core/domain/vital-signs/claims.json",
+      "section": "Signos vitales › FR > 60",
+      "statement": "FR > 60 rpm: considerar derivación a hospital (bronquiolitis).",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones: «Consider referral… respiratory rate over 60»",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "VS-05",
+      "unit": "core.vital_signs",
+      "file": "src/core/domain/vital-signs/claims.json",
+      "section": "Signos vitales › FR > 70",
+      "statement": "FR > 70 rpm: dificultad respiratoria grave, derivación inmediata.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones: derivación inmediata, «respiratory rate over 70»",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "TAL-01",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › ítem FR",
+      "statement": "Cortes de FR: < 6 m ≤40/41-55/56-70/≥71; ≥ 6 m ≤30/31-45/46-60/≥61.",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2013-GES-IRA"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GOLAN-TRIPTO-2018"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "Tabla del Modified Tal Score",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "note": "Validación internacional del instrumento; tabla confirmada vía documentos nacionales.",
+          "link": "https://doi.org/10.1002/ppul.24007"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "Confirma los intervalos, pero los encabezados dicen menor y mayor de seis meses, sin resolver el día exacto de corte.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "supporting",
+          "locator": "Tabla 1 p. 19",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "scope": "Variante chilena del Tal modificado con cianosis para menores de 3 años según GES 2013",
+          "note": "La tabla define las dos bandas como menor de 6 meses y desde los 6 meses cumplidos y confirma los cuatro intervalos.",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "TAL-02",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › ítem sibilancias",
+      "statement": "Sibilancias 0-3: ausentes / espiratorias con fonendo / insp.-esp. con fonendo / audibles sin fonendo.",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2013-GES-IRA"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GOLAN-TRIPTO-2018"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "Componentes del MTS",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1002/ppul.24007"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "Confirma la progresión y el uso del estetoscopio en los niveles 2 y 3; no lo especifica en el nivel 1 e incluye crepitaciones.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "supporting",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "locator": "Tabla 1 p. 19",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "checked": "2026-12-04",
+          "scope": "Variante chilena del Tal modificado con cianosis para menores de 3 años según GES 2013",
+          "note": "Confirma las cuatro categorías incluidas la primera con fonendoscopio y la última audible a distancia.",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "TAL-03",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › ítem SpO2",
+      "statement": "SpO2 ≥95→0, 92-94→1, 90-91→2, ≤89→3 (reemplaza cianosis).",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2024-BQL"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GOLAN-TRIPTO-2018"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "El MTS reemplaza «cianosis» por SpO2",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1002/ppul.24007"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "La tabla de la variante chilena muestra los cuatro cortes de SpO2 en aire ambiente junto a sus descriptores de cianosis.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "TAL-04",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › ítem cianosis",
+      "statement": "Cianosis 0-3 de la variante chilena del Tal modificado (GES 2013): ausente / peribucal al llanto / peribucal en reposo / generalizada en reposo.",
+      "stability": "immutable",
+      "next_due": "2031-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2013-GES-IRA"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "MINSAL-2013-GES-IRA"
+      ],
+      "comparators": [
+        "TAL-1983"
+      ],
+      "sources": [
+        {
+          "ref": "TAL-1983",
+          "role": "comparator",
+          "locator": "Escala original",
+          "verification": "secondary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Referencia histórica. Este registro atribuye el conjunto de descriptores a la tabla chilena de 2013.",
+          "link": "https://pubmed.ncbi.nlm.nih.gov/?term=Tal+A%5Bau%5D+dexamethasone+salbutamol+acute+wheezing+infants+1983"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "primary",
+          "locator": "Tabla 1 p. 19",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "scope": "Variante chilena del Tal modificado con cianosis para menores de 3 años según GES 2013",
+          "note": "La tabla ministerial identifica esta como variante chilena con cianosis y confirma las cuatro categorías.",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "verification": "guideline-text",
+          "locator": "Tabla 2 p. 18, descriptores de cianosis",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "scope": "Comparación con la variante chilena en bronquiolitis",
+          "note": "Confirma la progresión de cianosis en el cuadro chileno. No certifica por sí sola la atribución a la publicación original de 1983.",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "TAL-05",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › ítem retracción",
+      "statement": "Musculatura accesoria 0–3 en la tabla chilena: ausente, hundimiento leve o subcostal, hundimiento moderado o intercostal, y hundimiento moderado o marcado con cabeceo o tiraje supraesternal o supraclavicular.",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2024-BQL"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GOLAN-TRIPTO-2018"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "primary",
+          "locator": "Componentes del MTS (uso de musculatura accesoria)",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1002/ppul.24007"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "supporting",
+          "locator": "Tabla 2 p. 18",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "note": "Los descriptores de la aplicación usan la progresión de la tabla 2 chilena, que incluye cabeceo y tiraje supraesternal o supraclavicular en el nivel 3.",
+          "scope": "Tabulación de la variante chilena del Tal modificado en bronquiolitis",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        }
+      ]
+    },
+    {
+      "id": "TAL-06",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › gravedad",
+      "statement": "Total 0-12: ≤5 leve, 6-8 moderada, ≥9 grave.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2024-BQL"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "MINSAL-2024-BQL"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "primary",
+          "locator": "Evaluación de gravedad, p. 18 y tabla 2",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "scope": "Clasificación local de bronquiolitis con Tal modificado",
+          "note": "La versión oficial confirma las tres categorías del puntaje local. Describir gravedad de Tal no equivale a decidir ingreso o pronóstico.",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "supporting",
+          "locator": "Clasificación del SBO",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf"
+        },
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "supporting",
+          "locator": "Puntaje 0-12",
+          "verification": "secondary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "El estudio valida el puntaje; los cortes de categoría provienen de las guías nacionales.",
+          "link": "https://doi.org/10.1002/ppul.24007"
+        }
+      ]
+    },
+    {
+      "id": "TAL-07",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › comparación de mediciones",
+      "statement": "La comparación muestra la diferencia aritmética entre dos puntajes de Tal. La aplicación usa esa cifra como dato descriptivo que se interpreta con la evaluación clínica.",
+      "stability": "design",
+      "next_due": "2028-12-04",
+      "validation": "design-decision",
+      "release_review": {
+        "status": "design-decision"
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "MINSAL-2024-BQL"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "primary",
+          "locator": "Tabla 2 p. 18 y tratamiento p. 30",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=30",
+          "scope": "Bronquiolitis según orientación técnica chilena",
+          "note": "El documento permite describir cambios con el puntaje y desaconseja la prueba de salbutamol de rutina. No se corroboró con ese localizador el par de corte Δ≥2 y plazo ≤20 min. No atribuir ambos valores como recomendación de esta guía.",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=30"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "p. 34, Prueba terapéutica con broncodilatador",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=34",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "scope": "Prueba selectiva con salbutamol en pacientes hospitalizados según la orientación chilena",
+          "note": "El documento contiene el criterio de caída ≥2 en ≤20 minutos por el mismo evaluador para esta prueba específica y señala la falta de evidencia que la sustente. La comparación general de la PWA sigue siendo descriptiva.",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=34"
+        }
+      ]
+    },
+    {
+      "id": "TAL-08",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › confiabilidad",
+      "statement": "El estudio multicéntrico de Concepción encontró baja confiabilidad interobservador (CCI 0,17). Como decisión de aplicación, se prefiere reevaluación con el mismo observador.",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "LUARTE-2019"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "LUARTE-2019"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "LUARTE-2019",
+          "role": "primary",
+          "locator": "Resultados, Confiabilidad interobservador, p. e343",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.sap.org.ar/docs/publicaciones/archivosarg/2019/2019_117_4.pdf#page=128",
+          "scope": "Dos servicios de urgencia de Concepción, medición entre médicos y kinesiólogos",
+          "note": "El estudio reportó CCI 0,17 (IC95% 0,03–0,35). La preferencia por un mismo evaluador en el seguimiento es la aplicación práctica del producto ante baja concordancia.",
+          "link": "https://www.sap.org.ar/docs/publicaciones/archivosarg/2019/2019_117_4.pdf#page=128"
+        },
+        {
+          "ref": "GOLAN-TRIPTO-2018",
+          "role": "supporting",
+          "locator": "CCI entre grupos de médicos",
+          "verification": "abstract",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Mejor confiabilidad en Israel.",
+          "link": "https://doi.org/10.1002/ppul.24007"
+        }
+      ]
+    },
+    {
+      "id": "TAL-09",
+      "unit": "core.tal_score",
+      "file": "src/core/domain/tal-score/claims.json",
+      "section": "Tal › uso",
+      "statement": "No usar puntajes formales para predecir hospitalización o estadía; el Tal solo describe gravedad.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R6 (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "TRI-01",
+      "unit": "core.triage",
+      "file": "src/core/domain/triage/claims.json",
+      "section": "Triage › TEP",
+      "statement": "El TEP observa apariencia, trabajo respiratorio y circulación cutánea. La aplicación registra ocho combinaciones posibles. Para apariencia normal con trabajo respiratorio y circulación alterados, utiliza una descripción local de los dos hallazgos.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "design-decision",
+      "release_review": {
+        "status": "design-decision"
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DIECKMANN-2010"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "DIECKMANN-2010",
+          "role": "primary",
+          "locator": "pp. 312–315, figura 1 y tabla 4",
+          "verification": "primary-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "locator_url": "https://media.emscimprovement.center/documents/Pediatric_Assessment_Triangle_Dieckmann_Article.pdf#page=3",
+          "note": "La tabla 4 presenta siete categorías clínicas. La combinación 011, con apariencia normal y las otras dos dimensiones alteradas, se etiqueta descriptivamente en la aplicación.",
+          "link": "https://media.emscimprovement.center/documents/Pediatric_Assessment_Triangle_Dieckmann_Article.pdf#page=3"
+        },
+        {
+          "ref": "FERNANDEZ-2017",
+          "role": "supporting",
+          "locator": "Revisión de utilidad en urgencias",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.scielo.br/j/jped/a/5d8m7zZKJXcwDV9YM8cgFHx/?lang=en"
+        },
+        {
+          "ref": "HORECZKO-2013",
+          "role": "supporting",
+          "locator": "Precisión aplicado por enfermería",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4318552"
+        }
+      ]
+    },
+    {
+      "id": "TRI-02",
+      "unit": "core.triage",
+      "file": "src/core/domain/triage/claims.json",
+      "section": "Triage › banderas rojas",
+      "statement": "El triage conserva señales de emergencia y clasifica la saturación en aire ambiente por condición y ámbito. En fiebre, despertar solo con estímulo prolongado y llene capilar aislado ≥3 s son hallazgos intermedios; los signos de shock o alteración importante de conciencia prevalecen. Los colores del resultado orientan la prioridad de la evaluación kinésica.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG143"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG143",
+        "NICE-NG9"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG143",
+          "role": "primary",
+          "locator": "Tabla 2; §§1.2.5–1.2.9 y 1.5.21",
+          "locator_url": "https://www.nice.org.uk/guidance/ng143/chapter/recommendations",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "note": "El llene capilar aislado y el despertar solo con estímulo prolongado son intermedios en fiebre; la señal de saturación respalda la indicación de oxígeno.",
+          "link": "https://www.nice.org.uk/guidance/ng143/chapter/recommendations"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §§1.2.1–1.2.2",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "partial",
+          "note": "Los signos de gravedad ameritan derivación inmediata en bronquiolitis. SpO₂ persistentemente <92% respirando aire se enumera como motivo para considerar derivación, con un nivel de urgencia distinto del traslado por asma.",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "GINA-2025",
+          "role": "supporting",
+          "locator": "Box 12-3",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Criterios de traslado (llene capilar ≥ 3 s)",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "supporting",
+          "locator": "Box 12-3, p. 219",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, atención primaria",
+          "agreement": "partial",
+          "note": "Verifica el criterio de SpO₂ <92% en aire ambiente para traslado por exacerbación asmática. No valida por sí solo los umbrales o hallazgos combinados del triage general.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=220",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=220"
+        }
+      ]
+    },
+    {
+      "id": "TRI-03",
+      "unit": "core.triage",
+      "file": "src/core/domain/triage/claims.json",
+      "section": "Triage › factores de riesgo",
+      "statement": "Enfermedad pulmonar crónica, cardiopatía significativa, < 3 meses, prematurez (< 32 sem), neuromuscular, inmunodeficiencia; PREDICT agrega humo de tabaco y condiciones genéticas.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Factores de riesgo de enfermedad grave",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R2 (fuerte)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "TRI-04",
+      "unit": "core.triage",
+      "file": "src/core/domain/triage/claims.json",
+      "section": "Triage › compuerta",
+      "statement": "Triage rojo bloquea cualquier intervención kinésica hasta estabilización médica.",
+      "stability": "design",
+      "next_due": "2028-12-03",
+      "validation": "design-decision",
+      "release_review": {
+        "status": "design-decision"
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Derivación inmediata ante signos de gravedad",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "La compuerta es inferencia de diseño a partir de las recomendaciones.",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "BQL-01",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › edad",
+      "statement": "El umbral de seis semanas usa semanas confirmadas. Con edad de hasta dos meses y sin semanas confirmadas, la aplicación aplica provisionalmente el umbral de SpO2 de 92%.",
+      "stability": "immutable",
+      "next_due": "2031-12-03",
+      "validation": "design-decision",
+      "release_review": {
+        "status": "design-decision"
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §§1.3.2 y 1.4.4",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "El corte clínico de seis semanas proviene de NICE. El umbral provisional cuando falta edad exacta es una decisión conservadora de la aplicación.",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "BQL-02",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › umbral SpO2",
+      "statement": "SpO2 persistente < 90% (≥ 6 semanas) o < 92% (< 6 semanas o condición de base) para ingreso y oxígeno.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Admission / oxygen thresholds (2021)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R12b (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "AAP-2014",
+          "role": "supporting",
+          "locator": "O2 no necesario si SpO2 > 90%",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1542/peds.2014-2742"
+        },
+        {
+          "ref": "CUNNINGHAM-2015",
+          "role": "supporting",
+          "locator": "ECA BIDS: 90% equivalente a 94%",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1016/S0140-6736(15)00163-4"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "SpO2 ≤ 93%",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "BQL-03",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › derivación inmediata",
+      "statement": "APS/SAPU: apnea, gravemente enfermo, dificultad grave (quejido, retracción marcada, FR > 70) o cianosis central → derivación de emergencia.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §1.2.1, derivación de emergencia",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "La fuente confirma el escalamiento inmediato por apnea observada o referida, aspecto grave, dificultad respiratoria grave o cianosis central.",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "BQL-04",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › considerar derivación",
+      "statement": "En APS, considerar derivación por FR > 60, dificultad para amamantar, ingesta de 50 a 75% valorada según el riesgo y el juicio clínico, deshidratación o SpO2 persistente < 92% en aire ambiente. La aplicación también señala explícitamente la ingesta inferior a la mitad para evaluar hidratación y posible derivación.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 §§1.2.2–1.2.4 y guía completa p. 123",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "NG9 exige valorar factores de riesgo con la ingesta de 50–75%; la guía completa explica el uso de ese rango. La aplicación señala por separado la ingesta aún menor como alerta de valoración, sin convertirla en traslado automático.",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations#when-to-refer",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations#when-to-refer"
+        }
+      ]
+    },
+    {
+      "id": "BQL-05",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › hospitalización",
+      "statement": "Urgencia hospitalaria: apnea, SpO2 bajo el umbral, ingesta ≤ 75% o dificultad grave persistente → hospitalizar.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Admission criteria",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "Hidratación inadecuada < 50% (sección 3.1.9)",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "PREDICT define ingesta inadecuada como < 50%; NICE admite con 50-75%.",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "BQL-06",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › escalamiento",
+      "statement": "Insuficiencia inminente (agotamiento, apneas recurrentes o incapacidad para mantener SpO2 con oxígeno) lleva a escalar y considerar CPAP. En bronquiolitis, considerar gas capilar ante sospecha de insuficiencia respiratoria inminente o deterioro respiratorio grave con requerimiento de FiO2 > 50%.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 1.1.10, 1.4.5 y 1.4.10",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "scope": "Lactantes y niños con bronquiolitis",
+          "note": "La recomendación 1.4.10 contempla dos indicaciones independientes. En deterioro grave requiere FiO2 > 50%; el texto de fundamento se refiere a requerimiento de oxígeno, no al ajuste del equipo en forma aislada.",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R18 (condicional)",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "R18 apoya considerar CPAP en insuficiencia inminente; la indicación de gasometría se fundamenta en NICE.",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "BQL-07",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › factores de riesgo",
+      "statement": "Los factores de riesgo, la distancia y la situación social se consideran al decidir alta o derivación.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Risk factors when deciding",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R2, R7",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "BQL-08",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › no recomendado",
+      "statement": "No usar salbutamol, ipratropio, adrenalina, corticoides, suero hipertónico, antibióticos de rutina, montelukast ni kinesiterapia torácica.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9",
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Medications not to use; chest physiotherapy",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R8a, R9, R10, R11a, R15, R19 (fuerte/condicional)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "AAP-2014",
+          "role": "supporting",
+          "locator": "Key action statements",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1542/peds.2014-2742"
+        },
+        {
+          "ref": "COCHRANE-BD-2014",
+          "role": "supporting",
+          "locator": "Broncodilatadores sin beneficio",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1002/14651858.CD001266.pub4"
+        }
+      ]
+    },
+    {
+      "id": "BQL-09",
+      "unit": "core.bronchiolitis_pathway",
+      "file": "src/core/domain/bronchiolitis-pathway/claims.json",
+      "section": "Bronquiolitis › comparador local",
+      "statement": "Para un primer episodio obstructivo confirmado en menores de 12 meses, el comparador de urgencia muestra criterios de hospitalización de MINSAL 2024: edad <3 meses, dificultad respiratoria, SpO2 ≤93% en aire, Tal ≥6 después de medidas generales de Sala IRA, apneas, mala tolerancia oral, comorbilidad importante o riesgo social.",
+      "stability": "local",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2024-BQL"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "pp. 9 y 30, definición e indicaciones de hospitalización en urgencia",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=30",
+          "note": "El comparador limita su resultado a los criterios de ingreso registrados. La orientación se encuentra en revisión jurídica según DIPRECE.",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=30"
+        }
+      ]
+    },
+    {
+      "id": "SBO-01",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › < 12 meses",
+      "statement": "Lactante < 12 meses con primer episodio → vía de bronquiolitis, sin broncodilatadores.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R8a (fuerte)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "SBO-02",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › gravedad",
+      "statement": "La evaluación usa gravedad clínica registrada o PRAM desde los 2 años. Los hallazgos graves y de riesgo vital predominan sobre registros de menor gravedad. Somnolencia, confusión, cianosis o PRAM 11–12 indican riesgo vital. Un valor aislado de FC o SpO2 ≥ 94% no determina presentación leve.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-2",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Edición anterior conservada para comparación histórica de la regla.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "ref": "FLEMING-2011",
+          "role": "supporting",
+          "locator": "FR normal de lactantes > 40",
+          "verification": "author-appendix",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "En < 12 meses FR > 40 puede ser normal: se advierte.",
+          "link": "https://doi.org/10.1016/S0140-6736(10)62226-X"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-1 a 12-2, pp. 217–218",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "Cuadros 12-1, 12-2, 12-5 y 12-7: diferencian gravedad y riesgo vital. PRAM se interpreta desde los 2 años; 0–3, 4–7, 8–10 y 11–12 orientan el flujo. Los hallazgos de alarma prevalecen en el producto cuando los datos son discordantes.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218"
+        },
+        {
+          "verification": "abstract",
+          "ref": "DUCHARME-2008",
+          "role": "supporting",
+          "locator": "Methods and Results",
+          "scope": "Cohorte prospectiva de urgencias pediátricas, 2–17 años",
+          "agreement": "partial",
+          "note": "Apoya el uso de PRAM y su evaluación seriada a partir de los 2 años; el estudio no valida la regla compuesta de la aplicación ni edades inferiores.",
+          "checked": "2026-12-04",
+          "link": "https://doi.org/10.1016/j.jpeds.2007.08.034"
+        }
+      ]
+    },
+    {
+      "id": "SBO-03",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › traslado inmediato",
+      "statement": "En atención primaria, el cuadro de traslado inmediato se aplica al ingreso y en reevaluación por cianosis, incapacidad para hablar o beber, FR > 40, SpO2 < 92% en aire ambiente, tórax silente con disnea, falta de respuesta a la pauta broncodilatadora inicial, taquipnea persistente tras tres administraciones o entorno inseguro. En el hospital los hallazgos de alarma conducen a reevaluación y escalamiento.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-3",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-3, 12-5 y 12-7, pp. 219, 221, 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, atención primaria",
+          "agreement": "agrees",
+          "note": "Box 12-3 establece indicadores de traslado en primaria. En hospital, Box 12-7 respalda reevaluación urgente ante deterioro o persistencia de hallazgos de alarma. SpO2 baja durante suplemento se maneja como alarma y se distingue del criterio medido en aire ambiente.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=220",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=220"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-3, p. 205",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "partial",
+          "note": "La edición corregida de 2025 sí utiliza 12 inhalaciones para la falta de respuesta, pero indica criterios de traslado tanto al inicio como en la reevaluación.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=206",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=206"
+        }
+      ]
+    },
+    {
+      "id": "SBO-04",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › oxígeno",
+      "statement": "En sibilancias agudas o exacerbación de asma hasta los 5 años, iniciar oxígeno si SpO2 < 92% estando despierto y titular para mantener SpO2 ≥ 92% durante el suplemento.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026",
+          "GINA-2025-NOV"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-4",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-4, 12-5 y 12-7, pp. 220–221 y 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "La lectura mientras duerme requiere repetir despierto para decidir inicio. La meta de titulación se aplica con oxígeno.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=222",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=222"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-4, p. 206",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "agrees",
+          "note": "La referencia de 2025 explica el objetivo anterior de al menos 94%.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Treatment, Oxygen",
+          "scope": "Urgencia pediátrica, población más amplia",
+          "agreement": "partial",
+          "note": "El documento respalda intervención urgente cuando SpO₂ es <92% y considera adecuado un objetivo en el intervalo 92–94%; no equivale a exigir 94%.",
+          "checked": "2026-12-04",
+          "link": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation"
+        }
+      ]
+    },
+    {
+      "id": "SBO-05",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › tratamiento inicial",
+      "statement": "Pauta inicial para sibilancias o asma hasta los 5 años según gravedad registrada y ámbito. Leve: salbutamol 4 inhalaciones y repetir una vez a 30–60 min si se necesita. Moderada: 4 en primaria o 4–6 en hospital, hasta tres veces según respuesta separadas 20–30 min; grave: 4–6, en primaria cada 20 min durante estabilización y traslado. Corresponde valorar ipratropio y corticoide sistémico según ámbito y gravedad.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025",
+        "MINSAL-2013-GES-IRA"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-4",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva la edición previa para rastrear la pauta fija que se reemplazó.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "comparator",
+          "locator": "Salbutamol 2 puff c/10 min × 5",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Box 12-4 p. 220, Box 12-5 p. 221 y Box 12-7 p. 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "El tratamiento depende del ámbito y la gravedad registrada. La app distingue 4 inhalaciones en moderada en primaria de 4–6 en hospital, repite según respuesta, y registra ipratropio y dosis orales de corticoide. Mg IV se discute aparte en SBO-06.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-4, p. 206 y tratamiento inicial, p. 207",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "partial",
+          "note": "La edición de noviembre confirma 2,5 mg nebulizado y distingue la dosis inhalada inicial de la presentación grave.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Treatment, bronchodilators and systemic steroids; Table 2",
+          "scope": "Urgencia pediátrica, dosificación de la tabla en mayores de 1 año",
+          "agreement": "partial",
+          "note": "Corrobora el uso de SABA, ipratropio como coadyuvante según gravedad y corticoide sistémico temprano en moderada/grave. El protocolo utiliza dosis por peso o gravedad propias, no se extrapola a toda la población de la PWA.",
+          "checked": "2026-12-04",
+          "link": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation"
+        },
+        {
+          "ref": "COCHRANE-IPRA-2013",
+          "role": "supporting",
+          "verification": "abstract",
+          "checked": "2026-12-04",
+          "locator": "Main results and authors’ conclusions",
+          "scope": "Tratamiento inicial de exacerbación asmática en urgencia pediátrica; protocolos y edades heterogéneos",
+          "agreement": "partial",
+          "note": "La revisión apoya añadir el anticolinérgico en la fase inicial, con reducción de ingresos en los ensayos. No establece una única pauta para todos los niños de hasta cinco años.",
+          "link": "https://doi.org/10.1002/14651858.CD000060.pub2"
+        }
+      ]
+    },
+    {
+      "id": "SBO-06",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › 1ª hora",
+      "statement": "Reevaluar a una hora o antes. Si hay deterioro, escalar de inmediato. Con mejoría parcial se mantiene observación y control; en urgencia se valora ingreso si persiste falta de mejoría, necesidad frecuente de salbutamol, hipoxemia o disnea tras corticoide. El magnesio IV se considera en hospital desde los 2 años con exacerbación grave persistente tras tratamiento inicial.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Reevaluación pp. 206-207; Box 12-4",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Edición anterior conservada para comparación histórica de la regla.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Valoración de la respuesta, pp. 222, 225–226; Box 12-7",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "agrees",
+          "note": "Boxes 12-5 y 12-7 y texto pp. 222, 225–226. La aplicación omite la duración de la infusión de magnesio por variación entre el texto y el cuadro.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Disposition, ICU admission or referral",
+          "scope": "Urgencia pediátrica, enfermedad grave refractaria",
+          "agreement": "partial",
+          "note": "Apoya intensificar y consultar traslado a un centro terciario según respuesta, con magnesio en su protocolo hospitalario.",
+          "checked": "2026-12-04",
+          "link": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation"
+        },
+        {
+          "ref": "AMBROZEJ-2024",
+          "role": "supporting",
+          "verification": "abstract",
+          "checked": "2026-12-04",
+          "locator": "Methods and Results, pp. 23–30",
+          "scope": "Ensayos de magnesio IV durante exacerbación asmática pediátrica",
+          "agreement": "partial",
+          "note": "La síntesis dirigida desde universidades y hospitales pediátricos comunica menor hospitalización en cuatro estudios. Apoya considerar un coadyuvante IV en el entorno clínico estudiado; no fundamenta una pauta universal ni un umbral de espera.",
+          "link": "https://doi.org/10.1016/j.prrv.2024.01.003"
+        }
+      ]
+    },
+    {
+      "id": "SBO-07",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › 3-4 h y alta",
+      "statement": "En atención primaria, derivar si el niño empeora o no mejora en la reevaluación. Con mejoría marcada y presentación leve, pasar a la verificación de alta, con observación, oximetría en aire ambiente, recursos en domicilio y seguimiento (DIS-05).",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "p. 207-208",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Edición anterior conservada para comparación histórica de la regla.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-5, 12-7 y 12-8, pp. 221, 226 y 228",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "El código orienta a la lista de criterios de alta; se retiró la espera fija de 3-4 h para definir traslado.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227"
+        }
+      ]
+    },
+    {
+      "id": "SBO-08",
+      "unit": "core.sbo_pathway",
+      "file": "src/core/domain/sbo-pathway/claims.json",
+      "section": "Sibilancias › comparador local",
+      "statement": "Como comparación histórica, GES 2013 describió hospitalización abreviada en crisis obstructiva moderada en menores de 3 años: salbutamol 2 inhalaciones cada 10 min por 5 administraciones y reevaluación por Tal.",
+      "stability": "local",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2013-GES-IRA"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [],
+      "comparators": [
+        "MINSAL-2013-GES-IRA"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "comparator",
+          "locator": "p. 21, Tratamiento específico, crisis bronquial obstructiva moderada",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=21",
+          "scope": "Comparación histórica local. La guía remite a la guía de asma para el grupo de 3 a 5 años.",
+          "note": "La fuente coincide en dos inhalaciones por administración, intervalos de diez minutos, cinco administraciones y reevaluación por puntaje a la hora.",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=21"
+        }
+      ]
+    },
+    {
+      "id": "ACL-01",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › kinesiterapia torácica",
+      "statement": "No realizar kinesiterapia torácica en bronquiolitis sin comorbilidad relevante, en cualquier gravedad.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025",
+          "HAS-2019"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9",
+        "PREDICT-2025"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Chest physiotherapy",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R15 (condicional)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "AAP-2014",
+          "role": "supporting",
+          "locator": "No usar fisioterapia torácica",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1542/peds.2014-2742"
+        },
+        {
+          "ref": "HAS-2019",
+          "role": "supporting",
+          "locator": "Kinesiterapia de desobstrucción no recomendada",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.has-sante.fr/jcms/p_3118113/fr/prise-en-charge-du-1er-episode-de-bronchiolite-aigue-chez-le-nourrisson-de-moins-de-12-mois"
+        },
+        {
+          "ref": "COCHRANE-CPT-2023",
+          "role": "supporting",
+          "locator": "Conclusiones de los autores",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1002/14651858.CD004873.pub6"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Caso a caso en moderada-grave",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ACL-02",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › comorbilidad",
+      "statement": "Con comorbilidad relevante (p. ej. AME, traqueomalacia grave) y dificultad para movilizar secreciones: evaluación kinésica.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Physiotherapy assessment with comorbidities",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "ACL-03",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › aspiración nasal",
+      "statement": "Aspiración nasal no rutinaria; considerar aspiración superficial si las secreciones causan dificultad respiratoria o para alimentarse.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9",
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Upper airway suctioning",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R16a i-ii (condicional)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "ACL-04",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › apnea y aspiración profunda",
+      "statement": "Aspirar vía aérea superior ante apnea aun sin secreciones; no usar aspiración profunda de rutina.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9",
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Suction in apnoea",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R16b (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "MUSSMAN-2013",
+          "role": "supporting",
+          "locator": "Mayor estadía con aspiración profunda",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1001/jamapediatrics.2013.36"
+        }
+      ]
+    },
+    {
+      "id": "ACL-05",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › certeza por técnica",
+      "statement": "Las técnicas espiratorias lentas pueden reducir transitoriamente la gravedad de la bronquiolitis moderada con certeza baja. Un ensayo en lactantes hospitalizados observó menos efectos adversos inmediatos con desobstrucción rinofaríngea retrógrada que con aspiración nasofaríngea.",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "COCHRANE-CPT-2023"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "COCHRANE-CPT-2023"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "COCHRANE-CPT-2023",
+          "role": "primary",
+          "locator": "Resultados y conclusiones; comparación de técnicas espiratorias lentas; características del ensayo Gomes 2016",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "locator_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10070603/",
+          "scope": "Lactantes de hasta 24 meses con bronquiolitis aguda; DRR frente a aspiración en un ensayo",
+          "note": "Evidencia de certeza baja para reducción transitoria de gravedad con técnicas lentas en bronquiolitis moderada. La comparación con aspiración se basa en un ensayo con resultados inmediatos.",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10070603/"
+        },
+        {
+          "ref": "CONESA-SEGURA-2019",
+          "role": "supporting",
+          "locator": "ECA FIBARRIX",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://search.pedro.org.au/search-results/record-detail/56445"
+        },
+        {
+          "ref": "GOMES-2016",
+          "role": "supporting",
+          "locator": "ECA DRR vs aspiración",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "locator_url": "https://repositorio.pucrs.br/dspace/handle/10923/12876",
+          "scope": "Lactantes hospitalizados con bronquiolitis viral aguda",
+          "note": "El resumen del ensayo informa menor esfuerzo respiratorio y menos complicaciones inmediatas. Los resultados se mantienen acotados a esta comparación y población.",
+          "link": "https://repositorio.pucrs.br/dspace/handle/10923/12876"
+        }
+      ]
+    },
+    {
+      "id": "ACL-06",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › no usar",
+      "statement": "No usar percusión/vibración, espiración forzada ni aspiración profunda de rutina.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "HAS-2019",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "COCHRANE-CPT-2023"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "COCHRANE-CPT-2023",
+          "role": "primary",
+          "locator": "Certeza alta: sin beneficio; eventos adversos con técnicas forzadas",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1002/14651858.CD004873.pub6"
+        },
+        {
+          "ref": "GAJDOS-2010",
+          "role": "supporting",
+          "locator": "ECA multicéntrico",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1371/journal.pmed.1000345"
+        },
+        {
+          "ref": "HAS-2019",
+          "role": "supporting",
+          "locator": "Técnicas tradicionales contraindicadas",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.has-sante.fr/jcms/p_3118113/fr/prise-en-charge-du-1er-episode-de-bronchiolite-aigue-chez-le-nourrisson-de-moins-de-12-mois"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R16b",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "ACL-07",
+      "unit": "core.airway_clearance",
+      "file": "src/core/domain/airway-clearance/claims.json",
+      "section": "Desobstrucción › sibilancias",
+      "statement": "La vía aguda GINA 2026 para niños de hasta cinco años omite kinesiterapia torácica. La aplicación la difiere ante exacerbación grave para priorizar evaluación y tratamiento agudo. Un ensayo de espiración lenta y tos asistida añadidas al tratamiento ambulatorio de lactantes no encontró mejoría en el alta en la primera hora.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025",
+        "MINSAL-2013-GES-IRA"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Capítulo 12 (ausencia de recomendación)",
+          "verification": "full-text-summary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Afirmación por ausencia: confirmar en lectura humana.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "comparator",
+          "locator": "Kinesiterapia con Tal ≤ 8 e hipersecreción",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Cap. 12, Boxes 12-4, 12-5 y 12-7",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "La vía GINA define las prioridades del manejo grave y omite kinesiterapia. Diferir es una decisión de la aplicación durante la fase aguda; la omisión no demuestra una contraindicación general.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227"
+        },
+        {
+          "ref": "CASTRO-RODRIGUEZ-2014",
+          "role": "supporting",
+          "locator": "Resumen de autores y tabla de extracción NICE NG9, apéndice I, pp. 432–434",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK328407/bin/appi-et8.pdf#page=1",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "ECA en lactantes ambulatorios con sibilancias agudas; espiración lenta y tos asistida más tratamiento habitual",
+          "note": "El resumen de autores y la extracción de NICE coinciden en el resultado primario. No se extrapola a una contraindicación en todo niño con broncoespasmo.",
+          "link": "https://www.ncbi.nlm.nih.gov/books/NBK328407/bin/appi-et8.pdf#page=1"
+        }
+      ]
+    },
+    {
+      "id": "O2-01",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "Oxígeno › umbral bronquiolitis",
+      "statement": "Iniciar O2 con SpO2 persistente < 90% (≥ 6 semanas) o < 92% (< 6 semanas o condición de base).",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9",
+        "PREDICT-2025"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9, recomendación 1.4.4",
+          "scope": "Bronquiolitis, oxígeno durante manejo hospitalario",
+          "agreement": "agrees",
+          "note": "Los dos umbrales persistentes dependen de edad y enfermedad de base. El objetivo de esta comparación es el inicio del oxígeno, no el umbral de derivación desde atención primaria.",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R12b",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "CUNNINGHAM-2015",
+          "role": "supporting",
+          "locator": "ECA BIDS",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1016/S0140-6736(15)00163-4"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "SpO2 ≤ 93%",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "O2-02",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "Oxígeno › sibilancias",
+      "statement": "En sibilancias agudas o exacerbación de asma hasta los 5 años, iniciar oxígeno con SpO2 < 92% estando despierto y mantener SpO2 ≥ 92% con oxígeno.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026",
+          "GINA-2025-NOV"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-4; What's new 2025",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-4, 12-5 y 12-7, pp. 220–221 y 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "El 94% pertenece a la caracterización de presentación leve en aire ambiente. La lógica separa inicio despierto de la titulación con suplemento.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-4 p. 206",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "agrees",
+          "note": "La edición anterior respalda el objetivo implementado de ≥94%, que quedó superado en GINA 2026.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Treatment, Oxygen",
+          "scope": "Urgencia pediátrica",
+          "agreement": "partial",
+          "note": "Coincide en tratar con prioridad la hipoxemia por debajo del 92%; usa su propio rango objetivo.",
+          "checked": "2026-12-04",
+          "link": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation"
+        }
+      ]
+    },
+    {
+      "id": "O2-03",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "Oxígeno › trabajo respiratorio",
+      "statement": "En bronquiolitis, el trabajo respiratorio aumentado aislado sin hipoxemia no indica oxígeno.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R12a (i)–(iii)",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "La condición bronquiolitis delimita el mensaje. La guía indica tratar la hipoxemia y no usar oxígeno por el trabajo respiratorio aislado.",
+          "checked": "2026-12-04",
+          "locator_url": "https://predict.org.au/bronchiolitis-guideline/respiratory-support/",
+          "link": "https://predict.org.au/bronchiolitis-guideline/respiratory-support/"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "O2 ante dificultad respiratoria",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "O2-04",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "Oxígeno › gas capilar",
+      "statement": "En bronquiolitis, considerar gas capilar ante sospecha de insuficiencia respiratoria inminente o deterioro respiratorio grave con requerimiento de FiO2 > 50%.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 1.4.10; signos de 1.1.10",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "agrees",
+          "note": "La recomendación 1.4.10 contempla dos indicaciones independientes. En deterioro grave requiere FiO2 > 50%; el texto de fundamento se refiere a requerimiento de oxígeno, no al ajuste del equipo en forma aislada.",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "O2-05",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "CNAF › escalar en vez de CNAF",
+      "statement": "El cribado de CNAF distingue contraindicaciones de inicio, valoración especializada previa y deterioro que requiere escalamiento inmediato. Los hallazgos de emergencia tienen prioridad. Los límites e indicaciones de seguimiento dependen del protocolo asistencial.",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "CHQ-NHF-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "CHQ-NHF-2025",
+        "NICE-NG9"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "CHQ-NHF-2025",
+          "role": "primary",
+          "locator": "Secciones 4, 5, 13 y 15, pp. 4–5 y 10–11",
+          "locator_url": "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0016/180214/gdl-70025.pdf#page=4",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Seguridad y escalamiento de CNAF pediátrica en el protocolo de Queensland",
+          "note": "Las contraindicaciones y consultas previas son distintas del escalamiento por deterioro clínico. Los parámetros de monitorización específicos del centro quedan fuera de este cribado.",
+          "link": "https://www.childrens.health.qld.gov.au/__data/assets/pdf_file/0016/180214/gdl-70025.pdf#page=4"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9, §§1.1.10 y 1.4, insuficiencia inminente y CPAP",
+          "scope": "Lactantes y niños con bronquiolitis aguda",
+          "agreement": "partial",
+          "note": "Respalda evaluar cuidados intensivos y considerar CPAP ante insuficiencia inminente; no enumera como universales todos los elementos de la lista de CNAF del producto.",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "Criterios de exclusión (malformación craneofacial)",
+          "verification": "abstract",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1056/NEJMoa1714855"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Contraindicaciones de CNAF",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "O2-06",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "CNAF › indicación",
+      "statement": "Considerar CNAF en hipoxémico que falla con bajo flujo o en enfermedad grave antes de CPAP; no de primera línea en moderada hipoxémica; no usar sin hipoxemia.",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "verification": "guideline-text",
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R14(i)–(iv), tabla 1 y figura 3",
+          "scope": "Lactantes con bronquiolitis en urgencias, salas y cuidados intensivos",
+          "agreement": "agrees",
+          "note": "Distingue hipoxemia, fallo del bajo flujo y enfermedad grave. La indicación es condicional.",
+          "checked": "2026-12-04",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "ECA: menos escalamiento fuera de UCI",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1056/NEJMoa1714855"
+        },
+        {
+          "ref": "KEPREOTES-2017",
+          "role": "supporting",
+          "locator": "ECA: CNAF como rescate",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1016/S0140-6736(17)30061-2"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "WHO-BQL-2026",
+          "role": "supporting",
+          "locator": "Cap. 6, §6.5, recomendación 2 y observaciones",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK622567/",
+          "scope": "Menores de 2 años hospitalizados con bronquiolitis aguda e hipoxemia",
+          "agreement": "partial",
+          "note": "La OMS sugiere CNAF en la población hospitalizada con certeza baja. Sus observaciones favorecen iniciar bajo flujo en la mayoría y escalar si persiste hipoxemia o dificultad grave. Su ámbito no es equivalente a toda la vía.",
+          "checked": "2026-12-04",
+          "link": "https://www.ncbi.nlm.nih.gov/sites/books/NBK622567/"
+        }
+      ]
+    },
+    {
+      "id": "O2-07",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "CNAF › flujo",
+      "statement": "Flujo inicial 2 L/kg/min; FiO2 titulada al umbral de SpO2.",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PARIS-2015"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PARIS-2015"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PARIS-2015",
+          "role": "primary",
+          "locator": "Methods: «2L/kg/min (up to a maximum of 25 L/min)»",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1186/s12887-015-0501-x"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "Métodos del ECA (vía comentario Breathe 2019 y ANZCTR)",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1056/NEJMoa1714855"
+        }
+      ]
+    },
+    {
+      "id": "O2-08",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "CNAF › respuesta",
+      "statement": "Respuesta = descenso de FR, FC o PEWS dentro de 4-5 h; escalar en cualquier momento ante dificultad grave.",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "Figura 3 (algoritmo de soporte respiratorio)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "Tal ↓ ≥ 2 y FC/FR ↓ ≥ 20% a 2 h",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "O2-09",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "CNAF › falla",
+      "statement": "Falla = ≥ 3 de 4: taquicardia persistente, taquipnea persistente, hipoxemia persistente (FiO2 ≥ 40%), revisión médica gatillada por escala de alerta.",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PARIS-2015"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PARIS-2015"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PARIS-2015",
+          "role": "primary",
+          "locator": "Methods: 4 criterios de falla, «FiO2 ≥ 40 % to maintain SpO2 ≥ 92 % (or ≥94 %)»",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1186/s12887-015-0501-x"
+        },
+        {
+          "ref": "FRANKLIN-2018",
+          "role": "supporting",
+          "locator": "Resultado primario (resumen)",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1056/NEJMoa1714855"
+        }
+      ]
+    },
+    {
+      "id": "O2-10",
+      "unit": "core.oxygen_therapy",
+      "file": "src/core/domain/oxygen-therapy/claims.json",
+      "section": "CNAF › razón SpO2/FiO2",
+      "statement": "La razón SpO2/FiO2 se muestra como dato informativo. En la cohorte de Santos de lactantes con bronquiolitis tratados con CNAF, la discriminación de intubación a 12 h fue baja (AUC 0,64).",
+      "stability": "emerging",
+      "next_due": "2027-06-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "SANTOS-2024"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "SANTOS-2024"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "SANTOS-2024",
+          "role": "primary",
+          "locator": "Tabla 4 y Resultados, análisis a las 12 h",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://doi.org/10.1371/journal.pone.0309523.t004",
+          "scope": "Lactantes con bronquiolitis tratados con CNAF, resultado de intubación y horizonte de 12 h",
+          "note": "AUC 0,64, IC95% 0,48–0,74 a las 12 h. Es el resultado de la cohorte, sin convertir el punto de corte exploratorio en regla clínica.",
+          "link": "https://doi.org/10.1371/journal.pone.0309523.t004"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "S/F < 195",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Dirección ambigua en el documento.",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "DIS-01",
+      "unit": "core.discharge",
+      "file": "src/core/domain/discharge/claims.json",
+      "section": "Alta › observación en urgencia",
+      "statement": "SpO2 ≥ 95% sin O2: no requiere observación; si recibió O2/soporte o SpO2 ≤ 94%: observar 3-4 h en aire incluyendo sueño, con SpO2 ≥ 90% (≥ 92% si < 6 semanas o comorbilidad).",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R7 (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "DIS-02",
+      "unit": "core.discharge",
+      "file": "src/core/domain/discharge/claims.json",
+      "section": "Alta › criterios de alta segura",
+      "statement": "Estable con esfuerzo leve-moderado; ingesta ≥ 1/2 y pañales > 1/2; cuidador confiado y educado con información escrita; situación social/transporte/hora adecuadas; seguimiento local.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R7 criterios 1-7",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "DIS-03",
+      "unit": "core.discharge",
+      "file": "src/core/domain/discharge/claims.json",
+      "section": "Alta › tras hospitalización",
+      "statement": "Clínicamente estable, ingesta oral adecuada y SpO2 > 90% (> 92% < 6 semanas/comorbilidad) en aire durante 4 h incluyendo sueño.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [
+        "MINSAL-2024-BQL"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Discharge criteria (2021)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "12 h/6 h sin O2 y SpO2 ≥ 93%",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf"
+        }
+      ]
+    },
+    {
+      "id": "DIS-04",
+      "unit": "core.discharge",
+      "file": "src/core/domain/discharge/claims.json",
+      "section": "Alta › signos de alarma",
+      "statement": "Más esfuerzo (quejido, aleteo, retracción marcada); ingesta 50-75% o sin pañal mojado 12 h; apnea o cianosis; agotamiento.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Key safety information / red flags",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "DIS-05",
+      "unit": "core.discharge",
+      "file": "src/core/domain/discharge/claims.json",
+      "section": "Alta › sibilancias",
+      "statement": "En sibilancias hasta los 5 años, comprobar estabilidad, mejoría sostenida con criterios leves al menos 1–2 h después de la última dosis, ausencia de necesidad de más salbutamol durante la observación, SpO2 ≥ 92% en aire ambiente y recursos domiciliarios. Entregar plan escrito, revisar técnica inhalatoria, programar control en 1–3 días y nuevamente en 2–3 meses según contexto.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Alta y seguimiento p. 208",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior.",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-5 a 12-8, pp. 221–223 y 226–228",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "Boxes 12-5 y 12-7 apoyan los criterios de estabilidad, saturación y observación. Boxes 12-6 y 12-8 describen técnica y seguimiento. Se usa una hora como límite inferior de la ventana recomendada.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=229",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=229"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Disposition and discharge plan",
+          "scope": "Urgencia pediátrica",
+          "agreement": "partial",
+          "note": "Corrobora la necesidad de valorar estabilidad mantenida, SpO₂ en aire ambiente y plan de seguimiento, con tiempos propios de su protocolo.",
+          "checked": "2026-12-04",
+          "link": "https://cps.ca/en/documents/position/managing-an-acute-asthma-exacerbation"
+        }
+      ]
+    },
+    {
+      "id": "CG-01",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › diferenciales de bronquiolitis",
+      "statement": "Considerar neumonía (y sepsis) si fiebre > 39 °C y/o crépitos focales persistentes; considerar sibilancias inducidas por virus o asma de inicio precoz en lactantes mayores con sibilancias persistentes sin crépitos, episodios recurrentes o atopia personal/familiar.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones 1.1 (diagnóstico): neumonía > 39 °C / crépitos focales; sibilancias virales/asma precoz",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "CG-02",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › exámenes en bronquiolitis",
+      "statement": "SpO2 en todo lactante con sospecha (también en APS si hay oxímetro); evaluar hidratación; NO exámenes de sangre de rutina; NO radiografía de rutina (puede simular neumonía), considerarla si se plantea UCI; gas capilar no rutinario, considerar con deterioro respiratorio grave que requiere FiO2 > 50% o ante sospecha de insuficiencia respiratoria inminente.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "NG9 1.3.1–1.3.8 y 1.4.9–1.4.10",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "scope": "Lactantes y niños con sospecha o diagnóstico de bronquiolitis",
+          "note": "El gas capilar se considera en deterioro grave con requerimiento de FiO2 > 50% o con sospecha de insuficiencia inminente.",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "CG-03",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › reevaluación",
+      "statement": "En cada reevaluación repetir FR, esfuerzo y SpO2; la escala de Tal debe aplicarla el mismo evaluador por su baja confiabilidad interobservador.",
+      "stability": "design",
+      "next_due": "2028-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "LUARTE-2019"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "LUARTE-2019",
+          "role": "primary",
+          "locator": "Resultados: CCI interobservador 0,17 (Tal modificado, población chilena)",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.sap.org.ar/docs/publicaciones/archivosarg/2019/v117n4a11.pdf"
+        },
+        {
+          "ref": "NICE-NG9",
+          "role": "supporting",
+          "locator": "Recomendaciones 1.3 (SpO2 en la evaluación)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "CG-04",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › soporte en bronquiolitis",
+      "statement": "Sonda NG/OG si no ingiere suficiente por boca; fluidos isotónicos IV si no tolera la sonda o hay insuficiencia inminente; considerar CPAP en insuficiencia inminente; aspirar vía aérea superior ante apnea aunque no haya secreciones.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendaciones 1.4 (manejo): fluidos por sonda/IV isotónicos, CPAP en insuficiencia inminente, aspiración ante apnea",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        }
+      ]
+    },
+    {
+      "id": "CG-05",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › diferenciales de sibilancias ≤ 5 años",
+      "statement": "La guía muestra los diagnósticos diferenciales de asma en niños de hasta 5 años del cuadro 10-4 de GINA 2026 con pistas propias para cada condición, incluida tuberculosis.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Cap. ≤ 5 años, tabla de diagnósticos diferenciales comunes",
+          "verification": "secondary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "Lista tomada de una reproducción secundaria del capítulo GINA; la pista clínica («sospechar ante…») es síntesis del agente. Confirmar contra el PDF oficial (CORE-17).",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "ref": "GINA-2026",
+          "role": "primary",
+          "verification": "guideline-text",
+          "checked": "2026-12-04",
+          "locator": "Box 10-4, p. 199",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=200",
+          "scope": "Diagnóstico diferencial de asma en niños de 5 años o menos",
+          "agreement": "agrees",
+          "note": "Cotejo fila por fila. El cuadro incluye tuberculosis ante tos húmeda persistente o en el diagnóstico diferencial de una presentación focal. Cada pista remite a su propia condición.",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=200"
+        }
+      ]
+    },
+    {
+      "id": "CG-06",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › mediciones en sibilancias ≤ 5 años",
+      "statement": "Medir SpO2 antes de oxígeno o broncodilatador. SpO2 < 92% al ingreso se asocia con mayor morbilidad y probable hospitalización. Reevaluar gravedad a la hora o antes.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2025",
+        "GINA-2026"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "primary",
+          "locator": "Cap. ≤ 5 años, evaluación de la exacerbación (oximetría de pulso)",
+          "verification": "full-text-summary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "note": "Cifra 92% confirmada por lectura asistida; confirmar literal (CORE-17).",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Evaluación inicial pp. 215–217 y reevaluación en Boxes 12-5/12-7",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "La guía establece oximetría antes de tratamiento, asociación de mayor morbilidad por debajo del 92% y reevaluación a una hora o antes.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218"
+        }
+      ]
+    },
+    {
+      "id": "CG-07",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › cuidado en domicilio",
+      "statement": "Antes del alta: información de seguridad y signos de alarma (verbal y escrita); aseo/aspiración nasal solo si las secreciones dificultan respirar o alimentarse; seguimiento local.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Recomendación 1.6.1 (información clave de seguridad) y 1.4 (aspiración no rutinaria)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "role": "supporting",
+          "locator": "R7 (criterios de alta segura) y aspiración nasal",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        }
+      ]
+    },
+    {
+      "id": "CG-08",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › composición de estados",
+      "statement": "Seis estados con guía específica (bronquiolitis domicilio / derivación-hospitalización / insuficiencia inminente; sibilancias leve / moderada-grave; hipoxemia en O2), cada uno combina los ítems con fuente CG-01…07 y remite a las vías que contienen fármacos y dosis.",
+      "stability": "design",
+      "next_due": "2028-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "GINA-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Estructura de la guía (diagnóstico, evaluación, manejo)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.nice.org.uk/guidance/ng9"
+        },
+        {
+          "ref": "GINA-2025",
+          "role": "supporting",
+          "locator": "Cap. ≤ 5 años (manejo de exacerbaciones)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        }
+      ]
+    },
+    {
+      "id": "CG-09",
+      "unit": "core.clinical_guidance",
+      "file": "src/core/domain/clinical-guidance/claims.json",
+      "section": "Guía por estado › asignación del estado",
+      "statement": "La guía contextual se elige por disposición en bronquiolitis, respuesta y gravedad en SBO, oxígeno iniciado o escalamiento de CNAF. En SBO, evaluación inicial sin gravedad y reevaluación sin respuesta registrada quedan pendientes. Mejoría en observación usa la guía leve solo si se documenta gravedad leve. En sibilancias, el oxígeno pertenece a la vía SBO.",
+      "stability": "design",
+      "next_due": "2028-12-04",
+      "validation": "design-decision",
+      "release_review": {
+        "status": "design-decision"
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "PREDICT-2025"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R8a (< 12 meses primer episodio = bronquiolitis) y escalamiento de CNAF",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1111/jpc.70144"
+        },
+        {
+          "ref": "GINA-2025",
+          "role": "supporting",
+          "locator": "Cap. ≤ 5 años (gravedad y respuesta a la 1ª hora)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "ref": "GINA-2026",
+          "role": "supporting",
+          "locator": "Boxes 12-5 y 12-7",
+          "verification": "guideline-text",
+          "agreement": "partial",
+          "checked": "2026-12-04",
+          "note": "La guía sustenta las categorías clínicas y su reevaluación; la elección de tarjeta es un diseño del producto.",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"
+        }
+      ]
+    },
+    {
+      "id": "SG-01",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Signos › Triángulo de Evaluación Pediátrica",
+      "statement": "El TEP es una primera observación rápida a distancia y sin tocar: apariencia (TICLS), trabajo respiratorio y circulación cutánea.",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "DIECKMANN-2010"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DIECKMANN-2010"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "DIECKMANN-2010",
+          "role": "primary",
+          "locator": "pp. 312–314, figuras y tablas 1–3",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://media.emscimprovement.center/documents/Pediatric_Assessment_Triangle_Dieckmann_Article.pdf#page=2",
+          "scope": "Evaluación pediátrica inicial, desde el primer contacto",
+          "note": "El artículo define los tres componentes y desarrolla los signos en las tablas. El texto lo describe como primera mirada rápida, sin fijar 30–60 s.",
+          "link": "https://media.emscimprovement.center/documents/Pediatric_Assessment_Triangle_Dieckmann_Article.pdf#page=2"
+        },
+        {
+          "ref": "HORECZKO-2013",
+          "role": "supporting",
+          "locator": "Métodos (aplicación en triage de urgencia)",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4318552"
+        }
+      ]
+    },
+    {
+      "id": "SG-02",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Frecuencia respiratoria",
+      "statement": "Contar la respiración durante un minuto con el niño tranquilo. Para bronquiolitis, NICE diferencia FR >60 para considerar derivación y >70 como ejemplo de dificultad grave.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "WHO-POCKET-2013",
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "WHO-POCKET-2013"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 4, evaluación de tos o dificultad respiratoria",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154448/",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.ncbi.nlm.nih.gov/books/NBK154448/"
+        },
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.2.1–1.2.2",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "SG-03",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Quejido y aleteo",
+      "statement": "Aleteo nasal y quejido son hallazgos de aumento del trabajo respiratorio. NICE incluye el quejido como ejemplo de dificultad grave en bronquiolitis.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "WHO-POCKET-2013",
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "WHO-POCKET-2013"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 1, evaluación de dificultad respiratoria",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154450/",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.ncbi.nlm.nih.gov/books/NBK154450/"
+        },
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.2.1",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "SG-04",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Signos › gravedad en sibilancias ≤ 5 años",
+      "statement": "En exacerbaciones de asma o sibilancias hasta los 5 años, somnolencia, confusión o cianosis indican riesgo vital. El tórax silente con disnea o la incapacidad de hablar o beber son signos graves y criterios de traslado inmediato desde atención primaria.",
+      "stability": "guideline",
+      "next_due": "2027-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "GINA-2026"
+      ],
+      "comparators": [
+        "GINA-2025"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Cap. ≤ 5 años, evaluación de la gravedad (Box 12-2)",
+          "verification": "full-text-summary",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "link": "https://ginasthma.org/wp-content/uploads/2025/05/GINA-2025_tracked-for-archive-WMSA.pdf"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Box 12-1 p. 217, Box 12-3 p. 219 y Box 12-7 p. 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "Box 12-1 distingue riesgo vital por somnolencia, confusión o cianosis. Box 12-3 considera el tórax silente con disnea o la incapacidad para hablar o beber criterios de traslado en atención primaria.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218"
+        }
+      ]
+    },
+    {
+      "id": "SG-05",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Signos › frecuencia cardiaca",
+      "statement": "FC con el lactante tranquilo; sobre p90 alerta, sobre p99 alarma, bajo p1 bradicardia, según centiles por edad.",
+      "stability": "immutable",
+      "next_due": "2031-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "FLEMING-2011"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "FLEMING-2011"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Web Table 5 (centiles de FC)",
+          "verification": "author-appendix",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://doi.org/10.1016/S0140-6736(10)62226-X"
+        }
+      ]
+    },
+    {
+      "id": "SG-06",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Auscultación",
+      "statement": "Comparar ambos campos pulmonares. Las sibilancias son ruidos agudos y los crépitos finos son breves. En la variante MINSAL 2013, la graduación va de fin de espiración con fonendoscopio a audibles a distancia.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "OPEN-RN-SKILLS",
+          "MINSAL-2013-GES-IRA",
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "OPEN-RN-SKILLS"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "OPEN-RN-SKILLS",
+          "locator": "Cap. 10, Auscultation y Adventitious Lung Sounds",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK596716/",
+          "verification": "primary-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.ncbi.nlm.nih.gov/sites/books/NBK596716/"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "locator": "Tabla 1 p. 19",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19"
+        },
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.1.6",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "SG-07",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Retracciones",
+      "statement": "Las retracciones son signos de trabajo respiratorio. MINSAL 2024 gradúa desde subcostal e intercostal hasta tiraje marcado con cabeceo o tiraje supraesternal o supraclavicular.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "MINSAL-2024-BQL",
+          "WHO-POCKET-2013"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "MINSAL-2024-BQL"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "locator": "Tabla 2 p. 18",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18"
+        },
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 4, lower chest wall indrawing",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154448/",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.ncbi.nlm.nih.gov/books/NBK154448/"
+        }
+      ]
+    },
+    {
+      "id": "SG-08",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Cianosis",
+      "statement": "Buscar cianosis central en la lengua o mucosa oral. En la variante chilena MINSAL 2013, los grados incluyen peribucal con llanto, peribucal en reposo y generalizada en reposo.",
+      "stability": "stable",
+      "next_due": "2029-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "WHO-POCKET-2013",
+          "MINSAL-2013-GES-IRA"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "WHO-POCKET-2013"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 1, evaluación de cianosis central",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154450/",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.ncbi.nlm.nih.gov/books/NBK154450/"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "locator": "Tabla 1 p. 19",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19"
+        }
+      ]
+    },
+    {
+      "id": "SG-09",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Umbrales de oxígeno",
+      "statement": "En bronquiolitis se aplica el umbral de 90% o 92% según edad y condiciones de base. GINA, para sibilancias agudas hasta los cinco años, indica iniciar con SpO2 <92% despierto y titular a ≥92%.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "GINA-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.4.4",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        },
+        {
+          "ref": "GINA-2026",
+          "locator": "Cuadro 12-4 y texto p. 220",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221"
+        }
+      ]
+    },
+    {
+      "id": "SG-10",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Apnea en bronquiolitis",
+      "statement": "Apnea observada o referida requiere derivación inmediata en bronquiolitis; NICE indica aspiración de vía superior aunque no se vean secreciones.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.1.5, 1.2.1 y 1.4.8",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "SG-11",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Aspiración fuera de apnea",
+      "statement": "Evitar aspiración rutinaria; considerar aspiración superficial cuando las secreciones de vía aérea superior dificulten respirar o alimentarse.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9",
+          "PREDICT-2025"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.4.6–1.4.7",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "locator": "R16a–b",
+          "locator_url": "https://predict.org.au/bronchiolitis-guideline/",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://predict.org.au/bronchiolitis-guideline/"
+        }
+      ]
+    },
+    {
+      "id": "SG-12",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Ingesta",
+      "statement": "La ingesta reducida requiere valoración; los criterios de derivación, ingreso y alta dependen de la vía y el ámbito.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.2.2, 1.3.2, 1.5.1 y 1.6.1",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "SG-13",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Diuresis",
+      "statement": "En bronquiolitis, la ausencia de pañal mojado en 12 horas es un signo de alarma para cuidadores.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.6.1, información de seguridad",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "SG-14",
+      "unit": "core.clinical_signs",
+      "file": "src/core/domain/clinical-signs/claims.json",
+      "section": "Limitaciones de la oximetría",
+      "statement": "La oximetría de pulso puede sobreestimar la SpO2 en personas con piel oscura.",
+      "stability": "guideline",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "NICE-NG9"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "NICE-NG9"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.1.8 y 1.3.1, notas de oximetría",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "link": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations"
+        }
+      ]
+    },
+    {
+      "id": "REP-01",
+      "unit": "core.encounter_report",
+      "file": "src/core/domain/encounter-report/claims.json",
+      "section": "Informe › identificación del paciente",
+      "statement": "El formulario registra la identificación mínima del art. 6(a) de Decreto 41. Usa como catálogo de entrada los códigos publicados por DEIS en las tablas consultadas para sexo biológico y previsión, y ofrece sexo registral opcional con el catálogo FHIR de referencia. Las opciones legadas ambiguas se conservan para lectura sin asignarles un código.",
+      "stability": "local",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "DECRETO-41-2012",
+          "MINSAL-NT231-2023"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DECRETO-41-2012"
+      ],
+      "comparators": [
+        "MINSAL-NT231-2023"
+      ],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6, letra a",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.bcn.cl/leychile/navegar?idNorma=1046753&idParte=9319529",
+          "scope": "Ficha clínica en Chile, requisitos mínimos",
+          "note": "El mínimo de identificación está en la norma nacional. Las opciones concretas y sus catálogos dependen del estándar aplicable y de la institución.",
+          "link": "https://www.bcn.cl/leychile/navegar?idNorma=1046753&idParte=9319529"
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "locator": "Estándar de identificación de personas",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "note": "DEIS publica la norma y sus actualizaciones. Confirmar versión y códigos vigentes contra los conjuntos de datos aplicables y los catálogos institucionales antes de validarlos.",
+          "locator_url": "https://deis.minsal.cl/norma-tecnica-n231-estandares-de-informacion-en-salud/",
+          "link": "https://deis.minsal.cl/norma-tecnica-n231-estandares-de-informacion-en-salud/"
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "comparator",
+          "verification": "primary-text",
+          "agreement": "differs",
+          "locator": "EIS v0.2.0, CodeSystem-eis-PrevisiondeSalud-CS",
+          "locator_url": "https://build.fhir.org/ig/Minsal-CL/eis/CodeSystem-eis-PrevisiondeSalud-CS.json.html",
+          "checked": "2026-12-04",
+          "scope": "Compilación continua FHIR del catálogo de previsión EIS 0.2.0",
+          "note": "La compilación FHIR v0.2.0 tiene códigos distintos. Se conserva para comparación, fuera del catálogo base de la aplicación.",
+          "link": "https://build.fhir.org/ig/Minsal-CL/eis/CodeSystem-eis-PrevisiondeSalud-CS.json.html"
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "locator": "Datos de previsión, tabla PrevisionCodigo",
+          "locator_url": "https://deis.minsal.cl/norma-eis-estandares-de-datos-de-la-persona-prevision/",
+          "scope": "Catálogo oficial publicado por DEIS, separado del borrador FHIR",
+          "checked": "2026-12-04",
+          "note": "La tabla DEIS consultada publica 1, 2, 3, 4, 5, 96 y 99. Se adopta este catálogo en el formulario.",
+          "link": "https://deis.minsal.cl/norma-eis-estandares-de-datos-de-la-persona-prevision/"
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "locator": "Datos demográficos, tabla Sexo Biológico",
+          "locator_url": "https://deis.minsal.cl/norma-eis-estandares-de-datos-de-la-persona-datos-demograficos/",
+          "scope": "Catálogo oficial publicado por DEIS, separado del borrador FHIR",
+          "checked": "2026-12-04",
+          "note": "La tabla DEIS consultada publica 1, 2, 3, 93 y 99. Se adopta este catálogo en el formulario.",
+          "link": "https://deis.minsal.cl/norma-eis-estandares-de-datos-de-la-persona-datos-demograficos/"
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "locator": "CodeSystem Sexo Registral, EIS v0.2.0",
+          "locator_url": "https://build.fhir.org/ig/Minsal-CL/eis/branches/master/CodeSystem-eis-SexoRegistral-CS.json.html",
+          "scope": "Catálogo de referencia FHIR de compilación continua. Campo opcional del producto.",
+          "checked": "2026-12-04",
+          "link": "https://build.fhir.org/ig/Minsal-CL/eis/branches/master/CodeSystem-eis-SexoRegistral-CS.json.html"
+        }
+      ]
+    },
+    {
+      "id": "REP-02",
+      "unit": "core.encounter_report",
+      "file": "src/core/domain/encounter-report/claims.json",
+      "section": "Informe › ficha y prestador",
+      "statement": "Número identificador de la ficha y nombre completo del prestador con su RUN/RUT (art. 6 b); identificación del profesional que atiende (nombre, RUN, título).",
+      "stability": "local",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "DECRETO-41-2012",
+          "MINSAL-FHIR-URG-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DECRETO-41-2012"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6 letra b)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.bcn.cl/leychile/navegar?idNorma=1046753"
+        },
+        {
+          "ref": "MINSAL-FHIR-URG-2026",
+          "role": "supporting",
+          "locator": "Perfil «Prestador Profesional» (título profesional)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://build.fhir.org/ig/Minsal-CL/IG_Urgencia/artifacts.html"
+        }
+      ]
+    },
+    {
+      "id": "REP-03",
+      "unit": "core.encounter_report",
+      "file": "src/core/domain/encounter-report/claims.json",
+      "section": "Informe › registro de la atención",
+      "statement": "El artículo 6(c) del Decreto 41 exige un registro clínico cronológico y fechado que incluye anamnesis, evolución, indicaciones, procedimientos y derivaciones. Categorización de urgencia y tipo de egreso se muestran como campos del formulario basados en una referencia de interoperabilidad FHIR en borrador.",
+      "stability": "local",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "DECRETO-41-2012",
+          "MINSAL-FHIR-URG-2026"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DECRETO-41-2012"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6, letra c",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.bcn.cl/leychile/navegar?idNorma=1046753&idParte=9319529",
+          "scope": "Ficha clínica en Chile, requisitos mínimos",
+          "note": "El art. 6(c) define el registro mínimo. La obligación recae sobre la ficha clínica; el formulario es un registro de la atención y no sustituye todos sus documentos.",
+          "link": "https://www.bcn.cl/leychile/navegar?idNorma=1046753&idParte=9319529"
+        },
+        {
+          "ref": "MINSAL-FHIR-URG-2026",
+          "role": "supporting",
+          "locator": "Alcance, especificación de eventos y aviso de compilación continua (v0.1.1)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "note": "La página de compilación continua v0.1.1 indica que no es publicación autorizada. Usar como referencia de interoperabilidad; el mínimo legal se fundamenta por separado en el art. 6(c).",
+          "locator_url": "https://build.fhir.org/ig/Minsal-CL/IG_Urgencia/",
+          "link": "https://build.fhir.org/ig/Minsal-CL/IG_Urgencia/"
+        }
+      ]
+    },
+    {
+      "id": "REP-04",
+      "unit": "core.encounter_report",
+      "file": "src/core/domain/encounter-report/claims.json",
+      "section": "Informe › decisiones del paciente",
+      "statement": "Registrar decisiones del paciente o su representante: consentimiento informado, rechazo de tratamiento, alta voluntaria y requerimientos culturales/religiosos (art. 6 d); el rechazo exige detalle.",
+      "stability": "local",
+      "next_due": "2027-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "DECRETO-41-2012"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DECRETO-41-2012"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6 letra d)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.bcn.cl/leychile/navegar?idNorma=1046753"
+        }
+      ]
+    },
+    {
+      "id": "REP-05",
+      "unit": "core.encounter_report",
+      "file": "src/core/domain/encounter-report/claims.json",
+      "section": "Informe › códigos CIE-10",
+      "statement": "J21.0 bronquiolitis por VRS, J21.1 por metapneumovirus, J21.8 por otros microorganismos, J21.9 no especificada, R06.2 sibilancias, J45.9 asma no especificada.",
+      "stability": "stable",
+      "next_due": "2029-12-04",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "WHO-ICD10-2019"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "WHO-ICD10-2019"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "WHO-ICD10-2019",
+          "role": "primary",
+          "locator": "Bloque J20–J22, categoría J21",
+          "locator_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=J21",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Identificadores y etiquetas de la clasificación oficial CIE-10, versión OMS 2019",
+          "note": "Se verificaron las cuatro subcategorías J21 que usa el catálogo.",
+          "link": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=J21"
+        },
+        {
+          "ref": "WHO-ICD10-2019",
+          "role": "supporting",
+          "locator": "Bloque J40–J47, categoría J45",
+          "locator_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=J45",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Identificadores y etiquetas de la clasificación oficial CIE-10, versión OMS 2019",
+          "note": "Confirma el código J45.9.",
+          "link": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=J45"
+        },
+        {
+          "ref": "WHO-ICD10-2019",
+          "role": "supporting",
+          "locator": "Bloque R00–R09, categoría R06",
+          "locator_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=R00.0",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Identificadores y etiquetas de la clasificación oficial CIE-10, versión OMS 2019",
+          "note": "Confirma el código R06.2.",
+          "link": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=R00.0"
+        }
+      ]
+    },
+    {
+      "id": "REP-06",
+      "unit": "core.encounter_report",
+      "file": "src/core/domain/encounter-report/claims.json",
+      "section": "Informe › prellenado y completitud",
+      "statement": "El informe prellena FR, FC y Tal con las mediciones de la sesión. Las recomendaciones se conservan como hallazgos; el profesional consigna diagnóstico, procedimientos realizados y destino efectivo. Se listan las variables obligatorias faltantes y el borrador permanece solo en memoria.",
+      "stability": "design",
+      "next_due": "2028-12-03",
+      "validation": "validated",
+      "release_review": {
+        "status": "documentary",
+        "sources": [
+          "DECRETO-41-2012"
+        ]
+      },
+      "clinical_review": "pending",
+      "primary_sources": [
+        "DECRETO-41-2012"
+      ],
+      "comparators": [],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6 (contenido mínimo) y art. 5 (registro claro y ordenado)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "link": "https://www.bcn.cl/leychile/navegar?idNorma=1046753"
+        }
+      ]
+    }
+  ]
+}

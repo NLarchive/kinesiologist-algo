@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OxygenTherapyContract",
+  "type": "object",
+  "functions": {
+    "oxygenThreshold": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "start",
+          "target",
+          "rule"
+        ],
+        "properties": {
+          "start": {
+            "enum": [
+              90,
+              92
+            ]
+          }
+        }
+      }
+    },
+    "oxygenPlan": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "spo2"
+          ],
+          "properties": {
+            "condition": {
+              "enum": [
+                "bronquiolitis",
+                "sibilancias"
+              ]
+            },
+            "spo2": {
+              "type": "number"
+            },
+            "ageMonths": {
+              "type": "number"
+            },
+            "comorbidity": {
+              "type": "boolean"
+            },
+            "onOxygen": {
+              "type": "boolean"
+            },
+            "respiratoryDistress": {
+              "type": "boolean"
+            },
+            "persistentDistress": {
+              "type": "boolean"
+            },
+            "fio2": {
+              "type": "number"
+            },
+            "severeWorseningDistress": {
+              "type": "boolean"
+            },
+            "suspectedRespiratoryFailure": {
+              "type": "boolean"
+            },
+            "sleeping": {
+              "type": "boolean"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "condition",
+          "startOxygen",
+          "threshold",
+          "rule",
+          "reasons",
+          "device",
+          "target",
+          "escalation",
+          "capillaryBloodGas",
+          "notes"
+        ],
+        "properties": {
+          "escalation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "condition": {
+            "enum": [
+              "bronquiolitis",
+              "sibilancias"
+            ]
+          }
+        }
+      }
+    },
+    "hfncEligibility": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "eligible",
+          "recommendation",
+          "reasons"
+        ],
+        "properties": {
+          "recommendation": {
+            "enum": [
+              "considerar_cnaf",
+              "considerar_cnaf_antes_de_cpap",
+              "bajo_flujo_primero",
+              "no_usar_cnaf",
+              "no_cnaf_escalar",
+              "no_iniciar_cnaf",
+              "consultar_antes_cnaf"
+            ]
+          }
+        }
+      }
+    },
+    "hfncSettings": {
+      "input": [
+        {
+          "type": "number"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "weightKg",
+          "flowLpm",
+          "flowRule"
+        ],
+        "properties": {
+          "flowLpm": {
+            "type": "number",
+            "minimum": 3,
+            "maximum": 50
+          }
+        }
+      }
+    },
+    "hfncResponse": {
+      "input": [
+        {
+          "type": "object"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "improving",
+          "franklin",
+          "franklinCount",
+          "decision",
+          "sfRatio",
+          "sfNote",
+          "action"
+        ],
+        "properties": {
+          "decision": {
+            "enum": [
+              "escalar_ahora",
+              "falla_escalar",
+              "responde_mantener",
+              "reevaluar_4_5h",
+              "sin_respuesta_escalar"
+            ]
+          },
+          "franklinCount": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4
+          }
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,3555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "Grafo raíz del proyecto (plantilla hexagonal DDD v3.3). Algoritmos clínicos basados en evidencia para kinesiología respiratoria de lactantes en urgencia, entregados como PWA offline. Los anillos core, infraestructura y UI tienen subgrafos propios enlazados por child_graph / parent_link.",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ]
+  },
+  "project": {
+    "name": "Kine Urgencia Lactantes — algoritmos basados en evidencia",
+    "description": "Serie de páginas (PWA offline) con algoritmos de decisión para kinesiólogos que atienden lactantes en urgencia en Chile: triage, signos vitales, Tal modificado, bronquiolitis, SBO, desobstrucción, oxígeno/CNAF y alta. Cada recomendación muestra su fuente en formato Vancouver.",
+    "start_date": "2026-12-03",
+    "end_date": "2027-01-29",
+    "status": "In Progress",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "budget": 0,
+    "budget_spent": 0,
+    "goal": "Entregar una PWA respiratoria pediátrica instalable por HTTPS y utilizable sin conexión, con resultados reproducibles y evidencia de aceptación vinculada a la versión candidata.",
+    "definition_of_done": {
+      "automated": [
+        "npm run verify → código 0: ocho puertas, incluida prueba de Chromium sobre dist con navegación e inicio sin conexión",
+        "node tools/check-task-graph.mjs --ready-for-release → código 0 antes de cerrar ROOT-16",
+        "node tools/check-task-graph.mjs --require-complete → código 0 tras cerrar ROOT-16 y marcar la PWA stable"
+      ],
+      "human": [
+        "Cada tarea externa se cierra con resultado satisfactorio, responsable, fecha, versión idéntica a la candidata y un informe de aceptación local en reports/.",
+        "Las ilustraciones aprobadas quedan disponibles en la versión liberada.",
+        "El dueño registra versión, responsable y fecha de liberación."
+      ],
+      "report": "reports/verify-latest.json",
+      "release_evidence_tasks": [
+        "ROOT-13",
+        "ROOT-14",
+        "ROOT-15",
+        "ROOT-25",
+        "CORE-23",
+        "UI-08",
+        "UI-09",
+        "UI-10",
+        "UI-17"
+      ]
+    },
+    "graph_end": {
+      "mode": "handoff",
+      "summary": "El nodo terminal es ROOT-16. El grafo se cierra cuando todas las puertas automáticas pasan, todas las tareas están Done/Cancelled y se registra el responsable de la liberación.",
+      "next_step": "Pasar a un grafo de operación: vigilancia de evidencia semestral (CORE-14), actualización por Campaña de Invierno, soporte.",
+      "next_graph": "Operación y mantenimiento clínico",
+      "success_signal": "npm run verify = 0 · check-task-graph --require-complete = 0 · firma de liberación registrada",
+      "owner": "Project Manager",
+      "maintenance_rhythm": "Todo cambio de umbral clínico es un cambio de contrato: nueva tarea + tests de borde + revisión clínica."
+    },
+    "project_manager": {
+      "name": "Dueño/a del proyecto (por designar)",
+      "email": ""
+    },
+    "stakeholders": [
+      {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": "",
+        "role": "Stakeholder"
+      },
+      {
+        "name": "Pediatra revisor/a (por designar)",
+        "email": "",
+        "role": "Stakeholder"
+      }
+    ],
+    "tags": [
+      "hexagonal-ddd",
+      "atomic-units",
+      "pwa",
+      "pediatria",
+      "kinesiologia-respiratoria",
+      "chile",
+      "evidence-based"
+    ],
+    "milestones": [
+      {
+        "name": "Base de evidencia y diseño clínico",
+        "due_date": "2026-12-03",
+        "description": "Fuentes seleccionadas y algoritmos diseñados",
+        "status": "Achieved",
+        "linked_task_names": [
+          "Investigación de evidencia y diseño de algoritmos"
+        ]
+      },
+      {
+        "name": "MVP verificado automáticamente",
+        "due_date": "2026-12-03",
+        "description": "Todas las puertas automatizadas pasan",
+        "status": "Achieved",
+        "linked_task_names": [
+          "Workflow end-to-end del encuentro de urgencia",
+          "Puertas de verificación automatizadas (definición de terminado)"
+        ]
+      },
+      {
+        "name": "Firma clínica",
+        "due_date": "2026-12-23",
+        "description": "Validación experta",
+        "status": "Not Started",
+        "linked_task_names": [
+          "Validación clínica experta y firma (por afirmación)"
+        ]
+      },
+      {
+        "name": "Lanzamiento",
+        "due_date": "2027-01-29",
+        "description": "Despliegue, piloto y cierre",
+        "status": "Not Started",
+        "linked_task_names": [
+          "Despliegue HTTPS e instalación como PWA",
+          "Piloto de usabilidad en urgencia (Campaña de Invierno)",
+          "Liberación y cierre del grafo"
+        ]
+      }
+    ],
+    "sprints": [
+      {
+        "name": "Sprint 1 — Construcción",
+        "start_date": "2026-12-03",
+        "end_date": "2026-12-04",
+        "goal": "Evidencia, unidades, PWA, e2e y puertas",
+        "status": "Completed"
+      },
+      {
+        "name": "Sprint 2 — Validación clínica",
+        "start_date": "2026-12-07",
+        "end_date": "2026-12-23",
+        "goal": "Revisión experta, verificaciones pendientes, accesibilidad",
+        "status": "Not Started"
+      },
+      {
+        "name": "Sprint 3 — Lanzamiento",
+        "start_date": "2026-12-28",
+        "end_date": "2027-01-29",
+        "goal": "Despliegue, piloto y cierre",
+        "status": "Not Started"
+      }
+    ],
+    "risks": [
+      {
+        "name": "Uso como sustituto del juicio clínico",
+        "description": "Sobreconfianza en la herramienta",
+        "probability": "Medium",
+        "impact": "Critical",
+        "score": "High",
+        "mitigation_plan": "Aviso visible en cada página, gate de triage, revisión clínica y piloto supervisado",
+        "owner": "Dueño/a del proyecto (por designar)",
+        "status": "Open"
+      },
+      {
+        "name": "Desactualización de guías",
+        "description": "MINSAL/NICE actualizan umbrales",
+        "probability": "Medium",
+        "impact": "High",
+        "score": "High",
+        "mitigation_plan": "Vigilancia semestral (CORE-14); umbrales como contratos con tests",
+        "owner": "Kinesiólogo/a responsable clínico (por designar)",
+        "status": "Open"
+      },
+      {
+        "name": "Baja confiabilidad interobservador del Tal",
+        "description": "CCI 0,17 en población chilena",
+        "probability": "High",
+        "impact": "Medium",
+        "score": "High",
+        "mitigation_plan": "Advertencia en cada cálculo; reevaluación por el mismo evaluador",
+        "owner": "Kinesiólogo/a responsable clínico (por designar)",
+        "status": "Mitigated"
+      },
+      {
+        "name": "Deriva de contratos entre capas",
+        "description": "Servicio/UI divergen de schema.json",
+        "probability": "Low",
+        "impact": "High",
+        "score": "Medium",
+        "mitigation_plan": "Runner valida entradas/salidas contra schema.json; guardián de fronteras en verify",
+        "owner": "Claude (agente de desarrollo)",
+        "status": "Mitigated"
+      },
+      {
+        "name": "Privacidad de datos de pacientes",
+        "description": "Persistencia accidental de datos clínicos",
+        "probability": "Low",
+        "impact": "Critical",
+        "score": "Medium",
+        "mitigation_plan": "Puerto solo acepta claves pref.*; resumen solo en memoria",
+        "owner": "Claude (agente de desarrollo)",
+        "status": "Mitigated"
+      }
+    ],
+    "change_log": [
+      {
+        "date": "2026-12-03",
+        "change": "Creación del proyecto: evidencia, 17 unidades, PWA, e2e y puertas de verificación",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "Prueba en navegador detectó campos de formulario renderizados como texto; corregido en app.js (UI-07)",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "Umbral SpO2/FiO2 de CNAF no implementado por ambigüedad en la fuente (CORE-12)",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "v2: jerarquía de evidencia internacional (NICE, PREDICT 2025, AAP, GINA 2025, Cochrane); MINSAL/GES pasan a comparador local",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "v2: registro de 57 afirmaciones (claims.json) con niveles de estabilidad y puerta de revisión vencida",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "v2: SBO re-basado en GINA 2025; CNAF con respuesta PREDICT y falla PARIS; centiles FC verificados (CORE-11)",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "v2.1: guía por estado (diferenciales, exámenes/mediciones, tratamiento), guía de signos con registro de 28 imágenes e informe con variables oficiales (DS 41/2012) — tomado como referencia de test-neurologico-vet (ROOT-18)",
+        "status": "Approved"
+      },
+      {
+        "date": "2026-12-03",
+        "change": "Corregidos: notas de bronquiolitis en oxígeno para sibilancias (CORE-24) e impresión ilegible en tema oscuro (UI-18)",
+        "status": "Approved"
+      }
+    ],
+    "closure": {
+      "actual_end_date": null,
+      "delivered_on_time": null,
+      "delivered_on_budget": null,
+      "lessons_learned": [],
+      "sign_off_by": null,
+      "sign_off_date": null,
+      "release_version": null
+    }
+  },
+  "project_structure": {
+    "root": "src",
+    "architecture": "hexagonal-ddd",
+    "registry": "src/registry.json",
+    "dependency_rules": {
+      "core/domain": [],
+      "core/ports": [
+        "core/domain"
+      ],
+      "infrastructure/adapters": [
+        "core/ports"
+      ],
+      "infrastructure/tools": [],
+      "application/services": [
+        "core/domain",
+        "core/ports"
+      ],
+      "application/agents": [
+        "application/services",
+        "core/ports"
+      ],
+      "gateway/api": [
+        "application/services"
+      ],
+      "gateway/cli": [
+        "application/services"
+      ],
+      "ui": [
+        "gateway/api",
+        "application/services"
+      ],
+      "workflows": [
+        "application/services",
+        "gateway/api",
+        "infrastructure/tools"
+      ]
+    },
+    "note": "El grafo de rutas completo y el inventario de unidades viven en src/registry.json (fuente única); este archivo referencia unidades por id."
+  },
+  "unit_registry": [
+    {
+      "name": "core.evidence",
+      "path": "src/core/domain/evidence",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.vital_signs",
+      "path": "src/core/domain/vital-signs",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.tal_score",
+      "path": "src/core/domain/tal-score",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.triage",
+      "path": "src/core/domain/triage",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.bronchiolitis_pathway",
+      "path": "src/core/domain/bronchiolitis-pathway",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.sbo_pathway",
+      "path": "src/core/domain/sbo-pathway",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.airway_clearance",
+      "path": "src/core/domain/airway-clearance",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.oxygen_therapy",
+      "path": "src/core/domain/oxygen-therapy",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.discharge",
+      "path": "src/core/domain/discharge",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "ports.storage_port",
+      "path": "src/core/ports/storage-port",
+      "layer": "core/ports",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "infra.web_storage_adapter",
+      "path": "src/infrastructure/adapters/web-storage-adapter",
+      "layer": "infrastructure/adapters",
+      "kind": "tool",
+      "status": "stable"
+    },
+    {
+      "name": "infra.schema_validator",
+      "path": "src/infrastructure/tools/schema-validator",
+      "layer": "infrastructure/tools",
+      "kind": "tool",
+      "status": "stable"
+    },
+    {
+      "name": "infra.static_builder",
+      "path": "src/infrastructure/tools/static-builder",
+      "layer": "infrastructure/tools",
+      "kind": "tool",
+      "status": "stable"
+    },
+    {
+      "name": "app.assessment_service",
+      "path": "src/application/services/assessment-service",
+      "layer": "application/services",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "gateway.kine_cli",
+      "path": "src/gateway/cli/kine-cli",
+      "layer": "gateway/cli",
+      "kind": "gateway",
+      "status": "stable"
+    },
+    {
+      "name": "ui.pwa",
+      "path": "src/ui/pwa",
+      "layer": "ui",
+      "kind": "unit",
+      "status": "active_development"
+    },
+    {
+      "name": "workflows.urgent_care_encounter",
+      "path": "src/workflows/urgent-care-encounter",
+      "layer": "workflows",
+      "kind": "organ",
+      "status": "stable"
+    },
+    {
+      "name": "core.clinical_guidance",
+      "path": "src/core/domain/clinical-guidance",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.clinical_signs",
+      "path": "src/core/domain/clinical-signs",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    },
+    {
+      "name": "core.encounter_report",
+      "path": "src/core/domain/encounter-report",
+      "layer": "core/domain",
+      "kind": "unit",
+      "status": "stable"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Graph Setup",
+      "description": "Project graph scaffold, registry, and task-system initialization",
+      "parent_category_name": null
+    },
+    {
+      "name": "Core Domain",
+      "description": "Ring 0: domain entities, value objects, aggregates, domain events",
+      "parent_category_name": null
+    },
+    {
+      "name": "Core Ports",
+      "description": "Ring 1: port interface contracts (schema-only, no implementations)",
+      "parent_category_name": "Core Domain"
+    },
+    {
+      "name": "Infrastructure",
+      "description": "Ring 2: adapters implementing ports and standalone atomic tool units",
+      "parent_category_name": null
+    },
+    {
+      "name": "Application",
+      "description": "Ring 2: services and agents orchestrating domain via port interfaces",
+      "parent_category_name": null
+    },
+    {
+      "name": "Gateway",
+      "description": "Ring 3: HTTP/CLI/WebSocket entry points delegating to application layer",
+      "parent_category_name": null
+    },
+    {
+      "name": "UI",
+      "description": "Ring 3: display modules consuming gateway data shapes",
+      "parent_category_name": null
+    },
+    {
+      "name": "Workflows",
+      "description": "Ring 4: end-to-end composition graphs wiring units from the registry",
+      "parent_category_name": null
+    }
+  ],
+  "workers": [
+    {
+      "name": "Claude (agente de desarrollo)",
+      "email": "",
+      "role": "Developer",
+      "worker_id": "claude-agent",
+      "skills": [
+        "JavaScript",
+        "Domain Modeling",
+        "Testing",
+        "Evidence review"
+      ],
+      "hourly_rate": 0,
+      "weekly_capacity_hours": 40,
+      "timezone": "America/Santiago"
+    },
+    {
+      "name": "Kinesiólogo/a responsable clínico (por designar)",
+      "email": "",
+      "role": "Stakeholder",
+      "worker_id": "clinical-lead",
+      "skills": [
+        "Kinesiología respiratoria pediátrica",
+        "Urgencia"
+      ],
+      "hourly_rate": 0,
+      "weekly_capacity_hours": 4,
+      "timezone": "America/Santiago"
+    },
+    {
+      "name": "Pediatra revisor/a (por designar)",
+      "email": "",
+      "role": "Stakeholder",
+      "worker_id": "pediatric-reviewer",
+      "skills": [
+        "Pediatría",
+        "Broncopulmonar"
+      ],
+      "hourly_rate": 0,
+      "weekly_capacity_hours": 2,
+      "timezone": "America/Santiago"
+    },
+    {
+      "name": "Dueño/a del proyecto (por designar)",
+      "email": "",
+      "role": "Project Manager",
+      "worker_id": "project-owner",
+      "skills": [
+        "Gestión"
+      ],
+      "hourly_rate": 0,
+      "weekly_capacity_hours": 4,
+      "timezone": "America/Santiago"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": 1,
+      "task_key": "ROOT-01",
+      "task_name": "Investigación de evidencia y diseño de algoritmos",
+      "description": "Búsqueda y selección de fuentes de mayor nivel (MINSAL 2024/2013, NICE, AAP, PREDICT 2025, HAS, Cochrane, ECA, validaciones). Diseño clínico documentado tema → algoritmo → fuente.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 6,
+      "actual_hours": 6,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "docs",
+      "unit_bindings": {
+        "unit_path": "docs",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "docs/ALGORITHMS.md",
+        "docs/BIBLIOGRAPHY.md",
+        "src/core/domain/evidence/main.js"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "docs/ALGORITHMS.md",
+          "docs/BIBLIOGRAPHY.md",
+          "src/core/domain/evidence/main.js"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "docs/ALGORITHMS.md",
+          "docs/BIBLIOGRAPHY.md",
+          "src/core/domain/evidence/main.js"
+        ],
+        "success_signal": "Evidencia íntegra y docs/ALGORITHMS.md sin ids inexistentes",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Toda cita en Vancouver con DOI/URL",
+        "Jerarquía de fuentes explícita",
+        "Limitaciones declaradas por algoritmo"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 2,
+      "task_key": "ROOT-02",
+      "task_name": "Scaffold del grafo, registro y herramientas de verificación",
+      "description": "Estructura hexagonal src/, registry.json (índice del grafo), node.tasks.json raíz y subgrafos, runner de contratos, guardián de fronteras, validadores.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 4,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src",
+      "unit_bindings": {
+        "unit_path": "src",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/registry.json",
+        "node.tasks.json",
+        "tools/",
+        "tests/architecture/boundary-rules.test.mjs"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/registry.json",
+          "node.tasks.json",
+          "tools/",
+          "tests/architecture/boundary-rules.test.mjs"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/validate-registry.mjs",
+          "node tests/architecture/boundary-rules.test.mjs",
+          "node tools/check-task-graph.mjs"
+        ],
+        "expected_outputs": [
+          "src/registry.json",
+          "node.tasks.json",
+          "tools/",
+          "tests/architecture/boundary-rules.test.mjs"
+        ],
+        "success_signal": "Registro válido, fronteras OK, grafo de tareas válido",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cero dependencias de runtime",
+        "Composition root único declarado"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 3,
+      "task_key": "ROOT-03",
+      "task_name": "Anillo core: algoritmos de dominio y puertos",
+      "description": "Ver subgrafo src/core/node.tasks.json.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "In Progress",
+      "progress_percentage": 97,
+      "estimated_hours": 30,
+      "actual_hours": 24,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Core Domain",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/core",
+      "unit_bindings": {
+        "unit_path": "src/core",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/core"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Subgrafo core cerrado"
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "child_graph": "src/core/node.tasks.json"
+    },
+    {
+      "task_id": 4,
+      "task_key": "ROOT-04",
+      "task_name": "Anillo de infraestructura: adaptador y herramientas",
+      "description": "Ver subgrafo src/infrastructure/node.tasks.json.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 4,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Infrastructure",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/infrastructure",
+      "unit_bindings": {
+        "unit_path": "src/infrastructure",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/infrastructure"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/infrastructure"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Subgrafo infraestructura cerrado",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "child_graph": "src/infrastructure/node.tasks.json"
+    },
+    {
+      "task_id": 5,
+      "task_key": "ROOT-05",
+      "task_name": "Servicio de aplicación (casos de uso → modelos de vista)",
+      "description": "Orquesta los algoritmos y adjunta bibliografía; puerto de almacenamiento inyectado; envoltorio ok/error para la UI.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 4,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Application",
+      "subcategory_name": "",
+      "target_unit": "app.assessment_service",
+      "path_node_id": "src/application/services/assessment-service",
+      "unit_bindings": {
+        "unit_path": "src/application/services/assessment-service",
+        "slot_paths": {
+          "contract": "src/application/services/assessment-service/schema.json",
+          "manifest": "src/application/services/assessment-service/manifest.json",
+          "implementation": "src/application/services/assessment-service/main.js",
+          "tests": "src/application/services/assessment-service/tests/unit.json"
+        },
+        "depends_on_units": [
+          "core.*",
+          "ports.storage_port"
+        ]
+      },
+      "tags": [
+        "ring-2",
+        "service"
+      ],
+      "related_paths": [
+        "src/application/services/assessment-service"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/application/services/assessment-service"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit app.assessment_service"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos pasan incluyendo puerto mock",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Nunca importa adaptadores",
+        "Toda vista trae ≥ 1 cita"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 2,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 1,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 2,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 3,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 4,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 5,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 6,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 7,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 8,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 9,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 10,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 2,
+          "graph": "src/infrastructure/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 6,
+      "task_key": "ROOT-06",
+      "task_name": "Gateway CLI (auditoría de algoritmos)",
+      "description": "node src/gateway/cli/kine-cli/main.js <comando> <json> con códigos de salida 0/1/2.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Gateway",
+      "subcategory_name": "",
+      "target_unit": "gateway.kine_cli",
+      "path_node_id": "src/gateway/cli/kine-cli",
+      "unit_bindings": {
+        "unit_path": "src/gateway/cli/kine-cli",
+        "slot_paths": {
+          "contract": "src/gateway/cli/kine-cli/schema.json",
+          "manifest": "src/gateway/cli/kine-cli/manifest.json",
+          "implementation": "src/gateway/cli/kine-cli/main.js",
+          "tests": "src/gateway/cli/kine-cli/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-3",
+        "cli"
+      ],
+      "related_paths": [
+        "src/gateway/cli/kine-cli"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/gateway/cli/kine-cli"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit gateway.kine_cli"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos pasan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 5,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 7,
+      "task_key": "ROOT-07",
+      "task_name": "Gateway HTTP API",
+      "description": "No aplica: la solución es una PWA estática offline sin servidor (requisito de funcionar sin señal). Se mantiene la capa en dependency_rules por compatibilidad con la plantilla.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Low",
+      "status": "Cancelled",
+      "progress_percentage": 0,
+      "estimated_hours": 0,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Gateway",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/gateway/api",
+      "unit_bindings": {
+        "unit_path": "src/gateway/api",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/gateway/api"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/gateway/api"
+        ]
+      },
+      "verification": {
+        "strategy": "manual",
+        "commands": [],
+        "expected_outputs": [],
+        "success_signal": ""
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 5,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 8,
+      "task_key": "ROOT-08",
+      "task_name": "Agentes de aplicación (IA)",
+      "description": "No aplica en esta versión: no se incorporan agentes de IA en decisiones clínicas.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Low",
+      "status": "Cancelled",
+      "progress_percentage": 0,
+      "estimated_hours": 0,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Application",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/application/agents",
+      "unit_bindings": {
+        "unit_path": "src/application/agents",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/application/agents"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/application/agents"
+        ]
+      },
+      "verification": {
+        "strategy": "manual",
+        "commands": [],
+        "expected_outputs": [],
+        "success_signal": ""
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 5,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 9,
+      "task_key": "ROOT-09",
+      "task_name": "Anillo UI: PWA serie de páginas de algoritmos",
+      "description": "Ver subgrafo src/ui/node.tasks.json.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "In Progress",
+      "progress_percentage": 80,
+      "estimated_hours": 20,
+      "actual_hours": 13,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/ui",
+      "unit_bindings": {
+        "unit_path": "src/ui",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/ui"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/ui-smoke.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Subgrafo UI cerrado"
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 5,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [],
+      "child_graph": "src/ui/node.tasks.json"
+    },
+    {
+      "task_id": 10,
+      "task_key": "ROOT-10",
+      "task_name": "Workflow end-to-end del encuentro de urgencia",
+      "description": "Composición triage → signos → Tal → vía → desobstrucción → O2 → alta con máquina de estados y 6 viñetas clínicas e2e.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 4,
+      "actual_hours": 4,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Workflows",
+      "subcategory_name": "",
+      "target_unit": "workflows.urgent_care_encounter",
+      "path_node_id": "src/workflows/urgent-care-encounter",
+      "unit_bindings": {
+        "unit_path": "src/workflows/urgent-care-encounter",
+        "slot_paths": {
+          "contract": "src/workflows/urgent-care-encounter/schema.json",
+          "manifest": "src/workflows/urgent-care-encounter/manifest.json",
+          "entry": "src/workflows/urgent-care-encounter/workflow.json",
+          "state": "src/workflows/urgent-care-encounter/state.js",
+          "tests": "src/workflows/urgent-care-encounter/tests/e2e.json"
+        },
+        "depends_on_units": [
+          "app.assessment_service",
+          "infra.schema_validator"
+        ]
+      },
+      "tags": [
+        "ring-4",
+        "e2e"
+      ],
+      "related_paths": [
+        "src/workflows/urgent-care-encounter"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/workflows/urgent-care-encounter"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit workflows.urgent_care_encounter"
+        ],
+        "expected_outputs": [],
+        "success_signal": "6/6 viñetas e2e pasan sin mocks",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Triage rojo detiene el flujo",
+        "Entrada/salida validadas contra contrato"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 5,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 6,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 11,
+      "task_key": "ROOT-11",
+      "task_name": "Puertas de verificación automatizadas (definición de terminado)",
+      "description": "npm run verify ejecuta 8 puertas y escribe reports/verify-latest.json.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 2,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "tools/verify.mjs",
+      "unit_bindings": {
+        "unit_path": "tools/verify.mjs",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "tools/verify.mjs",
+        "reports/verify-latest.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "tools/verify.mjs",
+          "reports/verify-latest.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [
+          "tools/verify.mjs",
+          "reports/verify-latest.json"
+        ],
+        "success_signal": "Todas las puertas pasan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 10,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 1,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 2,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 3,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 4,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 5,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 6,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 7,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 3,
+          "graph": "src/infrastructure/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 12,
+      "task_key": "ROOT-12",
+      "task_name": "Resolver y documentar la evidencia de cada afirmación",
+      "description": "Cotejar las reglas contra guías oficiales, estudios, textos médicos académicos o material docente universitario. Cerrar con respaldo directo y aplicable, o con revisión identificada para respaldo débil. Resolver discrepancias y registrar la decisión por afirmación.",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-23",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 12,
+      "actual_hours": 0,
+      "complexity": "High",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "docs/ALGORITHMS.md",
+      "unit_bindings": {
+        "unit_path": "docs/ALGORITHMS.md",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "docs/ALGORITHMS.md",
+        "docs/VALIDACION-PRELIBERACION.md",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "docs/evidence/claims-index.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "docs/ALGORITHMS.md"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Cada afirmación clasificada como respaldo documental, revisión profesional registrada o decisión de implementación, y ninguna discrepancia abierta.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        },
+        {
+          "name": "Pediatra revisor/a (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "pediatric-reviewer"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cada afirmación tiene resolución verificable en el índice de evidencia",
+        "Observaciones y discrepancias corregidas en código y pruebas",
+        "Revisión profesional registrada cuando persiste evidencia insuficiente"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 11,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 17,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Disponible el procedimiento de cotejo, evidencias y firma. docs/VALIDACION-PRELIBERACION.md",
+        "Cotejo de fuentes registrado en reports/clinical-source-validation-2026-12-04.md.",
+        "La PWA y el validador distinguen respaldo documental, revisión identificada, decisiones y pendientes. La firma administrativa de liberación se registra en ROOT-16.",
+        "El artículo original de Dieckmann valida la guía de técnica. TRI-01 conserva respaldo parcial porque la octava etiqueta del producto requiere documentar su alcance como estado local.",
+        "Segundo dossier: BQL-01, BQL-04, REP-03 y ACL-07 resueltas con alcance documentado. Quedan TRI-02, BQL-09, O2-05, SG-02, SG-03 y REP-01.",
+        "Tercer dossier: comparador BQL-09 y cribado O2-05 implementados y vinculados a sus fuentes. TRI-02, SG-02, SG-03 y REP-01 conservan brechas documentadas.",
+        "Cotejo documental y pruebas: 86 afirmaciones clasificadas sin pendientes de respaldo. Vigencia institucional e ilustraciones se verifican en sus tareas."
+      ],
+      "needs_human": false,
+      "how_to_complete": "Trabajar la lista release_review del índice. Buscar respaldo directo para needs-review y corregir discrepancias. Si persiste evidencia insuficiente, solicitar revisión identificada solo para esas entradas y registrar la resolución en su claims.json."
+    },
+    {
+      "task_id": 13,
+      "task_key": "ROOT-13",
+      "task_name": "Piloto de usabilidad en urgencia (Campaña de Invierno)",
+      "description": "Uso supervisado por kinesiólogos en SAPU/urgencia; medir tiempo de uso, errores y utilidad percibida.",
+      "start_date": "2027-01-04",
+      "end_date": "2027-01-22",
+      "due_date": "2027-01-22",
+      "priority": "High",
+      "status": "Not Started",
+      "progress_percentage": 0,
+      "estimated_hours": 16,
+      "actual_hours": 0,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Lanzamiento",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "UI",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/ui/pwa",
+      "unit_bindings": {
+        "unit_path": "src/ui/pwa",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/ui/pwa",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Informe de piloto con mejoras priorizadas"
+      },
+      "assigned_workers": [
+        {
+          "name": "Kinesiólogo/a responsable clínico (por designar)",
+          "email": "",
+          "role": "Stakeholder",
+          "worker_id": "clinical-lead"
+        }
+      ],
+      "acceptance_criteria": [
+        "≥ 5 kinesiólogos",
+        "Sin eventos adversos atribuibles",
+        "Mejoras registradas como tareas"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 12,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 14,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Preparado el protocolo de piloto con escenarios, mediciones y criterios del grafo. Falta autorización y ejecución. docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "needs_human": true,
+      "help_needed": "Acceso a centro clínico, equipo participante y autorización institucional.",
+      "how_to_complete": "Definir protocolo breve, desplegar versión piloto, recolectar retroalimentación estructurada."
+    },
+    {
+      "task_id": 14,
+      "task_key": "ROOT-14",
+      "task_name": "Despliegue HTTPS e instalación como PWA",
+      "description": "Publicar dist/ en un host HTTPS (requisito del service worker) y definir si es recurso interno o público.",
+      "start_date": "2026-12-28",
+      "end_date": "2027-01-04",
+      "due_date": "2027-01-04",
+      "priority": "High",
+      "status": "In Progress",
+      "progress_percentage": 65,
+      "estimated_hours": 2,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Lanzamiento",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "dist",
+      "unit_bindings": {
+        "unit_path": "dist",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "dist",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "dist"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/build.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "URL HTTPS operativa; instalación verificada en Android e iOS; funciona en modo avión"
+      },
+      "assigned_workers": [
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        }
+      ],
+      "acceptance_criteria": [
+        "URL HTTPS definitiva accesible para el público autorizado",
+        "Instalación en un iPhone y un Android con perfiles limpios, incluyendo guía de signos",
+        "Tras una primera carga, modo avión y reapertura funcional en ambos dispositivos, con sistema, modelo y versión registrados"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 11,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Build estático y pruebas sin conexión listos. Falta elegir el destino HTTPS y verificar la instalación en teléfonos reales.",
+        "Preparada la prueba de instalación y modo avión con perfiles limpios y la entrega del QR posterior a definir la URL. docs/VALIDACION-PRELIBERACION.md",
+        "ROOT-35 incorpora la verificación automatizada de dist sobre Chromium local. La instalación y el modo avión en Android/iOS se registran sobre la URL HTTPS definitiva."
+      ],
+      "needs_human": true,
+      "help_needed": "Decisión del dueño: hosting (p. ej. GitHub Pages, Netlify, servidor institucional), dominio y si el recurso es interno o público.",
+      "how_to_complete": "npm run build → subir dist/ al host elegido → abrir en el teléfono → Agregar a pantalla de inicio → probar en modo avión."
+    },
+    {
+      "task_id": 15,
+      "task_key": "ROOT-15",
+      "task_name": "Revisión institucional/legal y aviso de uso",
+      "description": "Validar el aviso de apoyo a la decisión, responsabilidad clínica y tratamiento de datos con la institución.",
+      "start_date": "2026-12-14",
+      "end_date": "2027-01-08",
+      "due_date": "2027-01-08",
+      "priority": "High",
+      "status": "In Progress",
+      "progress_percentage": 50,
+      "estimated_hours": 3,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/application/services/assessment-service",
+      "unit_bindings": {
+        "unit_path": "src/application/services/assessment-service",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/application/services/assessment-service",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/application/services/assessment-service"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Aviso aprobado por la institución"
+      },
+      "assigned_workers": [
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        }
+      ],
+      "acceptance_criteria": [
+        "Texto de DISCLAIMER aprobado",
+        "Confirmado que no se almacenan datos de pacientes"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 11,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Preparada la entrega de un informe ficticio para revisar el aviso y el uso previsto. docs/VALIDACION-PRELIBERACION.md",
+        "Comprobación técnica automatizada de privacidad en ROOT-37. Sigue pendiente la aprobación del aviso y el manejo de datos por dirección técnica o calidad."
+      ],
+      "needs_human": true,
+      "help_needed": "Requiere a la institución (dirección técnica/unidad de calidad).",
+      "how_to_complete": "Presentar docs/ALGORITHMS.md y la app; ajustar DISCLAIMER en el servicio si se solicita."
+    },
+    {
+      "task_id": 17,
+      "task_key": "ROOT-17",
+      "task_name": "Validar cada afirmación y algoritmo contra sus fuentes (registro JSON)",
+      "description": "Cotejo de las 57 afirmaciones clínicas contra fuentes primarias internacionales; registro en claims.json por unidad con localizador, nivel de verificación y concordancia; comparadores locales señalados. Ver CORE-15/16.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 10,
+      "actual_hours": 10,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "docs/evidence",
+      "unit_bindings": {
+        "unit_path": "docs/evidence",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "docs/evidence/claims-index.json",
+        "docs/evidence/REVIEW-SCHEDULE.md",
+        "docs/ALGORITHMS.md"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "docs/evidence/claims-index.json",
+          "docs/evidence/REVIEW-SCHEDULE.md",
+          "docs/ALGORITHMS.md"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-claims.mjs",
+          "node tools/check-evidence.mjs"
+        ],
+        "expected_outputs": [
+          "docs/evidence/claims-index.json",
+          "docs/evidence/REVIEW-SCHEDULE.md",
+          "docs/ALGORITHMS.md"
+        ],
+        "success_signal": "Puerta de afirmaciones pasa",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Cada regla con fuente primaria internacional o marcada como comparador/diseño",
+        "Advertencias explícitas (validated-with-caveat)"
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 1,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 16,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 16,
+      "task_key": "ROOT-16",
+      "task_name": "Liberación y cierre del grafo",
+      "description": "Tras cerrar los prerrequisitos y registrar la firma, verificar que la versión puede liberarse, etiquetarla y cerrar el proyecto. La comprobación final se ejecuta después de registrar el cierre.",
+      "start_date": "2027-01-25",
+      "end_date": "2027-01-29",
+      "due_date": "2027-01-29",
+      "priority": "High",
+      "status": "Not Started",
+      "progress_percentage": 0,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 3 — Lanzamiento",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Workflows",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src/registry.json",
+      "unit_bindings": {
+        "unit_path": "src/registry.json",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/registry.json",
+        "docs/VALIDACION-PRELIBERACION.md",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "docs/evidence/claims-index.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/registry.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs",
+          "node tools/check-task-graph.mjs --ready-for-release"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Verificación y preliberación aprobadas; versión etiquetada y grafo firmado. Después de registrar el cierre, --require-complete termina con código 0."
+      },
+      "assigned_workers": [
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        },
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Todas las tareas Done/Cancelled",
+        "ui.pwa lifecycle stable",
+        "project.status Completed",
+        "Todas las afirmaciones resueltas según la política de evidencia de ROOT-12",
+        "La verificación del artefacto dist pasa las ocho puertas. Las evidencias de aceptación corresponden a project.closure.release_version."
+      ],
+      "dependencies": [
+        {
+          "predecessor_task_id": 3,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 9,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 12,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 13,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 14,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 15,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 17,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 19,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 21,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 22,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 23,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 24,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 25,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 26,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 27,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 28,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 29,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 30,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 31,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 32,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 33,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 34,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 35,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 36,
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 37,
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "La preliberación ahora coteja las aprobaciones fuente de ROOT-12 y UI-17. El cierre comprueba ui.pwa stable en registro y manifiesto. docs/VALIDACION-PRELIBERACION.md",
+        "Cotejo de fuentes registrado en reports/clinical-source-validation-2026-12-04.md."
+      ],
+      "how_to_complete": "Tras el cierre de las tareas previas, registrar responsable y fecha de la liberación, publicar, marcar la PWA stable y verificar --ready-for-release y --require-complete."
+    },
+    {
+      "task_id": 18,
+      "task_key": "ROOT-18",
+      "task_name": "Mejoras tomadas del proyecto de referencia test-neurologico-vet",
+      "description": "Análisis comparativo con test-neurologico-vet (solo referencia, no se modifica). Se incorporan: guía por estado (diferenciales, exámenes/mediciones, tratamiento) — CORE-19/UI-13; pruebas de identificación de estados con imágenes registradas en JSON — CORE-20/UI-14; informe con variables oficiales y datos faltantes — CORE-21/CORE-22/UI-15.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 2,
+      "actual_hours": 0.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "src",
+      "unit_bindings": {
+        "unit_path": "src",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "src/core/domain/clinical-guidance",
+        "src/core/domain/clinical-signs",
+        "src/core/domain/encounter-report",
+        "src/ui/pwa"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/core/domain/clinical-guidance",
+          "src/core/domain/clinical-signs",
+          "src/core/domain/encounter-report",
+          "src/ui/pwa"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Subtareas CORE-19..22 y UI-13..15 Done; verify pasa",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [
+        {
+          "predecessor_task_id": 19,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 20,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 21,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 22,
+          "graph": "src/core/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 13,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 14,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        },
+        {
+          "predecessor_task_id": 15,
+          "graph": "src/ui/node.tasks.json",
+          "type": "FS",
+          "lag_days": 0
+        }
+      ],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        {
+          "date": "2026-12-03",
+          "author": "Claude (agente de desarrollo)",
+          "text": "CORE-19…22 y UI-13…15 Done; además se corrigieron CORE-24 y UI-18 encontrados durante el desarrollo."
+        }
+      ]
+    },
+    {
+      "task_id": 19,
+      "task_key": "ROOT-19",
+      "task_name": "La prueba en navegador de verify se omite en local (Playwright no instalado)",
+      "description": "Hallazgo: npm run verify informa «ui smoke (+browser if available)» como aprobada aunque el navegador headless no se ejecutó (playwright no está instalado; el proyecto no tiene devDependencies). Los cambios de app.js solo se validaron en navegador porque se usó una copia aislada con Chrome. Riesgo: regresiones de interfaz que pasan la puerta.",
+      "start_date": "2026-12-07",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 2 — Validación clínica",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "tools/ui-smoke.mjs",
+      "unit_bindings": {
+        "unit_path": "tools/ui-smoke.mjs",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "tools/ui-smoke.mjs",
+        "tools/verify.mjs",
+        "package.json"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "tools/ui-smoke.mjs",
+          "tools/verify.mjs",
+          "package.json"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "verify ejecuta el navegador o lo exige con UI_SMOKE_BROWSER=1 en CI",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        },
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "La puerta de verificación exige y ejecuta Chromium; las pruebas estáticas siguen disponibles con npm run test:ui."
+      ],
+      "needs_human": false,
+      "help_needed": "",
+      "how_to_complete": "npm run verify exige Chromium mediante UI_SMOKE_BROWSER=1. Playwright se instala para verificación según README; src/ conserva cero dependencias de runtime."
+    },
+    {
+      "task_id": 20,
+      "task_key": "ROOT-20",
+      "task_name": "Observaciones sobre el proyecto de referencia test-neurologico-vet (no se modifica)",
+      "description": "Registro de hallazgos del análisis comparativo, para el mantenedor de test-neurologico-vet. Este proyecto NO se modificó. (1) package.json declara el script generate:images → tools/image-gen/generate-images.js, pero la carpeta tools/ no existe (además está en .gitignore). (2) assets/images/generation-manifest.json y assets/png/generation-manifest.json guardan en «source» rutas locales de la máquina del autor (C:/Users/…/.codex/generated_images/…): datos personales y rutas no portables. (3) Duplicado posterior/perineal-test.jpg junto a perineal-test.webp sin entrada en el manifiesto. (4) Imágenes marcadas «Illustrative assets; not independently reviewed by a veterinary specialist»: falta tarea de revisión clínica. (5) El nivel de urgencia se deduce con expresiones regulares sobre HTML (getUrgencyLevel) y el pronóstico se busca por el texto visible del diagnóstico (PROGNOSIS_MAP): frágil ante cambios de redacción; conviene usar ids estructurados. (6) Los diagnósticos se construyen como cadenas HTML (dxItem/step): riesgo de inyección si algún texto llega a venir del usuario. (7) No hay trazabilidad fuente↔regla por diagnóstico ni fechas de revisión (este proyecto lo resuelve con claims.json). (8) Perfil de navegador Playwright (.playwright/) dentro de la carpeta del proyecto (ignorado por git, pero pesado y con datos de sesión).",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "Low",
+      "status": "Cancelled",
+      "progress_percentage": 0,
+      "estimated_hours": 0.5,
+      "actual_hours": 0,
+      "complexity": "Low",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Graph Setup",
+      "subcategory_name": "",
+      "target_unit": "",
+      "path_node_id": "docs",
+      "unit_bindings": {
+        "unit_path": "docs",
+        "slot_paths": {},
+        "depends_on_units": []
+      },
+      "tags": [],
+      "related_paths": [
+        "D:/web/web-vet/test-neurologico-vet"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "D:/web/web-vet/test-neurologico-vet"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/check-task-graph.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Observaciones entregadas al mantenedor del proyecto de referencia"
+      },
+      "assigned_workers": [
+        {
+          "name": "Dueño/a del proyecto (por designar)",
+          "email": "",
+          "role": "Project Manager",
+          "worker_id": "project-owner"
+        }
+      ],
+      "acceptance_criteria": [],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": [
+        "Las observaciones se conservan en la descripción para un encargo independiente. Este repositorio no depende de que el mantenedor del proyecto veterinario las aplique."
+      ],
+      "needs_human": false,
+      "help_needed": "",
+      "how_to_complete": "Trasladar estas observaciones al grafo de tareas del proyecto de referencia; luego marcar esta tarea Cancelled o Done con la referencia."
+    },
+    {
+      "task_id": 21,
+      "task_key": "ROOT-21",
+      "task_name": "Separar las recomendaciones del registro de la atención",
+      "description": "Al abrir el informe, el prellenado se guarda como entrada manual y puede reintroducir valores eliminados. También se registran como ejecutados procedimientos solo sugeridos por el algoritmo.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Las mediciones reflejan la sesión salvo ediciones manuales. Diagnóstico, destino y procedimientos requieren entrada del profesional.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "src/ui/pwa/app.js",
+        "src/core/domain/encounter-report/main.js"
+      ],
+      "acceptance_criteria": [
+        "Las mediciones reflejan la sesión salvo ediciones manuales.",
+        "Diagnóstico, destino y procedimientos requieren entrada del profesional."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Contrato, casos de sesión y Chromium verifican que la atención realizada es manual y que el prellenado se actualiza al corregir o retirar mediciones."
+      ],
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 22,
+      "task_key": "ROOT-22",
+      "task_name": "Corregir desbordamiento en bibliografía y jerarquía del informe",
+      "description": "La auditoría detectó 349 px de desbordamiento a 320 px en bibliografía y un salto H2→H4 en las advertencias del informe.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Las rutas auditadas no repiten esos dos hallazgos.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/modern-web-final/informe/report.json"
+        }
+      },
+      "related_paths": [
+        "reports/modern-web-routes/bibliografia/report.md",
+        "reports/modern-web-routes/informe/report.md"
+      ],
+      "acceptance_criteria": [
+        "Las rutas auditadas no repiten esos dos hallazgos."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "La repetición de la auditoría eliminó los dos hallazgos. Los smoke tests comprueban la bibliografía a 320 px y la estructura del informe."
+      ],
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 23,
+      "task_key": "ROOT-23",
+      "task_name": "Actualizar sibilancias ≤ 5 años a la estrategia GINA 2026",
+      "description": "El cotejo documental de GINA 2026 identifica diferencias en dosificación, oxígeno, clasificación, traslado, reevaluación y alta. Implementar las ramas de atención primaria y urgencia con base en Boxes 12-1 a 12-8 y sus fuentes. Las afirmaciones SBO-02 a SBO-07, O2-02 y DIS-05 se cotejan en el índice.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-18",
+      "priority": "Critical",
+      "status": "Done",
+      "progress_percentage": 100,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Reglas, afirmaciones y casos de frontera concordantes con GINA 2026 por entorno y edad; se resuelven las discrepancias de SBO, O2-02 y DIS-05.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "src/core/domain/sbo-pathway",
+        "src/core/domain/oxygen-therapy",
+        "src/core/domain/discharge",
+        "docs/VALIDACION-PRELIBERACION.md",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "docs/evidence/claims-index.json"
+      ],
+      "acceptance_criteria": [
+        "Cotejo de los cuadros 12-1 a 12-8 con notas por afirmación",
+        "Pruebas de gravedad, dosificación, oxígeno, traslado, reevaluación y alta en los contextos aplicables"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Cotejo de fuentes registrado en reports/clinical-source-validation-2026-12-04.md.",
+        "SBO-05 implementa dosis iniciales por ámbito y gravedad registrada, con casos ejecutables ligados a los cuadros de GINA. Avisos de 20 minutos ya no se presentan como dosis programadas.",
+        "SBO-02, SBO-06 y SBO-07 cotejadas e implementadas. PRAM fuera de alcance bajo dos años, deterioro temprano y evaluación de ingreso/alta probados por contexto.",
+        "Contratos, Chromium, reglas de arquitectura y trazabilidad, grafo y compilación verificados."
+      ],
+      "needs_human": false,
+      "help_needed": "",
+      "how_to_complete": "Verificar fuentes, contratos y flujos en Chromium. Registrar evidencia del cierre."
+    },
+    {
+      "task_id": 24,
+      "task_key": "ROOT-24",
+      "task_name": "Validar el cierre de versión y ciclos entre subgrafos",
+      "description": "El verificador de grafos solo detecta ciclos locales y el requisito anterior pedía un proyecto cerrado antes de poder cerrar la propia tarea de versión. La referencia al nombre del hito de firma también estaba desactualizada.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "tools/check-task-graph.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Detectar ciclos entre módulos. Separar verificación previa al cierre de la comprobación terminal con firma.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "tools/check-task-graph.mjs",
+        "node.tasks.json"
+      ],
+      "acceptance_criteria": [
+        "Detectar ciclos entre módulos.",
+        "Separar verificación previa al cierre de la comprobación terminal con firma."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Prueba con copias aisladas: ciclo entre módulos rechazado; grafo abierto rechazado; preparación firmada aceptada; cierre firmado aceptado."
+      ],
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 25,
+      "task_key": "ROOT-25",
+      "task_name": "Conciliar la guía OMS de bronquiolitis con el protocolo local de CNAF",
+      "description": "OMS 2026, recomendación 2, sugiere de forma condicional CNAF en menores de 2 años hospitalizados con bronquiolitis e hipoxemia, con bajo flujo inicial en la mayoría de los casos según sus observaciones. Comparar con PREDICT 2025, R14, y decidir adopción local.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "status": "In Progress",
+      "progress_percentage": 35,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Decisión clínica documentada sobre mantener o cambiar el protocolo de CNAF."
+      },
+      "related_paths": [
+        "src/core/domain/oxygen-therapy/claims.json",
+        "docs/VALIDACION-PRELIBERACION.md",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "docs/evidence/claims-index.json"
+      ],
+      "acceptance_criteria": [
+        "Decisión clínica documentada sobre mantener o cambiar el protocolo de CNAF."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Contrastadas recomendación 2 y observaciones de OMS 2026 con R14 de PREDICT 2025. Ambos conservan un papel inicial para el bajo flujo. Falta decidir la adopción local. Ver reports/evidence-refresh-2026-12-04.md.",
+        "Preparada la revisión del protocolo por ámbito y capacidad del centro. docs/VALIDACION-PRELIBERACION.md",
+        "Cotejo de fuentes registrado en reports/clinical-source-validation-2026-12-04.md."
+      ],
+      "needs_human": true,
+      "help_needed": "Responsable clínico y equipo de urgencia deben elegir el protocolo aplicable a su infraestructura y población.",
+      "how_to_complete": "Comparar O2-05 a O2-10 por población, recursos y escalamiento. Usar PREDICT R14 y OMS §6.5 como fuentes primarias. Registrar la decisión del protocolo local y probar ajustes si se aplican."
+    },
+    {
+      "task_id": 26,
+      "task_key": "ROOT-26",
+      "task_name": "Distinguir hallazgos de hidratación de criterios de alta y derivación",
+      "description": "La guía de signos calificaba como normal y alterada una ingesta entre 50% y 75% por combinar los criterios de alta y derivación de fuentes distintas.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "priority": "High",
+      "complexity": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Texto del signo sin categorías numéricas solapadas y criterios de las rutas preservados.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/evidence-refresh-2026-12-04.md"
+        }
+      },
+      "acceptance_criteria": [
+        "Texto del signo sin categorías numéricas solapadas y criterios de las rutas preservados."
+      ],
+      "related_paths": [
+        "src/core/domain/clinical-signs/main.js",
+        "reports/evidence-refresh-2026-12-04.md"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "NICE y PREDICT se cotejaron por contexto. Se corrigió el texto y se verificó el contrato del catálogo."
+      ],
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 27,
+      "task_key": "ROOT-27",
+      "task_name": "Mantener los hitos del temporizador SBO al navegar",
+      "description": "Al cambiar de algoritmo se detenía el intervalo y podían omitirse avisos de la sesión.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "priority": "High",
+      "complexity": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Chromium simula el avance de 20 y 60 minutos fuera de SBO y comprueba que Borrar sesión detiene los avisos.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "acceptance_criteria": [
+        "Chromium simula el avance de 20 y 60 minutos fuera de SBO y comprueba que Borrar sesión detiene los avisos."
+      ],
+      "related_paths": [
+        "src/ui/pwa/app.js",
+        "tools/ui-smoke.mjs"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "El temporizador y el aviso siguen activos dentro de la PWA al navegar; al borrar la sesión se detienen ambos."
+      ],
+      "needs_human": false,
+      "help_needed": ""
+    },
+    {
+      "task_id": 28,
+      "task_key": "ROOT-28",
+      "task_name": "Comprobar las aprobaciones clínicas reales en el cierre",
+      "description": "El verificador de cierre aceptaba estados y firma sin leer los archivos fuente de afirmaciones e ilustraciones. Tampoco comprobaba el ciclo de vida estable de la PWA.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "priority": "High",
+      "complexity": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Las puertas impiden cerrar revisiones con archivos pendientes e impiden la liberación sin las aprobaciones requeridas y la PWA estable al final.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "tools/check-task-graph.mjs"
+      ],
+      "acceptance_criteria": [
+        "Las puertas impiden cerrar revisiones con archivos pendientes e impiden la liberación sin las aprobaciones requeridas y la PWA estable al final."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Pruebas aisladas: se rechazan aprobaciones faltantes aunque las tareas estén Done; se verifica un cierre completo con los archivos aprobados y la PWA estable. El grafo real conserva sus bloqueos."
+      ]
+    },
+    {
+      "task_id": 29,
+      "task_key": "ROOT-29",
+      "task_name": "Aislar la caché PWA y actualizarla cuando cambie el build",
+      "description": "El service worker eliminaba cachés ajenas del mismo origen. Los cambios en archivos de evidencia o imágenes también podían conservar una caché previa si no se modificaba su nombre manualmente.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "priority": "High",
+      "complexity": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Chromium conserva cachés ajenas y abre la PWA offline. Builds iguales conservan la versión y cambios de contenido la actualizan.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "src/ui/pwa/sw.js",
+        "src/infrastructure/tools/static-builder/main.js",
+        "tools/ui-smoke.mjs"
+      ],
+      "acceptance_criteria": [
+        "Chromium conserva cachés ajenas y abre la PWA offline. Builds iguales conservan la versión y cambios de contenido la actualizan."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Pruebas Chromium: conserva cachés de otros ámbitos y no las consulta. El build y la fuente coexistieron en el mismo origen y cargaron sin conexión. Prueba de huella: el mismo contenido conserva la versión y una actualización cambia la versión."
+      ]
+    },
+    {
+      "task_id": 30,
+      "task_key": "ROOT-30",
+      "task_name": "Proteger la carpeta de destino de la compilación estática",
+      "description": "El constructor eliminaba de forma recursiva una ruta de salida configurable, incluso rutas de código fuente o la raíz del proyecto.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "priority": "High",
+      "complexity": "Low",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "La compilación normal usa dist y las rutas ambiguas o que apuntan fuera de esa carpeta se rechazan antes de borrar archivos.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "src/infrastructure/tools/static-builder/main.js"
+      ],
+      "acceptance_criteria": [
+        "La compilación normal usa dist y las rutas ambiguas o que apuntan fuera de esa carpeta se rechazan antes de borrar archivos."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Pruebas de contrato: se rechazan raíz, src y ruta externa. Una prueba aislada conserva un archivo tras intentar compilar hacia un dist enlazado. El build normal genera 56 archivos."
+      ]
+    },
+    {
+      "task_id": 31,
+      "task_key": "ROOT-31",
+      "task_name": "Conservar el cotejo por fuente y bloquear discrepancias en la preliberación",
+      "description": "El índice resumía fuentes primarias y comparadores y omitía localizadores y acuerdos de fuentes de apoyo. La preliberación podía pasar con discrepancias documentales si los marcadores se encontraban aprobados.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-18",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "complexity": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "El índice conserva sus fuentes y la preliberación rechaza discrepancias documentales aunque exista aprobación registrada.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "docs/evidence/claims-index.json",
+        "reports/clinical-source-validation-2026-12-04.md",
+        "tools/check-claims.mjs",
+        "tests/release-readiness.test.mjs"
+      ],
+      "acceptance_criteria": [
+        "El índice conserva sus fuentes y la preliberación rechaza discrepancias documentales aunque exista aprobación registrada."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "38 referencias verificables y el índice de 77 afirmaciones conserva los registros por fuente. La prueba de preliberación rechaza una discrepancia aunque la afirmación esté marcada como aprobada."
+      ]
+    },
+    {
+      "task_id": 32,
+      "task_key": "ROOT-32",
+      "task_name": "Corregir el ámbito del oxígeno y los criterios de gasometría en bronquiolitis",
+      "description": "O2-03 aplica a sibilancias una recomendación PREDICT que se limita a bronquiolitis. O2-04 usa solo FiO₂ >50% frente al contexto clínico exigido por NICE NG9; la sospecha de insuficiencia inminente debe contemplarse por separado.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "complexity": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Pruebas de ambos diagnósticos y de FiO₂ con y sin deterioro grave o sospecha de insuficiencia. Cotejo documentado para ambas afirmaciones.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "reports/clinical-source-validation-2026-12-04.md",
+        "src/core/domain/oxygen-therapy/claims.json",
+        "src/core/domain/oxygen-therapy/main.js",
+        "src/core/domain/bronchiolitis-pathway/claims.json",
+        "src/core/domain/clinical-guidance/claims.json"
+      ],
+      "acceptance_criteria": [
+        "Pruebas de ambos diagnósticos y de FiO₂ con y sin deterioro grave o sospecha de insuficiencia. Cotejo documentado para ambas afirmaciones."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "También se detectó y corrigió la descripción paralela en CG-02 y BQL-06. Casos de frontera para FiO2, deterioro, insuficiencia inminente y alcance por diagnóstico.",
+        "Contratos, Chromium, reglas de arquitectura y trazabilidad, grafo y compilación verificados."
+      ]
+    },
+    {
+      "task_id": 33,
+      "task_key": "ROOT-33",
+      "task_name": "Aplicar cierre por respaldo documental en el índice y la preliberación",
+      "description": "Una afirmación directamente respaldada puede cerrar sin aprobación profesional individual; se conservan la revisión identificada para evidencia débil y el bloqueo de discrepancias.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "complexity": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Pruebas automatizadas y registros de evidencia actualizados.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "tools/claim-review.mjs",
+        "src/core/domain/evidence/claims-policy.json",
+        "docs/evidence/claims-index.json"
+      ],
+      "acceptance_criteria": [
+        "Una afirmación directamente respaldada puede cerrar sin aprobación profesional individual; se conservan la revisión identificada para evidencia débil y el bloqueo de discrepancias."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Contratos, Chromium, reglas de arquitectura y trazabilidad, grafo y compilación verificados."
+      ]
+    },
+    {
+      "task_id": 34,
+      "task_key": "ROOT-34",
+      "task_name": "Conciliar las variantes y límites del puntaje de Tal",
+      "description": "Resolver la tabla de seis meses exactos, las definiciones por grado, la atribución de la variante con cianosis y el origen del cambio de dos puntos en 20 minutos.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-18",
+      "priority": "High",
+      "complexity": "Medium",
+      "status": "Done",
+      "progress_percentage": 100,
+      "blocker_reason": "",
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Pruebas automatizadas y registros de evidencia actualizados.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "related_paths": [
+        "src/core/domain/tal-score/claims.json",
+        "src/core/domain/tal-score/main.js"
+      ],
+      "acceptance_criteria": [
+        "Resolver la tabla de seis meses exactos, las definiciones por grado, la atribución de la variante con cianosis y el origen del cambio de dos puntos en 20 minutos."
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "GES 2013, tabla 1, confirma el corte a seis meses cumplidos, grados de sibilancias y variante chilena con cianosis. TAL-01, TAL-02 y TAL-04 documentadas.",
+        "TAL-05 quedó alineada a tabla chilena de 2024. TAL-07 muestra solo el cambio de puntaje por falta de respaldo para el criterio clínico de dos puntos en 20 min.",
+        "Contratos, Chromium, reglas de arquitectura y trazabilidad, grafo y compilación verificados."
+      ],
+      "how_to_complete": "Verificar la exactitud de la tabla y que el cambio de puntaje se muestre sin una etiqueta de respuesta clínica."
+    },
+    {
+      "task_id": 35,
+      "task_key": "ROOT-35",
+      "task_name": "Verificar la PWA sobre el artefacto de publicación",
+      "description": "La verificación crea dist antes de iniciar Chromium. Las rutas, service worker, modo sin conexión, imágenes e interacciones principales se prueban sobre el mismo tipo de artefacto que se publica.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "status": "Done",
+      "progress_percentage": 100,
+      "priority": "High",
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "dependencies": [],
+      "related_paths": [
+        "tools/verify.mjs",
+        "tools/ui-smoke.mjs"
+      ],
+      "acceptance_criteria": [
+        "La verificación crea dist antes de iniciar Chromium. Las rutas, service worker, modo sin conexión, imágenes e interacciones principales se prueban sobre el mismo tipo de artefacto que se publica."
+      ],
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [
+          "reports/verify-latest.json"
+        ],
+        "success_signal": "Código 0 y resultado pass registrado en reports/verify-latest.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Verificado en el build local y en la suite de release."
+      ]
+    },
+    {
+      "task_id": 36,
+      "task_key": "ROOT-36",
+      "task_name": "Comprobar la evidencia de aceptación de la versión candidata",
+      "description": "La liberación exige un identificador de versión y evidencia de las validaciones externas con fecha, responsable, resultado satisfactorio e informe local. Pruebas de regresión cubren ausencia, versión distinta y ruta inválida.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "status": "Done",
+      "progress_percentage": 100,
+      "priority": "High",
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "dependencies": [],
+      "related_paths": [
+        "tools/check-task-graph.mjs",
+        "tests/release-readiness.test.mjs",
+        "docs/VALIDACION-PRELIBERACION.md"
+      ],
+      "acceptance_criteria": [
+        "La liberación exige un identificador de versión y evidencia de las validaciones externas con fecha, responsable, resultado satisfactorio e informe local. Pruebas de regresión cubren ausencia, versión distinta y ruta inválida."
+      ],
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tests/release-readiness.test.mjs"
+        ],
+        "expected_outputs": [
+          "reports/verify-latest.json"
+        ],
+        "success_signal": "Código 0 y resultado pass registrado en reports/verify-latest.json",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Verificado en el build local y en la suite de release."
+      ]
+    },
+    {
+      "task_id": 37,
+      "task_key": "ROOT-37",
+      "task_name": "Verificar en navegador el borrado de datos del informe",
+      "description": "Verificar con datos ficticios que el informe conserva la identidad en memoria durante navegación, que no se observa persistencia en los almacenes comprobados y que Borrar sesión y recargar eliminan el dato.",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-04",
+      "due_date": "2026-12-04",
+      "status": "Done",
+      "progress_percentage": 100,
+      "priority": "High",
+      "complexity": "Low",
+      "blocker_reason": "",
+      "dependencies": [],
+      "related_paths": [
+        "tools/ui-smoke.mjs"
+      ],
+      "acceptance_criteria": [
+        "Con datos ficticios en Chromium, comprobar presencia durante navegación, ausencia en localStorage, sessionStorage, cookies e IndexedDB, y borrado al cerrar la sesión y recargar."
+      ],
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/verify.mjs"
+        ],
+        "expected_outputs": [
+          "reports/verify-latest.json"
+        ],
+        "success_signal": "La comprobación dinámica de privacidad en dist pasa.",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-04",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "parent_task_id": 0,
+      "subtasks": [],
+      "comments": [
+        "Verificado en el build local y en la suite de release."
+      ]
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "optional_fields": [
+    "project.description",
+    "project.budget",
+    "project.budget_spent",
+    "project.stakeholders",
+    "project.tags",
+    "project.milestones",
+    "project.sprints",
+    "project.risks",
+    "project.change_log",
+    "project.closure",
+    "project_structure",
+    "unit_registry",
+    "tasks[].description",
+    "tasks[].acceptance_criteria",
+    "tasks[].category_name",
+    "tasks[].subcategory_name",
+    "tasks[].target_unit",
+    "tasks[].path_node_id",
+    "tasks[].unit_bindings",
+    "tasks[].sprint_name",
+    "tasks[].complexity",
+    "tasks[].blocker_reason",
+    "tasks[].estimated_hours",
+    "tasks[].actual_hours",
+    "tasks[].is_critical_path",
+    "tasks[].tags",
+    "tasks[].related_paths",
+    "tasks[].execution_context",
+    "tasks[].verification",
+    "tasks[].assigned_workers",
+    "tasks[].reviewer",
+    "tasks[].dependencies",
+    "tasks[].subtasks",
+    "tasks[].attachments",
+    "tasks[].links",
+    "tasks[].comments",
+    "categories",
+    "workers",
+    "tasks[].task_key",
+    "tasks[].child_graph",
+    "tasks[].needs_human",
+    "tasks[].help_needed",
+    "tasks[].how_to_complete",
+    "tasks[].verification.evidence",
+    "parent_link",
+    "definition_of_done"
+  ],
+  "navigation": {
+    "rootModule": "node.tasks.json",
+    "modules": [
+      {
+        "path": "node.tasks.json",
+        "label": "Kine Urgencia Lactantes",
+        "name": "Kine Urgencia Lactantes",
+        "taskIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          17,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ]
+      },
+      {
+        "path": "src/core/node.tasks.json",
+        "label": "Core",
+        "name": "Anillo core",
+        "parent_task_id": 3,
+        "taskIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24
+        ]
+      },
+      {
+        "path": "src/infrastructure/node.tasks.json",
+        "label": "Infraestructura",
+        "name": "Anillo infraestructura",
+        "parent_task_id": 4,
+        "taskIds": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "path": "src/ui/node.tasks.json",
+        "label": "UI",
+        "name": "Anillo UI",
+        "parent_task_id": 9,
+        "taskIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    ]
+  }
+}

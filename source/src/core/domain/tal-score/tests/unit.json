@@ -1,0 +1,264 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "lactante 4m moderada",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "ageMonths": 4,
+          "rr": 58,
+          "wheeze": 2,
+          "spo2": 93,
+          "retractions": 1
+        }
+      ],
+      "expect": {
+        "total": 6,
+        "severity": "moderada",
+        "items": {
+          "respiratoryRate": 2,
+          "wheeze": 2,
+          "oxygenation": 1,
+          "retractions": 1
+        }
+      }
+    },
+    {
+      "name": "8m sin signos",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "ageMonths": 8,
+          "rr": 30,
+          "wheeze": 0,
+          "spo2": 97,
+          "retractions": 0
+        }
+      ],
+      "expect": {
+        "total": 0,
+        "severity": "leve"
+      }
+    },
+    {
+      "name": "2m máximo",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "ageMonths": 2,
+          "rr": 75,
+          "wheeze": 3,
+          "spo2": 88,
+          "retractions": 3
+        }
+      ],
+      "expect": {
+        "total": 12,
+        "severity": "grave"
+      }
+    },
+    {
+      "name": "límite 6 meses usa cortes ≥6m",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "ageMonths": 6,
+          "rr": 46,
+          "wheeze": 1,
+          "spo2": 95,
+          "retractions": 2
+        }
+      ],
+      "expect": {
+        "total": 5,
+        "severity": "leve",
+        "items": {
+          "respiratoryRate": 2
+        }
+      }
+    },
+    {
+      "name": "variante cianosis GES 2013",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "variant": "cyanosis",
+          "ageMonths": 10,
+          "rr": 50,
+          "wheeze": 2,
+          "cyanosis": 1,
+          "retractions": 2
+        }
+      ],
+      "expect": {
+        "variant": "cyanosis",
+        "total": 7,
+        "severity": "moderada"
+      }
+    },
+    {
+      "name": "sibilancias fuera de rango",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "ageMonths": 4,
+          "rr": 40,
+          "wheeze": 4,
+          "spo2": 97,
+          "retractions": 0
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "falta SpO2",
+      "fn": "computeModifiedTal",
+      "args": [
+        {
+          "ageMonths": 4,
+          "rr": 40,
+          "wheeze": 1,
+          "retractions": 0
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "FR item 5.9m 40",
+      "fn": "respiratoryRateItem",
+      "args": [
+        5.9,
+        40
+      ],
+      "expect": 0
+    },
+    {
+      "name": "FR item 5.9m 41",
+      "fn": "respiratoryRateItem",
+      "args": [
+        5.9,
+        41
+      ],
+      "expect": 1
+    },
+    {
+      "name": "FR item 6m 31",
+      "fn": "respiratoryRateItem",
+      "args": [
+        6,
+        31
+      ],
+      "expect": 1
+    },
+    {
+      "name": "FR item 6m 61",
+      "fn": "respiratoryRateItem",
+      "args": [
+        6,
+        61
+      ],
+      "expect": 3
+    },
+    {
+      "name": "SpO2 95",
+      "fn": "spo2Item",
+      "args": [
+        95
+      ],
+      "expect": 0
+    },
+    {
+      "name": "SpO2 94",
+      "fn": "spo2Item",
+      "args": [
+        94
+      ],
+      "expect": 1
+    },
+    {
+      "name": "SpO2 92",
+      "fn": "spo2Item",
+      "args": [
+        92
+      ],
+      "expect": 1
+    },
+    {
+      "name": "SpO2 91",
+      "fn": "spo2Item",
+      "args": [
+        91
+      ],
+      "expect": 2
+    },
+    {
+      "name": "SpO2 90",
+      "fn": "spo2Item",
+      "args": [
+        90
+      ],
+      "expect": 2
+    },
+    {
+      "name": "SpO2 89",
+      "fn": "spo2Item",
+      "args": [
+        89
+      ],
+      "expect": 3
+    },
+    {
+      "name": "diferencia Tal -3",
+      "fn": "compareTal",
+      "args": [
+        8,
+        5
+      ],
+      "expect": {
+        "before": 8,
+        "after": 5,
+        "delta": -3
+      }
+    },
+    {
+      "name": "diferencia Tal -1",
+      "fn": "compareTal",
+      "args": [
+        7,
+        6
+      ],
+      "expect": {
+        "before": 7,
+        "after": 6,
+        "delta": -1
+      }
+    },
+    {
+      "name": "diferencia Tal 2",
+      "fn": "compareTal",
+      "args": [
+        5,
+        7
+      ],
+      "expect": {
+        "before": 5,
+        "after": 7,
+        "delta": 2
+      }
+    },
+    {
+      "name": "diferencia Tal 0",
+      "fn": "compareTal",
+      "args": [
+        5,
+        5
+      ],
+      "expect": {
+        "before": 5,
+        "after": 5,
+        "delta": 0
+      }
+    }
+  ]
+}

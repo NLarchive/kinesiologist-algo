@@ -1,0 +1,801 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.clinical_signs",
+  "file": "src/core/domain/clinical-signs/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "SG-01",
+      "section": "Signos › Triángulo de Evaluación Pediátrica",
+      "statement": "El TEP es una primera observación rápida a distancia y sin tocar: apariencia (TICLS), trabajo respiratorio y circulación cutánea.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-01",
+        "symbol": "TEP"
+      },
+      "tests": [
+        "core.clinical_signs#TEP: apariencia se evalúa a distancia sin tocar",
+        "core.clinical_signs#TEP: circulación cutánea alterada = palidez, moteado o cianosis",
+        "core.clinical_signs#signos usados por triage"
+      ],
+      "sources": [
+        {
+          "ref": "DIECKMANN-2010",
+          "role": "primary",
+          "locator": "pp. 312–314, figuras y tablas 1–3",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://media.emscimprovement.center/documents/Pediatric_Assessment_Triangle_Dieckmann_Article.pdf#page=2",
+          "scope": "Evaluación pediátrica inicial, desde el primer contacto",
+          "note": "El artículo define los tres componentes y desarrolla los signos en las tablas. El texto lo describe como primera mirada rápida, sin fijar 30–60 s."
+        },
+        {
+          "ref": "HORECZKO-2013",
+          "role": "supporting",
+          "locator": "Métodos (aplicación en triage de urgencia)",
+          "verification": "abstract",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": [
+          "Nueva validación del TEP"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo directo del artículo original y la afirmación mostrada.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-02",
+      "section": "Frecuencia respiratoria",
+      "statement": "Contar la respiración durante un minuto con el niño tranquilo. Para bronquiolitis, NICE diferencia FR >60 para considerar derivación y >70 como ejemplo de dificultad grave.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-02",
+        "symbol": "TAL_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-02 · Frecuencia respiratoria"
+      ],
+      "sources": [
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 4, evaluación de tos o dificultad respiratoria",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154448/",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.2.1–1.2.2",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": [
+          "Cambio de los descriptores del Tal en la unidad core.tal_score"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-03",
+      "section": "Quejido y aleteo",
+      "statement": "Aleteo nasal y quejido son hallazgos de aumento del trabajo respiratorio. NICE incluye el quejido como ejemplo de dificultad grave en bronquiolitis.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-03",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-03 · Quejido y aleteo"
+      ],
+      "sources": [
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 1, evaluación de dificultad respiratoria",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154450/",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.2.1",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-04",
+      "section": "Signos › gravedad en sibilancias ≤ 5 años",
+      "statement": "En exacerbaciones de asma o sibilancias hasta los 5 años, somnolencia, confusión o cianosis indican riesgo vital. El tórax silente con disnea o la incapacidad de hablar o beber son signos graves y criterios de traslado inmediato desde atención primaria.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-04",
+        "symbol": "GINA_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#GINA: tórax silente es grave"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Cap. ≤ 5 años, evaluación de la gravedad (Box 12-2)",
+          "verification": "full-text-summary",
+          "agreement": "partial",
+          "checked": "2026-12-03"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Box 12-1 p. 217, Box 12-3 p. 219 y Box 12-7 p. 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "Box 12-1 distingue riesgo vital por somnolencia, confusión o cianosis. Box 12-3 considera el tórax silente con disnea o la incapacidad para hablar o beber criterios de traslado en atención primaria.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Nueva edición anual de GINA"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo de texto original, alcance e implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-05",
+      "section": "Signos › frecuencia cardiaca",
+      "statement": "FC con el lactante tranquilo; sobre p90 alerta, sobre p99 alarma, bajo p1 bradicardia, según centiles por edad.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-05",
+        "symbol": "RATE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#FC: bradicardia bajo p1"
+      ],
+      "sources": [
+        {
+          "ref": "FLEMING-2011",
+          "role": "primary",
+          "locator": "Web Table 5 (centiles de FC)",
+          "verification": "author-appendix",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "immutable",
+      "review": {
+        "interval_months": 60,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2031-12-03",
+        "triggers": [
+          "Fe de erratas de la fuente"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-06",
+      "section": "Auscultación",
+      "statement": "Comparar ambos campos pulmonares. Las sibilancias son ruidos agudos y los crépitos finos son breves. En la variante MINSAL 2013, la graduación va de fin de espiración con fonendoscopio a audibles a distancia.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-06",
+        "symbol": "TAL_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-06 · Auscultación"
+      ],
+      "sources": [
+        {
+          "ref": "OPEN-RN-SKILLS",
+          "locator": "Cap. 10, Auscultation y Adventitious Lung Sounds",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK596716/",
+          "verification": "primary-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "locator": "Tabla 1 p. 19",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.1.6",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": [
+          "Cambio de los descriptores del Tal en la unidad core.tal_score"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-07",
+      "section": "Retracciones",
+      "statement": "Las retracciones son signos de trabajo respiratorio. MINSAL 2024 gradúa desde subcostal e intercostal hasta tiraje marcado con cabeceo o tiraje supraesternal o supraclavicular.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-07",
+        "symbol": "TAL_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-07 · Retracciones"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2024-BQL",
+          "locator": "Tabla 2 p. 18",
+          "locator_url": "https://diprece.minsal.cl/wp-content/uploads/2024/11/Orientacion-Tecnica-Bronquiolitis_v1_IRA_menores_5.pdf#page=18",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 4, lower chest wall indrawing",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154448/",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": [
+          "Cambio de los descriptores del Tal en la unidad core.tal_score"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-08",
+      "section": "Cianosis",
+      "statement": "Buscar cianosis central en la lengua o mucosa oral. En la variante chilena MINSAL 2013, los grados incluyen peribucal con llanto, peribucal en reposo y generalizada en reposo.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-08",
+        "symbol": "TAL_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-08 · Cianosis"
+      ],
+      "sources": [
+        {
+          "ref": "WHO-POCKET-2013",
+          "locator": "Cap. 1, evaluación de cianosis central",
+          "locator_url": "https://www.ncbi.nlm.nih.gov/books/NBK154450/",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "locator": "Tabla 1 p. 19",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=19",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2029-12-03",
+        "triggers": [
+          "Cambio de los descriptores del Tal en la unidad core.tal_score"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-09",
+      "section": "Umbrales de oxígeno",
+      "statement": "En bronquiolitis se aplica el umbral de 90% o 92% según edad y condiciones de base. GINA, para sibilancias agudas hasta los cinco años, indica iniciar con SpO2 <92% despierto y titular a ≥92%.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-09",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-09 · Umbrales de oxígeno"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.4.4",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "GINA-2026",
+          "locator": "Cuadro 12-4 y texto p. 220",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-10",
+      "section": "Apnea en bronquiolitis",
+      "statement": "Apnea observada o referida requiere derivación inmediata en bronquiolitis; NICE indica aspiración de vía superior aunque no se vean secreciones.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-10",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-10 · Apnea en bronquiolitis"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.1.5, 1.2.1 y 1.4.8",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-11",
+      "section": "Aspiración fuera de apnea",
+      "statement": "Evitar aspiración rutinaria; considerar aspiración superficial cuando las secreciones de vía aérea superior dificulten respirar o alimentarse.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-11",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-11 · Aspiración fuera de apnea"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.4.6–1.4.7",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "PREDICT-2025",
+          "locator": "R16a–b",
+          "locator_url": "https://predict.org.au/bronchiolitis-guideline/",
+          "verification": "guideline-text",
+          "role": "supporting",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-12",
+      "section": "Ingesta",
+      "statement": "La ingesta reducida requiere valoración; los criterios de derivación, ingreso y alta dependen de la vía y el ámbito.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-12",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-12 · Ingesta"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.2.2, 1.3.2, 1.5.1 y 1.6.1",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-13",
+      "section": "Diuresis",
+      "statement": "En bronquiolitis, la ausencia de pañal mojado en 12 horas es un signo de alarma para cuidadores.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-13",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-13 · Diuresis"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§1.6.1, información de seguridad",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SG-14",
+      "section": "Limitaciones de la oximetría",
+      "statement": "La oximetría de pulso puede sobreestimar la SpO2 en personas con piel oscura.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim SG-14",
+        "symbol": "NICE_SIGNS"
+      },
+      "tests": [
+        "core.clinical_signs#Ficha SG-14 · Limitaciones de la oximetría"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "locator": "§§1.1.8 y 1.3.1, notas de oximetría",
+          "locator_url": "https://www.nice.org.uk/guidance/ng9/chapter/recommendations",
+          "verification": "guideline-text",
+          "role": "primary",
+          "agreement": "agrees",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

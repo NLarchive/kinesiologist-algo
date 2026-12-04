@@ -1,0 +1,103 @@
+{
+  "id": "workflows.urgent_care_encounter",
+  "version": "1.0.0",
+  "description": "Encuentro kinésico de urgencia en lactantes: triage → signos vitales → Tal → vía clínica → desobstrucción → oxígeno → alta.",
+  "nodes": [
+    {
+      "id": "triage",
+      "unit": "core.triage",
+      "via": "app.assessment_service#triage",
+      "gate": "rojo → halted"
+    },
+    {
+      "id": "vitals",
+      "unit": "core.vital_signs",
+      "via": "app.assessment_service#vitals"
+    },
+    {
+      "id": "tal",
+      "unit": "core.tal_score",
+      "via": "app.assessment_service#tal"
+    },
+    {
+      "id": "bronchiolitis",
+      "unit": "core.bronchiolitis_pathway",
+      "via": "app.assessment_service#bronchiolitis",
+      "when": "diagnosis == 'bronquiolitis'"
+    },
+    {
+      "id": "sbo",
+      "unit": "core.sbo_pathway",
+      "via": "app.assessment_service#sbo",
+      "when": "diagnosis == 'sbo'"
+    },
+    {
+      "id": "clearance",
+      "unit": "core.airway_clearance",
+      "via": "app.assessment_service#clearance"
+    },
+    {
+      "id": "oxygen",
+      "unit": "core.oxygen_therapy",
+      "via": "app.assessment_service#oxygen"
+    },
+    {
+      "id": "discharge",
+      "unit": "core.discharge",
+      "via": "app.assessment_service#discharge",
+      "when": "disposition is home"
+    },
+    {
+      "id": "contract_check",
+      "unit": "infra.schema_validator",
+      "via": "assertValid"
+    }
+  ],
+  "edges": [
+    {
+      "from": "triage",
+      "to": "vitals",
+      "data": "badge.level != rojo"
+    },
+    {
+      "from": "vitals",
+      "to": "tal",
+      "data": "rr"
+    },
+    {
+      "from": "tal",
+      "to": "bronchiolitis",
+      "data": "total"
+    },
+    {
+      "from": "tal",
+      "to": "sbo",
+      "data": "total"
+    },
+    {
+      "from": "bronchiolitis",
+      "to": "clearance",
+      "data": "severity"
+    },
+    {
+      "from": "sbo",
+      "to": "clearance",
+      "data": "effectiveSeverity"
+    },
+    {
+      "from": "triage",
+      "to": "clearance",
+      "data": "badge.level"
+    },
+    {
+      "from": "clearance",
+      "to": "oxygen",
+      "data": "none"
+    },
+    {
+      "from": "oxygen",
+      "to": "discharge",
+      "data": "disposition"
+    }
+  ]
+}

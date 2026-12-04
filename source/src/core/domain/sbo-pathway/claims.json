@@ -1,0 +1,621 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.sbo_pathway",
+  "file": "src/core/domain/sbo-pathway/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "SBO-01",
+      "section": "Sibilancias › < 12 meses",
+      "statement": "Lactante < 12 meses con primer episodio → vía de bronquiolitis, sin broncodilatadores.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-01",
+        "symbol": "sboStep"
+      },
+      "tests": [
+        "core.sbo_pathway#< 12 meses primer episodio → vía bronquiolitis"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R8a (fuerte)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": "PREDICT fuerte"
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SBO-02",
+      "section": "Sibilancias › gravedad",
+      "statement": "La evaluación usa gravedad clínica registrada o PRAM desde los 2 años. Los hallazgos graves y de riesgo vital predominan sobre registros de menor gravedad. Somnolencia, confusión, cianosis o PRAM 11–12 indican riesgo vital. Un valor aislado de FC o SpO2 ≥ 94% no determina presentación leve.",
+      "type": "threshold",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-02",
+        "symbol": "severeFeatures"
+      },
+      "tests": [
+        "core.sbo_pathway#PRAM 8 indica grave desde 2 años",
+        "core.sbo_pathway#PRAM 3 indica leve desde 2 años",
+        "core.sbo_pathway#PRAM 11 indica riesgo vital",
+        "core.sbo_pathway#PRAM a 23 meses no determina gravedad",
+        "core.sbo_pathway#SpO2 de 94 aislada no determina gravedad",
+        "core.sbo_pathway#Cianosis indica riesgo vital",
+        "core.sbo_pathway#FC aislada no asigna gravedad",
+        "core.sbo_pathway#SpO2 91 → grave y traslado",
+        "core.sbo_pathway#FR 44 → grave y traslado"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-2",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Edición anterior conservada para comparación histórica de la regla."
+        },
+        {
+          "ref": "FLEMING-2011",
+          "role": "supporting",
+          "locator": "FR normal de lactantes > 40",
+          "verification": "author-appendix",
+          "agreement": "partial",
+          "checked": "2026-12-03",
+          "note": "En < 12 meses FR > 40 puede ser normal: se advierte."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-1 a 12-2, pp. 217–218",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "Cuadros 12-1, 12-2, 12-5 y 12-7: diferencian gravedad y riesgo vital. PRAM se interpreta desde los 2 años; 0–3, 4–7, 8–10 y 11–12 orientan el flujo. Los hallazgos de alarma prevalecen en el producto cuando los datos son discordantes.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=218",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "abstract",
+          "ref": "DUCHARME-2008",
+          "role": "supporting",
+          "locator": "Methods and Results",
+          "scope": "Cohorte prospectiva de urgencias pediátricas, 2–17 años",
+          "agreement": "partial",
+          "note": "Apoya el uso de PRAM y su evaluación seriada a partir de los 2 años; el estudio no valida la regla compuesta de la aplicación ni edades inferiores.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo del informe oficial con el código y los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Verificado en lectura asistida del capítulo 12; confirmar cifras en el PDF oficial."
+    },
+    {
+      "id": "SBO-03",
+      "section": "Sibilancias › traslado inmediato",
+      "statement": "En atención primaria, el cuadro de traslado inmediato se aplica al ingreso y en reevaluación por cianosis, incapacidad para hablar o beber, FR > 40, SpO2 < 92% en aire ambiente, tórax silente con disnea, falta de respuesta a la pauta broncodilatadora inicial, taquipnea persistente tras tres administraciones o entorno inseguro. En el hospital los hallazgos de alarma conducen a reevaluación y escalamiento.",
+      "type": "threshold",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-03",
+        "symbol": "immediateTransfer"
+      },
+      "tests": [
+        "core.sbo_pathway#SpO2 91 → grave y traslado",
+        "core.sbo_pathway#FR 44 → grave y traslado",
+        "core.sbo_pathway#Reevaluación: sin respuesta a pauta inicial → traslado",
+        "core.sbo_pathway#Reevaluación: cianosis con mejoría aparente → traslado",
+        "core.sbo_pathway#Reevaluación: taquipnea persiste tras tres administraciones",
+        "core.sbo_pathway#Reevaluación: lectura 91 en aire ambiente → traslado",
+        "core.sbo_pathway#Lectura 91 con oxígeno → evaluación urgente",
+        "core.sbo_pathway#Urgencia hospitalaria: señal de alarma → escalamiento",
+        "core.sbo_pathway#Entorno impide manejo seguro en atención primaria"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-3",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-3, 12-5 y 12-7, pp. 219, 221, 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, atención primaria",
+          "agreement": "agrees",
+          "note": "Box 12-3 establece indicadores de traslado en primaria. En hospital, Box 12-7 respalda reevaluación urgente ante deterioro o persistencia de hallazgos de alarma. SpO2 baja durante suplemento se maneja como alarma y se distingue del criterio medido en aire ambiente.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=220",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-3, p. 205",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "partial",
+          "note": "La edición corregida de 2025 sí utiliza 12 inhalaciones para la falta de respuesta, pero indica criterios de traslado tanto al inicio como en la reevaluación.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=206",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Texto oficial y comprobación de la regla en los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SBO-04",
+      "section": "Sibilancias › oxígeno",
+      "statement": "En sibilancias agudas o exacerbación de asma hasta los 5 años, iniciar oxígeno si SpO2 < 92% estando despierto y titular para mantener SpO2 ≥ 92% durante el suplemento.",
+      "type": "threshold",
+      "value": {
+        "start_lt": 92,
+        "target_ge": 92
+      },
+      "code": {
+        "marker": "@claim SBO-04",
+        "symbol": "sboStep"
+      },
+      "tests": [
+        "core.sbo_pathway#SpO2 91 → grave y traslado",
+        "core.sbo_pathway#SpO2 92 no inicia suplemento",
+        "core.sbo_pathway#En reposo durante el sueño, repetir medición despierto",
+        "core.sbo_pathway#Lectura 91 con oxígeno → evaluación urgente"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-4",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-4, 12-5 y 12-7, pp. 220–221 y 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "La lectura mientras duerme requiere repetir despierto para decidir inicio. La meta de titulación se aplica con oxígeno.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=222",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-4, p. 206",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "agrees",
+          "note": "La referencia de 2025 explica el objetivo anterior de al menos 94%.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Treatment, Oxygen",
+          "scope": "Urgencia pediátrica, población más amplia",
+          "agreement": "partial",
+          "note": "El documento respalda intervención urgente cuando SpO₂ es <92% y considera adecuado un objetivo en el intervalo 92–94%; no equivale a exigir 94%.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Texto oficial y comprobación de la regla en los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SBO-05",
+      "section": "Sibilancias › tratamiento inicial",
+      "statement": "Pauta inicial para sibilancias o asma hasta los 5 años según gravedad registrada y ámbito. Leve: salbutamol 4 inhalaciones y repetir una vez a 30–60 min si se necesita. Moderada: 4 en primaria o 4–6 en hospital, hasta tres veces según respuesta separadas 20–30 min; grave: 4–6, en primaria cada 20 min durante estabilización y traslado. Corresponde valorar ipratropio y corticoide sistémico según ámbito y gravedad.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-05",
+        "symbol": "initialMedicationPlan"
+      },
+      "tests": [
+        "core.sbo_pathway#leve SpO2 96 → tratar y observar",
+        "core.sbo_pathway#moderada SpO2 93 → 1ª hora",
+        "core.sbo_pathway#GINA 2026: moderada en hospital",
+        "core.sbo_pathway#GINA 2026: moderada en APS",
+        "core.sbo_pathway#GINA 2026: sin gravedad evaluada",
+        "core.sbo_pathway#GINA 2026: grave en APS inicia estabilización durante traslado"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Box 12-4",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva la edición previa para rastrear la pauta fija que se reemplazó."
+        },
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "comparator",
+          "locator": "Salbutamol 2 puff c/10 min × 5",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Box 12-4 p. 220, Box 12-5 p. 221 y Box 12-7 p. 226",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "El tratamiento depende del ámbito y la gravedad registrada. La app distingue 4 inhalaciones en moderada en primaria de 4–6 en hospital, repite según respuesta, y registra ipratropio y dosis orales de corticoide. Mg IV se discute aparte en SBO-06.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=221",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2025-NOV",
+          "role": "supporting",
+          "locator": "Box 12-4, p. 206 y tratamiento inicial, p. 207",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "partial",
+          "note": "La edición de noviembre confirma 2,5 mg nebulizado y distingue la dosis inhalada inicial de la presentación grave.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2025/11/GINA-2025-Update-25_11_08-WMS.pdf#page=207",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Treatment, bronchodilators and systemic steroids; Table 2",
+          "scope": "Urgencia pediátrica, dosificación de la tabla en mayores de 1 año",
+          "agreement": "partial",
+          "note": "Corrobora el uso de SABA, ipratropio como coadyuvante según gravedad y corticoide sistémico temprano en moderada/grave. El protocolo utiliza dosis por peso o gravedad propias, no se extrapola a toda la población de la PWA.",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "COCHRANE-IPRA-2013",
+          "role": "supporting",
+          "verification": "abstract",
+          "checked": "2026-12-04",
+          "locator": "Main results and authors’ conclusions",
+          "scope": "Tratamiento inicial de exacerbación asmática en urgencia pediátrica; protocolos y edades heterogéneos",
+          "agreement": "partial",
+          "note": "La revisión apoya añadir el anticolinérgico en la fase inicial, con reducción de ingresos en los ensayos. No establece una única pauta para todos los niños de hasta cinco años."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Actualización de la guía GES IRA baja",
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo de los cuadros oficiales y pruebas por entorno, gravedad y duración."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "Dosis farmacológicas: confirmar con el PDF oficial y el formulario local antes de uso."
+    },
+    {
+      "id": "SBO-06",
+      "section": "Sibilancias › 1ª hora",
+      "statement": "Reevaluar a una hora o antes. Si hay deterioro, escalar de inmediato. Con mejoría parcial se mantiene observación y control; en urgencia se valora ingreso si persiste falta de mejoría, necesidad frecuente de salbutamol, hipoxemia o disnea tras corticoide. El magnesio IV se considera en hospital desde los 2 años con exacerbación grave persistente tras tratamiento inicial.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-06",
+        "symbol": "sboStep"
+      },
+      "tests": [
+        "core.sbo_pathway#En hospital, mejoría parcial → observación",
+        "core.sbo_pathway#En hospital, sin mejoría → considerar ingreso",
+        "core.sbo_pathway#En hospital, deterioro temprano → reevaluación inmediata",
+        "core.sbo_pathway#En hospital, broncodilatador frecuente impide evaluación de alta",
+        "core.sbo_pathway#En hospital, disnea persistente tras corticoide → considerar ingreso"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Reevaluación pp. 206-207; Box 12-4",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Edición anterior conservada para comparación histórica de la regla."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Valoración de la respuesta, pp. 222, 225–226; Box 12-7",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años, urgencia hospitalaria",
+          "agreement": "agrees",
+          "note": "Boxes 12-5 y 12-7 y texto pp. 222, 225–226. La aplicación omite la duración de la infusión de magnesio por variación entre el texto y el cuadro.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Disposition, ICU admission or referral",
+          "scope": "Urgencia pediátrica, enfermedad grave refractaria",
+          "agreement": "partial",
+          "note": "Apoya intensificar y consultar traslado a un centro terciario según respuesta, con magnesio en su protocolo hospitalario.",
+          "checked": "2026-12-04"
+        },
+        {
+          "ref": "AMBROZEJ-2024",
+          "role": "supporting",
+          "verification": "abstract",
+          "checked": "2026-12-04",
+          "locator": "Methods and Results, pp. 23–30",
+          "scope": "Ensayos de magnesio IV durante exacerbación asmática pediátrica",
+          "agreement": "partial",
+          "note": "La síntesis dirigida desde universidades y hospitales pediátricos comunica menor hospitalización en cuatro estudios. Apoya considerar un coadyuvante IV en el entorno clínico estudiado; no fundamenta una pauta universal ni un umbral de espera."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo del informe oficial con el código y los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SBO-07",
+      "section": "Sibilancias › 3-4 h y alta",
+      "statement": "En atención primaria, derivar si el niño empeora o no mejora en la reevaluación. Con mejoría marcada y presentación leve, pasar a la verificación de alta, con observación, oximetría en aire ambiente, recursos en domicilio y seguimiento (DIS-05).",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-07",
+        "symbol": "sboStep"
+      },
+      "tests": [
+        "core.sbo_pathway#En APS, sin mejoría → traslado inmediato",
+        "core.sbo_pathway#En reevaluación, mejoría marcada con gravedad leve → evaluar alta",
+        "core.sbo_pathway#Sin evaluación de respuesta no se asigna destino"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "p. 207-208",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Edición anterior conservada para comparación histórica de la regla."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-5, 12-7 y 12-8, pp. 221, 226 y 228",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "El código orienta a la lista de criterios de alta; se retiró la espera fija de 3-4 h para definir traslado.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=227",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo del informe oficial con el código y los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "SBO-08",
+      "section": "Sibilancias › comparador local",
+      "statement": "Como comparación histórica, GES 2013 describió hospitalización abreviada en crisis obstructiva moderada en menores de 3 años: salbutamol 2 inhalaciones cada 10 min por 5 administraciones y reevaluación por Tal.",
+      "type": "comparator",
+      "value": null,
+      "code": {
+        "marker": "@claim SBO-08",
+        "symbol": "sboStep"
+      },
+      "tests": [
+        "core.sbo_pathway#moderada SpO2 93 → 1ª hora"
+      ],
+      "sources": [
+        {
+          "ref": "MINSAL-2013-GES-IRA",
+          "role": "comparator",
+          "locator": "p. 21, Tratamiento específico, crisis bronquial obstructiva moderada",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://platform.who.int/docs/default-source/mca-documents/policy-documents/guideline/CHL-CH-20-01-GUIDELINE-2013-esp-Infeccion-Respiratoria-Baja-en-menores-de-5-a%C3%B1os.pdf#page=21",
+          "scope": "Comparación histórica local. La guía remite a la guía de asma para el grupo de 3 a 5 años.",
+          "note": "La fuente coincide en dos inhalaciones por administración, intervalos de diez minutos, cinco administraciones y reevaluación por puntaje a la hora."
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "local",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Actualización de la guía GES IRA baja"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo del comparador histórico en el texto de GES 2013."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

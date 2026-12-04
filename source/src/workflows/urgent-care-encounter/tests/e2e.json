@@ -1,0 +1,340 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "fn": "runEncounter",
+  "cases": [
+    {
+      "name": "A. 5 meses en SAPU, bronquiolitis leve → domicilio con educación",
+      "args": [
+        {
+          "ageMonths": 5,
+          "diagnosis": "bronquiolitis",
+          "triage": {
+            "pat": {
+              "appearanceAbnormal": false,
+              "breathingAbnormal": false,
+              "circulationAbnormal": false
+            }
+          },
+          "vitals": {
+            "rr": 44,
+            "hr": 140
+          },
+          "spo2": 96,
+          "tal": {
+            "wheeze": 1,
+            "retractions": 1
+          },
+          "bronchiolitis": {
+            "setting": "aps_sapu"
+          },
+          "clearance": {
+            "nasalObstruction": true
+          },
+          "oxygen": {},
+          "discharge": {
+            "clinicallyStable": true,
+            "adequateIntake": true,
+            "caregiverConfident": true,
+            "socialOk": true,
+            "education": [
+              "red_flags",
+              "follow_up"
+            ]
+          }
+        }
+      ],
+      "expect": {
+        "status": "completed",
+        "disposition": "alta_domicilio",
+        "talTotal": 3,
+        "path": [
+          "start",
+          "triage",
+          "vitals",
+          "tal",
+          "bronchiolitis",
+          "clearance",
+          "oxygen",
+          "discharge",
+          "done"
+        ],
+        "levels": {
+          "triage": "verde",
+          "vitals": "verde",
+          "tal": "verde",
+          "bronchiolitis": "verde",
+          "clearance": "info",
+          "oxygen": "verde",
+          "discharge": "verde"
+        },
+        "guidanceStates": [
+          "bql_ambulatoria"
+        ],
+        "report": {
+          "diagnostico": null,
+          "destino": null
+        }
+      }
+    },
+    {
+      "name": "B. 2 meses con apnea → triage rojo, se detiene",
+      "args": [
+        {
+          "ageMonths": 2,
+          "diagnosis": "bronquiolitis",
+          "triage": {
+            "pat": {
+              "appearanceAbnormal": false,
+              "breathingAbnormal": false,
+              "circulationAbnormal": false
+            },
+            "redFlags": [
+              "apnea"
+            ],
+            "riskFactors": [
+              "age_under_3_months"
+            ]
+          },
+          "vitals": {
+            "rr": 60,
+            "hr": 160
+          },
+          "spo2": 94,
+          "tal": {
+            "wheeze": 1,
+            "retractions": 1
+          },
+          "clearance": {
+            "setting": "urgencia"
+          },
+          "oxygen": {
+            "setting": "urgencia"
+          }
+        }
+      ],
+      "expect": {
+        "status": "halted",
+        "path": [
+          "start",
+          "triage",
+          "halted"
+        ],
+        "levels": {
+          "triage": "rojo"
+        }
+      }
+    },
+    {
+      "name": "C. 7 meses, SpO2 92, ingesta 60% → hospitalizar sin oxígeno (umbral 90%)",
+      "args": [
+        {
+          "ageMonths": 7,
+          "diagnosis": "bronquiolitis",
+          "triage": {
+            "pat": {
+              "appearanceAbnormal": false,
+              "breathingAbnormal": true,
+              "circulationAbnormal": false
+            }
+          },
+          "vitals": {
+            "rr": 58,
+            "hr": 150
+          },
+          "spo2": 92,
+          "tal": {
+            "wheeze": 2,
+            "retractions": 2
+          },
+          "bronchiolitis": {
+            "setting": "hospital",
+            "fluidIntakePct": 60
+          },
+          "clearance": {
+            "bronchialHypersecretion": true,
+            "nasalObstruction": true
+          },
+          "oxygen": {
+            "respiratoryDistress": true
+          }
+        }
+      ],
+      "expect": {
+        "status": "completed",
+        "disposition": "hospitalizar",
+        "talTotal": 7,
+        "path": [
+          "start",
+          "triage",
+          "vitals",
+          "tal",
+          "bronchiolitis",
+          "clearance",
+          "oxygen",
+          "done"
+        ],
+        "levels": {
+          "triage": "amarillo",
+          "vitals": "amarillo",
+          "tal": "amarillo",
+          "bronchiolitis": "amarillo",
+          "clearance": "info",
+          "oxygen": "verde"
+        },
+        "guidanceStates": [
+          "bql_hospitalaria"
+        ],
+        "report": {
+          "diagnostico": null,
+          "destino": null
+        }
+      }
+    },
+    {
+      "name": "D. 30 meses, sibilancias recurrentes moderadas (GINA) → reevaluar; no inicia O2 a 93%",
+      "args": [
+        {
+          "ageMonths": 30,
+          "diagnosis": "sbo",
+          "triage": {
+            "pat": {
+              "appearanceAbnormal": false,
+              "breathingAbnormal": true,
+              "circulationAbnormal": false
+            }
+          },
+          "vitals": {
+            "rr": 34,
+            "hr": 130
+          },
+          "spo2": 93,
+          "tal": {
+            "variant": "cyanosis",
+            "wheeze": 2,
+            "cyanosis": 0,
+            "retractions": 2
+          },
+          "sbo": {
+            "recurrentWheeze": true,
+            "assessedSeverity": "moderada"
+          },
+          "clearance": {
+            "ineffectiveCough": true
+          },
+          "oxygen": {}
+        }
+      ],
+      "expect": {
+        "status": "completed",
+        "disposition": "tratar_1a_hora_reevaluar",
+        "talTotal": 5,
+        "path": [
+          "start",
+          "triage",
+          "vitals",
+          "tal",
+          "sbo",
+          "clearance",
+          "oxygen",
+          "done"
+        ],
+        "levels": {
+          "sbo": "amarillo",
+          "clearance": "info",
+          "oxygen": "verde"
+        },
+        "guidanceStates": [
+          "sib_grave"
+        ],
+        "report": {
+          "diagnostico": null,
+          "destino": null
+        }
+      }
+    },
+    {
+      "name": "E. 4 meses con O2 y SpO2 88 → escalar a alta complejidad",
+      "args": [
+        {
+          "ageMonths": 4,
+          "diagnosis": "bronquiolitis",
+          "triage": {
+            "pat": {
+              "appearanceAbnormal": false,
+              "breathingAbnormal": true,
+              "circulationAbnormal": false
+            }
+          },
+          "vitals": {
+            "rr": 66,
+            "hr": 160
+          },
+          "spo2": 88,
+          "tal": {
+            "wheeze": 3,
+            "retractions": 2,
+            "onOxygen": true
+          },
+          "bronchiolitis": {
+            "setting": "hospital",
+            "onOxygen": true
+          },
+          "clearance": {},
+          "oxygen": {
+            "onOxygen": true
+          }
+        }
+      ],
+      "expect": {
+        "status": "completed",
+        "disposition": "escalar_alta_complejidad",
+        "talTotal": 10,
+        "levels": {
+          "vitals": "rojo",
+          "tal": "rojo",
+          "bronchiolitis": "rojo",
+          "oxygen": "rojo",
+          "clearance": "info"
+        },
+        "guidanceStates": [
+          "bql_insuficiencia"
+        ],
+        "report": {
+          "diagnostico": null,
+          "destino": null
+        }
+      }
+    },
+    {
+      "name": "F. Entrada inválida (diagnóstico desconocido) → contrato rechaza",
+      "args": [
+        {
+          "ageMonths": 4,
+          "diagnosis": "neumonia",
+          "triage": {
+            "pat": {
+              "appearanceAbnormal": false,
+              "breathingAbnormal": false,
+              "circulationAbnormal": false
+            }
+          },
+          "vitals": {
+            "rr": 40
+          },
+          "spo2": 97,
+          "tal": {
+            "wheeze": 0,
+            "retractions": 0
+          },
+          "clearance": {
+            "setting": "urgencia"
+          },
+          "oxygen": {
+            "setting": "urgencia"
+          }
+        }
+      ],
+      "expect_error": "CONTRACT_VIOLATION"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "ports.storage_port",
+  "name": "Storage port",
+  "version": "1.0.0",
+  "type": "unit",
+  "role": "port-interface",
+  "layer": "core/ports",
+  "description": "Contrato de almacenamiento de preferencias (sin implementación).",
+  "contracts": "schema.json",
+  "relations": [
+    {
+      "kind": "depends_on",
+      "ref": "core.evidence",
+      "note": "ninguna dependencia de tipos; relación nominal con el dominio"
+    }
+  ],
+  "lifecycle": "stable"
+}

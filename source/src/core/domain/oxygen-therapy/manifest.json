@@ -1,0 +1,35 @@
+{
+  "id": "core.oxygen_therapy",
+  "name": "Oxygen and HFNC (international)",
+  "version": "2.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Umbrales de O2 por edad/comorbilidad (NICE 2021, PREDICT 2025), CNAF (PREDICT R14), falla (Franklin 2018), sibilancias (GINA 2025).",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "HFNC_CONTRAINDICATIONS",
+    "oxygenThreshold",
+    "oxygenPlan",
+    "hfncEligibility",
+    "hfncSettings",
+    "hfncResponse"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "NICE-NG9",
+    "PREDICT-2025",
+    "FRANKLIN-2018",
+    "KEPREOTES-2017",
+    "CUNNINGHAM-2015",
+    "AAP-2014",
+    "GINA-2026",
+    "CHQ-NHF-2025",
+    "SANTOS-2024",
+    "PARIS-2015",
+    "MINSAL-2024-BQL"
+  ]
+}

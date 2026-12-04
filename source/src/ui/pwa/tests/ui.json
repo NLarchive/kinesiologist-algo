@@ -1,0 +1,13 @@
+{
+  "runner": "node tools/ui-smoke.mjs",
+  "checks": [
+    "index.html references exist",
+    "every algorithm route in schema has a page spec",
+    "every section sample computes ok through the real service",
+    "service worker precaches every browser module and all precached files exist",
+    "web manifest valid with 192/512/maskable icons",
+    "no innerHTML / eval in UI code",
+    "composition root is the only UI file importing an adapter",
+    "headless browser render of every route without console errors (when playwright is available)"
+  ]
+}

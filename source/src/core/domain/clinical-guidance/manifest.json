@@ -1,0 +1,34 @@
+{
+  "id": "core.clinical_guidance",
+  "name": "Guidance per established state (differentials, exams, treatment)",
+  "version": "1.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Para cada estado establecido por los algoritmos: diagnósticos diferenciales, exámenes/mediciones (de rutina y no rutinarios), monitorización y tratamiento de soporte, con fuentes (NICE NG9, GINA 2025, PREDICT 2025).",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "BRONCHIOLITIS_DIFFERENTIALS",
+    "WHEEZE_DIFFERENTIALS",
+    "BRONCHIOLITIS_EXAMS",
+    "WHEEZE_EXAMS",
+    "REASSESSMENT",
+    "BRONCHIOLITIS_SUPPORT",
+    "HOME_CARE",
+    "STATES",
+    "stateFor",
+    "listStates",
+    "guidanceFor"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "NICE-NG9",
+    "GINA-2025",
+    "GINA-2026",
+    "PREDICT-2025",
+    "LUARTE-2019"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "core.sbo_pathway",
+  "name": "Acute wheeze ≤ 5 years (GINA 2025)",
+  "version": "2.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Sibilancias/SBO en ≤ 5 años según GINA 2025 cap. 12; protocolo GES 2013 solo como comparador.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "severeFeatures",
+    "immediateTransfer",
+    "sboStep",
+    "haSchedule"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "GINA-2026",
+    "PREDICT-2025",
+    "FLEMING-2011",
+    "MINSAL-2013-GES-IRA"
+  ]
+}

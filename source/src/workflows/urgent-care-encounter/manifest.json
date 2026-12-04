@@ -1,0 +1,26 @@
+{
+  "id": "workflows.urgent_care_encounter",
+  "name": "Urgent care infant encounter",
+  "version": "1.0.0",
+  "type": "organ",
+  "layer": "workflows",
+  "description": "Composición end-to-end del encuentro kinésico en urgencia.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/e2e.json",
+  "exports": [
+    "runEncounter",
+    "workflow"
+  ],
+  "relations": [
+    {
+      "kind": "orchestrator",
+      "ref": "app.assessment_service"
+    },
+    {
+      "kind": "uses_tool",
+      "ref": "infra.schema_validator"
+    }
+  ],
+  "lifecycle": "stable"
+}

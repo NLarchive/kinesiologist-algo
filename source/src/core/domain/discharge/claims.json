@@ -1,0 +1,307 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.discharge",
+  "file": "src/core/domain/discharge/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "DIS-01",
+      "section": "Alta › observación en urgencia",
+      "statement": "SpO2 ≥ 95% sin O2: no requiere observación; si recibió O2/soporte o SpO2 ≤ 94%: observar 3-4 h en aire incluyendo sueño, con SpO2 ≥ 90% (≥ 92% si < 6 semanas o comorbilidad).",
+      "type": "threshold",
+      "value": {
+        "no_observation_if_spo2_ge": 95,
+        "observe_hours": [
+          3,
+          4
+        ]
+      },
+      "code": {
+        "marker": "@claim DIS-01",
+        "symbol": "dischargeReadiness"
+      },
+      "tests": [
+        "core.discharge#urgencia SpO2 96 sin O2 → alta",
+        "core.discharge#urgencia SpO2 93 sin observación → no listo",
+        "core.discharge#urgencia SpO2 93 observada 3 h con sueño → alta",
+        "core.discharge#urgencia 4 semanas SpO2 91 observada → no (umbral 92)"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R7 (débil)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "DIS-02",
+      "section": "Alta › criterios de alta segura",
+      "statement": "Estable con esfuerzo leve-moderado; ingesta ≥ 1/2 y pañales > 1/2; cuidador confiado y educado con información escrita; situación social/transporte/hora adecuadas; seguimiento local.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim DIS-02",
+        "symbol": "dischargeReadiness"
+      },
+      "tests": [
+        "core.discharge#urgencia sin cuidador confiado"
+      ],
+      "sources": [
+        {
+          "ref": "PREDICT-2025",
+          "role": "primary",
+          "locator": "R7 criterios 1-7",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Nueva versión de la guía australasiana (PREDICT)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "DIS-03",
+      "section": "Alta › tras hospitalización",
+      "statement": "Clínicamente estable, ingesta oral adecuada y SpO2 > 90% (> 92% < 6 semanas/comorbilidad) en aire durante 4 h incluyendo sueño.",
+      "type": "threshold",
+      "value": {
+        "hours": 4,
+        "spo2_gt": [
+          90,
+          92
+        ]
+      },
+      "code": {
+        "marker": "@claim DIS-03",
+        "symbol": "dischargeReadiness"
+      },
+      "tests": [
+        "core.discharge#hospital 4 h con sueño SpO2 91 → alta",
+        "core.discharge#hospital SpO2 90 → no (> 90 requerido)"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Discharge criteria (2021)",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-2024-BQL",
+          "role": "comparator",
+          "locator": "12 h/6 h sin O2 y SpO2 ≥ 93%",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9",
+          "Nueva orientación MINSAL / Campaña de Invierno"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "DIS-04",
+      "section": "Alta › signos de alarma",
+      "statement": "Más esfuerzo (quejido, aleteo, retracción marcada); ingesta 50-75% o sin pañal mojado 12 h; apnea o cianosis; agotamiento.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim DIS-04",
+        "symbol": "CAREGIVER_RED_FLAGS"
+      },
+      "tests": [
+        "core.discharge#urgencia SpO2 96 sin O2 → alta"
+      ],
+      "sources": [
+        {
+          "ref": "NICE-NG9",
+          "role": "primary",
+          "locator": "Key safety information / red flags",
+          "verification": "guideline-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Actualización o vigilancia de NICE NG9"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "DIS-05",
+      "section": "Alta › sibilancias",
+      "statement": "En sibilancias hasta los 5 años, comprobar estabilidad, mejoría sostenida con criterios leves al menos 1–2 h después de la última dosis, ausencia de necesidad de más salbutamol durante la observación, SpO2 ≥ 92% en aire ambiente y recursos domiciliarios. Entregar plan escrito, revisar técnica inhalatoria, programar control en 1–3 días y nuevamente en 2–3 meses según contexto.",
+      "type": "recommendation",
+      "value": null,
+      "code": {
+        "marker": "@claim DIS-05",
+        "symbol": "dischargeReadiness"
+      },
+      "tests": [
+        "core.discharge#sibilancias estable con plan → alta",
+        "core.discharge#sibilancias sin técnica inhalatoria",
+        "core.discharge#sibilancias: 91% al aire ambiente",
+        "core.discharge#sibilancias: falta medición en aire ambiente",
+        "core.discharge#sibilancias: menos de una hora tras última dosis",
+        "core.discharge#sibilancias: requiere nueva dosis",
+        "core.discharge#sibilancias: gravedad permanece moderada",
+        "core.discharge#sibilancias: recursos domiciliarios insuficientes"
+      ],
+      "sources": [
+        {
+          "ref": "GINA-2025",
+          "role": "comparator",
+          "locator": "Alta y seguimiento p. 208",
+          "verification": "full-text-summary",
+          "agreement": "differs",
+          "checked": "2026-12-03",
+          "note": "Se conserva para rastrear cambios respecto a la edición anterior."
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "GINA-2026",
+          "role": "primary",
+          "locator": "Boxes 12-5 a 12-8, pp. 221–223 y 226–228",
+          "scope": "Exacerbación de asma o sibilancias agudas en niños de hasta 5 años",
+          "agreement": "agrees",
+          "note": "Boxes 12-5 y 12-7 apoyan los criterios de estabilidad, saturación y observación. Boxes 12-6 y 12-8 describen técnica y seguimiento. Se usa una hora como límite inferior de la ventana recomendada.",
+          "locator_url": "https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf#page=229",
+          "checked": "2026-12-04"
+        },
+        {
+          "verification": "guideline-text",
+          "ref": "CPS-ASTHMA-2021",
+          "role": "supporting",
+          "locator": "Disposition and discharge plan",
+          "scope": "Urgencia pediátrica",
+          "agreement": "partial",
+          "note": "Corrobora la necesidad de valorar estabilidad mantenida, SpO₂ en aire ambiente y plan de seguimiento, con tiempos propios de su protocolo.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "guideline",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2027-12-04",
+        "triggers": [
+          "Informe GINA anual (cada mayo)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Texto oficial y comprobación de la regla en los casos de frontera."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

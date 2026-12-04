@@ -1,0 +1,474 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "informe vacío: 4 secciones DS 41, 28 variables obligatorias (3 con valor por defecto)",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {}
+        }
+      ],
+      "expect": {
+        "complete": false,
+        "completeness": {
+          "required": 28,
+          "filled": 3,
+          "percent": 11
+        },
+        "sections": [
+          {
+            "id": "paciente",
+            "basis": "DS 41/2012 art. 6 a)"
+          },
+          {
+            "id": "ficha",
+            "basis": "DS 41/2012 art. 6 b) · NT 231"
+          },
+          {
+            "id": "atencion"
+          },
+          {
+            "id": "decisiones",
+            "basis": "DS 41/2012 art. 6 d)"
+          }
+        ]
+      },
+      "expect_length": {
+        "missing": 25
+      }
+    },
+    {
+      "name": "identificación del paciente: 10 variables del art. 6 a)",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {}
+        }
+      ],
+      "expect_length": {
+        "sections.0.rows": 11
+      }
+    },
+    {
+      "name": "sin documento: número no obligatorio",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "docTipo": "sin_documento"
+          }
+        }
+      ],
+      "expect": {
+        "sections": [
+          {
+            "rows": [
+              {},
+              {
+                "display": "Sin documento (recién nacido / en trámite)"
+              },
+              {
+                "id": "docNumero",
+                "required": false,
+                "missing": false
+              },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    {
+      "name": "diagnóstico otro exige texto",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "diagnostico": "otro"
+          }
+        }
+      ],
+      "expect": {
+        "sections": [
+          {},
+          {},
+          {
+            "rows": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "id": "diagnostico",
+                "display": "Otro diagnóstico (especificar)"
+              },
+              {
+                "id": "diagnosticoTexto",
+                "required": true,
+                "missing": true
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          {}
+        ]
+      }
+    },
+    {
+      "name": "CIE-10 J21.0 se muestra con código",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "diagnostico": "J21.0"
+          }
+        }
+      ],
+      "expect": {
+        "sections": [
+          {},
+          {},
+          {
+            "rows": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "display": "J21.0 · Bronquiolitis aguda debida a virus sincicial respiratorio"
+              },
+              {
+                "required": false
+              },
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          {}
+        ]
+      }
+    },
+    {
+      "name": "rechazo exige detalle",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "consentimiento": "rechazo"
+          }
+        }
+      ],
+      "expect": {
+        "sections": [
+          {},
+          {},
+          {},
+          {
+            "rows": [
+              {
+                "display": "Rechazo de tratamiento / alta voluntaria"
+              },
+              {
+                "required": true,
+                "missing": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "informe completo",
+      "fn": "buildReport",
+      "args": [
+        {
+          "generatedAt": "2026-12-03T18:30",
+          "findings": [
+            {
+              "badge": "Verde · estable",
+              "title": "Bronquiolitis",
+              "headline": "Manejo en domicilio",
+              "details": []
+            }
+          ],
+          "values": {
+            "nombre": "Paciente de prueba",
+            "docTipo": "run",
+            "docNumero": "11.111.111-1",
+            "sexo": "femenino",
+            "fechaNacimiento": "2026-07-01",
+            "domicilio": "Calle 1",
+            "contacto": "+56 9 0000 0000",
+            "representante": "Madre",
+            "prevision": "fonasa",
+            "numeroFicha": "123",
+            "establecimiento": "SAPU de prueba",
+            "rutPrestador": "61.608.000-6",
+            "profesional": "Kine de prueba",
+            "runProfesional": "22.222.222-2",
+            "fechaHora": "2026-12-03T18:00",
+            "motivo": "Tos y dificultad respiratoria",
+            "anamnesis": "Coriza 2 días",
+            "fr": 52,
+            "fc": 150,
+            "spo2": 95,
+            "diagnostico": "J21.9",
+            "procedimientos": [
+              "evaluacion_kinesica",
+              "educacion"
+            ],
+            "indicaciones": "Signos de alarma",
+            "destino": "alta_domicilio",
+            "consentimiento": "verbal"
+          }
+        }
+      ],
+      "expect": {
+        "complete": true,
+        "missing": [],
+        "completeness": {
+          "percent": 100
+        },
+        "warnings": []
+      }
+    },
+    {
+      "name": "RUN inválido genera advertencia",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "docTipo": "run",
+            "docNumero": "11.111.111-2"
+          }
+        }
+      ],
+      "expect": {
+        "warnings": [
+          "RUN del paciente con dígito verificador inválido",
+          "Sin evaluaciones registradas en la sesión: el informe no incluye hallazgos de los algoritmos"
+        ]
+      }
+    },
+    {
+      "name": "SpO2 fuera de rango → error",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "spo2": 120
+          }
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "campo desconocido → error",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "colorFavorito": "azul"
+          }
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "valor de selección desconocido → error",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "prevision": "x"
+          }
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "plantilla con 4 secciones",
+      "fn": "reportTemplate",
+      "args": [],
+      "expect_length": {
+        "$": 4
+      }
+    },
+    {
+      "name": "RUN válido",
+      "fn": "isValidRun",
+      "args": [
+        "12.345.678-5"
+      ],
+      "expect": true
+    },
+    {
+      "name": "RUN con K",
+      "fn": "isValidRun",
+      "args": [
+        "6.000.001-K"
+      ],
+      "expect": false
+    },
+    {
+      "name": "prefill desde bronquiolitis a domicilio",
+      "fn": "prefillFromResults",
+      "args": [
+        {
+          "vitals": {
+            "rr": {
+              "value": 58
+            },
+            "hr": {
+              "value": 150
+            }
+          },
+          "tal": {
+            "total": 6
+          },
+          "bronchiolitis": {
+            "disposition": "alta_domicilio"
+          },
+          "discharge": {
+            "ready": true
+          }
+        }
+      ],
+      "expect": {
+        "fr": 58,
+        "fc": 150,
+        "tal": 6
+      }
+    },
+    {
+      "name": "prefill desde SBO con traslado y oxígeno",
+      "fn": "prefillFromResults",
+      "args": [
+        {
+          "sbo": {
+            "decision": "traslado_inmediato_hospital"
+          },
+          "oxygen": {
+            "startOxygen": true
+          },
+          "hfnc": {
+            "eligibility": {
+              "eligible": true
+            }
+          }
+        }
+      ],
+      "expect": {}
+    },
+    {
+      "name": "texto del informe marca faltantes",
+      "fn": "reportToText",
+      "args": [
+        {
+          "title": "Informe",
+          "generatedAt": null,
+          "sections": [
+            {
+              "title": "Identificación del paciente",
+              "basis": "DS 41/2012 art. 6 a)",
+              "rows": [
+                {
+                  "label": "Nombre completo",
+                  "display": "—",
+                  "required": true,
+                  "value": null,
+                  "missing": true
+                }
+              ]
+            }
+          ],
+          "findings": [],
+          "guidance": [],
+          "missing": [
+            {
+              "label": "Nombre completo"
+            }
+          ],
+          "warnings": [],
+          "legal": [
+            "a",
+            "b"
+          ]
+        }
+      ],
+      "expect": "INFORME\n\n## Identificación del paciente (DS 41/2012 art. 6 a))\nNombre completo: —  [FALTA]\n\nDATOS OBLIGATORIOS FALTANTES (1): Nombre completo\n\na\nb\n\nFirma del profesional: ______________________"
+    },
+    {
+      "name": "Catálogo DEIS conserva código ambiguo legado y normaliza códigos inequívocos",
+      "fn": "buildReport",
+      "args": [
+        {
+          "values": {
+            "sexo": "no_informado",
+            "sexoRegistral": "X",
+            "prevision": "ffaa"
+          }
+        }
+      ],
+      "expect": {
+        "sections": [
+          {
+            "rows": [
+              {},
+              {},
+              {},
+              {
+                "value": "93"
+              },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "value": "ffaa"
+              },
+              {
+                "value": "X",
+                "required": false
+              }
+            ]
+          },
+          {},
+          {},
+          {}
+        ]
+      }
+    }
+  ]
+}

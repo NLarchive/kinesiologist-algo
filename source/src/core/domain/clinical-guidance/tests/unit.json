@@ -1,0 +1,339 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "bronquiolitis domicilio: diferenciales neumonía y sibilancias virales",
+      "fn": "guidanceFor",
+      "args": [
+        "bql_ambulatoria"
+      ],
+      "expect": {
+        "state": "bql_ambulatoria",
+        "differentials": [
+          {
+            "name": "Neumonía (y considerar sepsis)",
+            "clue": "Fiebre > 39 °C y/o crépitos focales persistentes"
+          },
+          {
+            "name": "Sibilancias inducidas por virus o asma de inicio precoz"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bronquiolitis domicilio: SpO2 e hidratación de rutina; sangre y radiografía no",
+      "fn": "guidanceFor",
+      "args": [
+        "bql_ambulatoria"
+      ],
+      "expect": {
+        "exams": [
+          {
+            "name": "Oximetría de pulso (SpO2)",
+            "routine": true
+          },
+          {
+            "name": "Evaluación clínica de hidratación",
+            "routine": true
+          },
+          {
+            "name": "Exámenes de sangre",
+            "routine": false
+          },
+          {
+            "name": "Radiografía de tórax",
+            "routine": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "bronquiolitis hospitalaria: gas capilar no rutinario con FiO2 > 50%",
+      "fn": "guidanceFor",
+      "args": [
+        "bql_hospitalaria"
+      ],
+      "expect_length": {
+        "exams": 5
+      },
+      "expect": {
+        "treatment": [
+          {
+            "text": "Líquidos por sonda nasogástrica u orogástrica si no ingiere suficiente por boca"
+          },
+          {
+            "text": "Fluidos isotónicos IV si no tolera la sonda o hay insuficiencia respiratoria inminente"
+          },
+          {
+            "text": "Aspirar vía aérea superior ante apnea aunque no haya secreciones evidentes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "insuficiencia inminente: CPAP y fluidos IV",
+      "fn": "guidanceFor",
+      "args": [
+        "bql_insuficiencia"
+      ],
+      "expect": {
+        "treatment": [
+          {
+            "text": "Considerar CPAP ante insuficiencia respiratoria inminente",
+            "sources": [
+              "NICE-NG9"
+            ]
+          },
+          {
+            "text": "Fluidos isotónicos IV si no tolera la sonda o hay insuficiencia respiratoria inminente"
+          },
+          {
+            "text": "Aspirar vía aérea superior ante apnea aunque no haya secreciones evidentes"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sibilancias leve: 13 diferenciales GINA y SpO2 previa",
+      "fn": "guidanceFor",
+      "args": [
+        "sib_leve"
+      ],
+      "expect_length": {
+        "differentials": 13,
+        "exams": 2
+      },
+      "expect": {
+        "exams": [
+          {
+            "name": "SpO2 antes de oxígeno o broncodilatador",
+            "routine": true
+          },
+          {
+            "routine": true
+          }
+        ],
+        "treatment": [
+          {
+            "route": "sbo"
+          },
+          {
+            "route": "alta"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sibilancias grave: tratamiento remite a vía SBO",
+      "fn": "guidanceFor",
+      "args": [
+        "sib_grave"
+      ],
+      "expect": {
+        "treatment": [
+          {
+            "route": "sbo",
+            "sources": [
+              "GINA-2025"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "hipoxemia en O2: oximetría, radiografía y gas capilar",
+      "fn": "guidanceFor",
+      "args": [
+        "hipoxemia_o2"
+      ],
+      "expect_length": {
+        "exams": 3,
+        "treatment": 2
+      }
+    },
+    {
+      "name": "reevaluación: Tal por el mismo evaluador",
+      "fn": "guidanceFor",
+      "args": [
+        "bql_hospitalaria"
+      ],
+      "expect": {
+        "monitoring": [
+          {
+            "text": "Repetir FR, esfuerzo respiratorio y SpO2 en cada reevaluación"
+          },
+          {
+            "text": "Escala de Tal por el mismo evaluador (baja confiabilidad entre evaluadores)",
+            "sources": [
+              "LUARTE-2019"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "estado desconocido → error",
+      "fn": "guidanceFor",
+      "args": [
+        "otro"
+      ],
+      "expect_error": "UNKNOWN_STATE"
+    },
+    {
+      "name": "estado: bronquiolitis alta → ambulatoria",
+      "fn": "stateFor",
+      "args": [
+        "bronchiolitis",
+        {
+          "disposition": "alta_domicilio"
+        }
+      ],
+      "expect": "bql_ambulatoria"
+    },
+    {
+      "name": "estado: bronquiolitis hospitalizar → hospitalaria",
+      "fn": "stateFor",
+      "args": [
+        "bronchiolitis",
+        {
+          "disposition": "hospitalizar"
+        }
+      ],
+      "expect": "bql_hospitalaria"
+    },
+    {
+      "name": "estado: bronquiolitis escalar → insuficiencia",
+      "fn": "stateFor",
+      "args": [
+        "bronchiolitis",
+        {
+          "disposition": "escalar_alta_complejidad"
+        }
+      ],
+      "expect": "bql_insuficiencia"
+    },
+    {
+      "name": "estado: SBO leve observar → sib_leve",
+      "fn": "stateFor",
+      "args": [
+        "sbo",
+        {
+          "decision": "tratar_y_observar_1h",
+          "severity": "leve"
+        }
+      ],
+      "expect": "sib_leve"
+    },
+    {
+      "name": "estado: SBO moderada → sib_grave",
+      "fn": "stateFor",
+      "args": [
+        "sbo",
+        {
+          "decision": "tratar_1a_hora_reevaluar",
+          "severity": "moderada"
+        }
+      ],
+      "expect": "sib_grave"
+    },
+    {
+      "name": "estado: SBO < 12 meses → sin estado propio",
+      "fn": "stateFor",
+      "args": [
+        "sbo",
+        {
+          "decision": "usar_via_bronquiolitis"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "estado: oxígeno iniciado → hipoxemia",
+      "fn": "stateFor",
+      "args": [
+        "oxygen",
+        {
+          "startOxygen": true,
+          "escalation": null
+        }
+      ],
+      "expect": "hipoxemia_o2"
+    },
+    {
+      "name": "estado: oxígeno en sibilancias → sin guía de bronquiolitis",
+      "fn": "stateFor",
+      "args": [
+        "oxygen",
+        {
+          "condition": "sibilancias",
+          "startOxygen": true,
+          "escalation": null
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "estado: falla CNAF → insuficiencia",
+      "fn": "stateFor",
+      "args": [
+        "hfnc_response",
+        {
+          "decision": "escalar"
+        }
+      ],
+      "expect": "bql_insuficiencia"
+    },
+    {
+      "name": "estado: triage sin estado propio",
+      "fn": "stateFor",
+      "args": [
+        "triage",
+        {
+          "level": "verde"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "estado sin datos → error",
+      "fn": "stateFor",
+      "args": [
+        "sbo",
+        null
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "lista de 6 estados",
+      "fn": "listStates",
+      "args": [],
+      "expect_length": {
+        "$": 6
+      }
+    },
+    {
+      "name": "estado: SBO sin gravedad inicial registrada",
+      "fn": "stateFor",
+      "args": [
+        "sbo",
+        {
+          "severity": null,
+          "decision": "tratar_1a_hora_reevaluar"
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "estado: SBO mejoría parcial moderada",
+      "fn": "stateFor",
+      "args": [
+        "sbo",
+        {
+          "severity": "moderada",
+          "decision": "mejoria_continuar_observacion"
+        }
+      ],
+      "expect": "sib_grave"
+    }
+  ]
+}

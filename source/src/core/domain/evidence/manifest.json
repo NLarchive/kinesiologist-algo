@@ -1,0 +1,22 @@
+{
+  "id": "core.evidence",
+  "name": "Bibliography registry",
+  "version": "1.0.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Registro bibliográfico en formato Vancouver con tipo de evidencia; fuente única de citas para todos los algoritmos.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "REFERENCES",
+    "EVIDENCE_TYPES",
+    "getReference",
+    "hasReference",
+    "formatVancouver",
+    "referencesFor",
+    "auditReferences"
+  ],
+  "relations": [],
+  "lifecycle": "stable"
+}

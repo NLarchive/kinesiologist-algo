@@ -1,0 +1,33 @@
+{
+  "name": "kinesiologist-algo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Algoritmos clínicos basados en evidencia para kinesiología respiratoria de lactantes en urgencia (PWA offline).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node tools/run-tests.mjs",
+    "test:boundaries": "node tests/architecture/boundary-rules.test.mjs",
+    "test:ui": "node tools/ui-smoke.mjs",
+    "validate:registry": "node tools/validate-registry.mjs",
+    "validate:evidence": "node tools/check-evidence.mjs",
+    "validate:tasks": "node tools/check-task-graph.mjs",
+    "validate:claims": "node tools/check-claims.mjs",
+    "claims:index": "node tools/check-claims.mjs --write",
+    "bibliography": "node tools/build-bibliography.mjs",
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "verify": "node tools/verify.mjs"
+  },
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Nicolás Iván Larenas Bustamante",
+    "url": "https://nlarchive.cl/"
+  },
+  "homepage": "https://nlarchive.github.io/kinesiologist-algo/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NLarchive/kinesiologist-algo.git",
+    "directory": "source"
+  }
+}

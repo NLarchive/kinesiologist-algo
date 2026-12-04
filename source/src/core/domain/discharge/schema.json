@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "DischargeContract",
+  "type": "object",
+  "functions": {
+    "dischargeReadiness": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "context"
+          ],
+          "properties": {
+            "context": {
+              "enum": [
+                "urgencia",
+                "hospital",
+                "sibilancias"
+              ]
+            },
+            "education": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mildAfterTreatment": {
+              "type": "boolean"
+            },
+            "hoursSinceLastSalbutamol": {
+              "type": "number",
+              "minimum": 0
+            },
+            "homeResources": {
+              "type": "boolean"
+            },
+            "furtherSalbutamolNeeded": {
+              "type": "boolean"
+            },
+            "ageWeeks": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "context",
+          "ready",
+          "unmet",
+          "observation",
+          "followUp",
+          "caregiverRedFlags"
+        ],
+        "properties": {
+          "ready": {
+            "type": "boolean"
+          },
+          "unmet": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "caregiverRedFlags": {
+            "type": "array",
+            "minItems": 4
+          }
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ModifiedTalContract",
+  "type": "object",
+  "functions": {
+    "computeModifiedTal": {
+      "input": [
+        {
+          "type": "object",
+          "required": [
+            "ageMonths",
+            "rr",
+            "wheeze",
+            "retractions"
+          ],
+          "properties": {
+            "variant": {
+              "enum": [
+                "spo2",
+                "cyanosis"
+              ]
+            },
+            "ageMonths": {
+              "type": "number",
+              "minimum": 0
+            },
+            "rr": {
+              "type": "number"
+            },
+            "wheeze": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "retractions": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "spo2": {
+              "type": "number"
+            },
+            "cyanosis": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "onOxygen": {
+              "type": "boolean"
+            }
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "variant",
+          "items",
+          "total",
+          "severity",
+          "warnings"
+        ],
+        "properties": {
+          "variant": {
+            "enum": [
+              "spo2",
+              "cyanosis"
+            ]
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 12
+          },
+          "severity": {
+            "enum": [
+              "leve",
+              "moderada",
+              "grave"
+            ]
+          },
+          "warnings": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "items": {
+            "type": "object",
+            "required": [
+              "respiratoryRate",
+              "wheeze",
+              "oxygenation",
+              "retractions"
+            ],
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
+        }
+      }
+    },
+    "respiratoryRateItem": {
+      "input": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "output": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+      }
+    },
+    "spo2Item": {
+      "input": [
+        {
+          "type": "number"
+        }
+      ],
+      "output": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+      }
+    },
+    "severityFor": {
+      "input": [
+        {
+          "type": "integer"
+        }
+      ],
+      "output": {
+        "enum": [
+          "leve",
+          "moderada",
+          "grave"
+        ]
+      }
+    },
+    "compareTal": {
+      "input": [
+        {
+          "type": [
+            "integer",
+            "object"
+          ]
+        },
+        {
+          "type": [
+            "integer",
+            "object"
+          ]
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "before",
+          "after",
+          "delta"
+        ]
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "INVALID_INPUT"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

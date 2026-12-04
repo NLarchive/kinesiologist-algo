@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ClinicalSignsContract",
+  "type": "object",
+  "$defs": {},
+  "functions": {
+    "getSign": {
+      "input": [{ "type": "string", "minLength": 1 }],
+      "output": {
+        "type": "object",
+        "required": ["id", "group", "groupLabel", "name", "technique", "normal", "abnormal", "usedIn", "claim", "images"],
+        "properties": {
+          "technique": { "type": "string", "minLength": 20 },
+          "usedIn": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "claim": { "type": "string", "pattern": "^SG-\\d{2}$" },
+          "images": { "type": "array", "minItems": 2, "items": { "type": "string", "pattern": "^[a-z_]+-(test|result)$" } }
+        }
+      }
+    },
+    "signsForRoute": { "input": [{ "type": "string" }], "output": { "type": "array", "items": { "type": "string" } } },
+    "listSigns": { "input": [], "output": { "type": "array", "minItems": 14, "items": { "type": "object", "required": ["id", "name", "images", "groupLabel"] } } },
+    "imageIds": { "input": [], "output": { "type": "array", "minItems": 28, "items": { "type": "string" } } }
+  },
+  "error": {
+    "type": "object",
+    "required": ["code", "message"],
+    "properties": { "code": { "enum": ["INVALID_INPUT", "UNKNOWN_SIGN"] }, "message": { "type": "string" } }
+  }
+}

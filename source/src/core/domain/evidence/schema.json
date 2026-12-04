@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EvidenceRegistryContract",
+  "type": "object",
+  "functions": {
+    "getReference": {
+      "input": [
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "title",
+          "year",
+          "authors"
+        ]
+      }
+    },
+    "hasReference": {
+      "input": [
+        {
+          "type": "string"
+        }
+      ],
+      "output": {
+        "type": "boolean"
+      }
+    },
+    "formatVancouver": {
+      "input": [
+        {
+          "type": [
+            "string",
+            "object"
+          ]
+        }
+      ],
+      "output": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "referencesFor": {
+      "input": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "output": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "id",
+            "citation",
+            "typeLabel"
+          ]
+        }
+      }
+    },
+    "auditReferences": {
+      "input": [],
+      "output": {
+        "type": "object",
+        "required": [
+          "ok",
+          "count",
+          "problems"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "UNKNOWN_REFERENCE"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  }
+}

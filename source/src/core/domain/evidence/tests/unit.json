@@ -1,0 +1,54 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "registro íntegro",
+      "fn": "auditReferences",
+      "args": [],
+      "expect": {
+        "ok": true,
+        "problems": []
+      }
+    },
+    {
+      "name": "cantidad de referencias",
+      "fn": "auditReferences",
+      "args": [],
+      "expect": {
+        "count": 43
+      }
+    },
+    {
+      "name": "existe guía MINSAL 2024",
+      "fn": "hasReference",
+      "args": [
+        "MINSAL-2024-BQL"
+      ],
+      "expect": true
+    },
+    {
+      "name": "id desconocido",
+      "fn": "getReference",
+      "args": [
+        "XYZ"
+      ],
+      "expect_error": "UNKNOWN_REFERENCE"
+    },
+    {
+      "name": "formato Vancouver artículo",
+      "fn": "formatVancouver",
+      "args": [
+        "FRANKLIN-2018"
+      ],
+      "expect": "Franklin D, Babl FE, Schlapbach LJ, Oakley E, Craig S, Neutze J, et al. A randomized trial of high-flow oxygen therapy in infants with bronchiolitis. N Engl J Med. 2018;378(12):1121-31. doi:10.1056/NEJMoa1714855"
+    },
+    {
+      "name": "formato Vancouver documento institucional",
+      "fn": "formatVancouver",
+      "args": [
+        "NICE-NG9"
+      ],
+      "expect": "National Institute for Health and Care Excellence. Bronchiolitis in children: diagnosis and management (NICE guideline NG9). London: NICE; 2015 [actualizado 2021 Aug]. Disponible en: https://www.nice.org.uk/guidance/ng9"
+    }
+  ]
+}

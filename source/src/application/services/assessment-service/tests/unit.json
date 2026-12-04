@@ -1,0 +1,432 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "vista Tal moderada",
+      "fn": "viewTal",
+      "args": [
+        {
+          "ageMonths": 4,
+          "rr": 58,
+          "wheeze": 2,
+          "spo2": 93,
+          "retractions": 1
+        }
+      ],
+      "expect": {
+        "kind": "tal",
+        "badge": {
+          "level": "amarillo"
+        },
+        "data": {
+          "total": 6
+        }
+      }
+    },
+    {
+      "name": "vista triage rojo",
+      "fn": "viewTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": true,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          }
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "rojo"
+        },
+        "headline": "Estabilización médica inmediata: no iniciar kinesiterapia"
+      }
+    },
+    {
+      "name": "vista signos vitales",
+      "fn": "viewVitals",
+      "args": [
+        2,
+        {
+          "rr": 62
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "amarillo"
+        }
+      }
+    },
+    {
+      "name": "vista bronquiolitis a domicilio",
+      "fn": "viewBronchiolitis",
+      "args": [
+        {
+          "ageMonths": 5,
+          "spo2": 96
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "verde"
+        },
+        "headline": "Manejo en domicilio con información de alarma"
+      }
+    },
+    {
+      "name": "vista SBO 1a hora",
+      "fn": "viewSbo",
+      "args": [
+        {
+          "stage": "inicial",
+          "ageMonths": 30,
+          "recurrentWheeze": true,
+          "spo2": 93,
+          "rr": 34
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "amarillo"
+        }
+      },
+      "expect_length": {
+        "data.schedule": 0
+      }
+    },
+    {
+      "name": "vista desobstrucción no indicada",
+      "fn": "viewClearance",
+      "args": [
+        {
+          "diagnosis": "bronquiolitis",
+          "severity": "leve",
+          "setting": "ambulatorio"
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "info"
+        }
+      }
+    },
+    {
+      "name": "vista CNAF elegible con flujo",
+      "fn": "viewHfnc",
+      "args": [
+        {
+          "hypoxaemic": true,
+          "failedLowFlow": true,
+          "weightKg": 6
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "amarillo"
+        },
+        "data": {
+          "settings": {
+            "flowLpm": 12
+          }
+        }
+      }
+    },
+    {
+      "name": "vista alta lista",
+      "fn": "viewDischarge",
+      "args": [
+        {
+          "context": "urgencia",
+          "ageMonths": 5,
+          "spo2": 97,
+          "clinicallyStable": true,
+          "adequateIntake": true,
+          "caregiverConfident": true,
+          "socialOk": true,
+          "education": [
+            "red_flags",
+            "follow_up"
+          ]
+        }
+      ],
+      "expect": {
+        "badge": {
+          "level": "verde"
+        }
+      }
+    },
+    {
+      "name": "error de dominio se propaga",
+      "fn": "viewTal",
+      "args": [
+        {
+          "ageMonths": 4
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "bibliografía completa",
+      "fn": "bibliography",
+      "args": [],
+      "expect": null,
+      "expect_length": {
+        "$": 43
+      }
+    },
+    {
+      "name": "resumen requiere pasos",
+      "fn": "buildEncounterSummary",
+      "args": [
+        null
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "preferencias vía puerto mock",
+      "fn": "preferencesRoundTrip",
+      "args": [
+        "$mockPort",
+        "theme",
+        "dark"
+      ],
+      "expect": {
+        "saved": true,
+        "read": "dark",
+        "fallback": "sin-puerto"
+      }
+    },
+    {
+      "name": "vista bronquiolitis adjunta guía por estado",
+      "fn": "viewBronchiolitis",
+      "args": [
+        {
+          "setting": "aps_sapu",
+          "ageMonths": 5,
+          "spo2": 96
+        }
+      ],
+      "expect": {
+        "guidance": {
+          "state": "bql_ambulatoria",
+          "title": "Bronquiolitis manejable en domicilio"
+        }
+      }
+    },
+    {
+      "name": "vista oxígeno iniciado adjunta guía de hipoxemia",
+      "fn": "viewOxygen",
+      "args": [
+        {
+          "condition": "bronquiolitis",
+          "ageMonths": 4,
+          "spo2": 88
+        }
+      ],
+      "expect": {
+        "guidance": {
+          "state": "hipoxemia_o2"
+        }
+      }
+    },
+    {
+      "name": "vista triage sin guía de estado",
+      "fn": "viewTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "redFlags": [],
+          "riskFactors": []
+        }
+      ],
+      "expect": {
+        "guidance": null
+      }
+    },
+    {
+      "name": "guía hospitalaria incluye tratamientos no recomendados (BQL-08)",
+      "fn": "guidanceView",
+      "args": [
+        "bql_hospitalaria"
+      ],
+      "expect_length": {
+        "avoid": 6,
+        "differentials": 2
+      }
+    },
+    {
+      "name": "guía sibilancias sin lista de no recomendados",
+      "fn": "guidanceView",
+      "args": [
+        "sib_grave"
+      ],
+      "expect_length": {
+        "avoid": 0
+      }
+    },
+    {
+      "name": "informe desde la sesión: recomendaciones con diagnóstico, procedimientos y destino por registrar",
+      "fn": "viewReport",
+      "args": [
+        {
+          "views": {
+            "bronchiolitis": {
+              "kind": "bronchiolitis",
+              "badge": {
+                "level": "verde",
+                "label": "Verde · estable"
+              },
+              "headline": "Manejo en domicilio con información de alarma",
+              "details": [
+                "Umbral de SpO2 aplicado: 90%"
+              ],
+              "actions": [],
+              "cautions": [],
+              "citations": [],
+              "data": {
+                "disposition": "alta_domicilio"
+              },
+              "guidance": {
+                "state": "bql_ambulatoria",
+                "title": "Bronquiolitis manejable en domicilio",
+                "differentials": [],
+                "exams": [],
+                "treatment": []
+              }
+            }
+          },
+          "values": {
+            "nombre": "Paciente de prueba"
+          }
+        }
+      ],
+      "expect": {
+        "complete": false,
+        "findings": [
+          {
+            "title": "Bronquiolitis",
+            "headline": "Manejo en domicilio con información de alarma"
+          }
+        ],
+        "guidance": [
+          {
+            "state": "bql_ambulatoria"
+          }
+        ],
+        "sections": [
+          {
+            "rows": [
+              {
+                "display": "Paciente de prueba"
+              },
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {}
+            ]
+          },
+          {},
+          {
+            "rows": [
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {},
+              {
+                "value": null
+              },
+              {},
+              {
+                "value": null
+              },
+              {},
+              {
+                "value": null
+              },
+              {}
+            ]
+          },
+          {}
+        ]
+      }
+    },
+    {
+      "name": "informe vacío sin sesión",
+      "fn": "viewReport",
+      "args": [
+        {}
+      ],
+      "expect": {
+        "complete": false,
+        "findings": [],
+        "guidance": []
+      },
+      "expect_length": {
+        "citations": 4
+      }
+    },
+    {
+      "name": "prellenado desde vistas",
+      "fn": "reportPrefill",
+      "args": [
+        {
+          "bronchiolitis": {
+            "kind": "bronchiolitis",
+            "badge": {
+              "level": "verde",
+              "label": "Verde · estable"
+            },
+            "headline": "Manejo en domicilio con información de alarma",
+            "details": [
+              "Umbral de SpO2 aplicado: 90%"
+            ],
+            "actions": [],
+            "cautions": [],
+            "citations": [],
+            "data": {
+              "disposition": "alta_domicilio"
+            },
+            "guidance": {
+              "state": "bql_ambulatoria",
+              "title": "Bronquiolitis manejable en domicilio",
+              "differentials": [],
+              "exams": [],
+              "treatment": []
+            }
+          },
+          "vitals": {
+            "data": {
+              "rr": {
+                "value": 58
+              },
+              "hr": {
+                "value": 150
+              }
+            }
+          }
+        }
+      ],
+      "expect": {
+        "fr": 58,
+        "fc": 150
+      }
+    }
+  ]
+}

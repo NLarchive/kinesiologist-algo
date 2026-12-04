@@ -1,0 +1,338 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "estable",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          }
+        }
+      ],
+      "expect": {
+        "level": "verde",
+        "kinesiologyAllowedNow": true,
+        "pat": {
+          "category": "estable"
+        }
+      }
+    },
+    {
+      "name": "dificultad respiratoria",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": true,
+            "circulationAbnormal": false
+          }
+        }
+      ],
+      "expect": {
+        "level": "amarillo",
+        "pat": {
+          "category": "dificultad_respiratoria"
+        }
+      }
+    },
+    {
+      "name": "insuficiencia respiratoria",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": true,
+            "breathingAbnormal": true,
+            "circulationAbnormal": false
+          }
+        }
+      ],
+      "expect": {
+        "level": "rojo",
+        "kinesiologyAllowedNow": false,
+        "pat": {
+          "category": "insuficiencia_respiratoria"
+        }
+      }
+    },
+    {
+      "name": "falla cardiopulmonar",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": true,
+            "breathingAbnormal": true,
+            "circulationAbnormal": true
+          }
+        }
+      ],
+      "expect": {
+        "level": "rojo",
+        "pat": {
+          "category": "falla_cardiopulmonar",
+          "abnormalSides": 3
+        }
+      }
+    },
+    {
+      "name": "apnea con TEP normal",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "redFlags": [
+            "apnea"
+          ]
+        }
+      ],
+      "expect": {
+        "level": "rojo",
+        "kinesiologyAllowedNow": false
+      }
+    },
+    {
+      "name": "menor de 3 meses sube a amarillo",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "riskFactors": [
+            "age_under_3_months"
+          ]
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    },
+    {
+      "name": "bandera desconocida",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "redFlags": [
+            "xyz"
+          ]
+        }
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "sin TEP",
+      "fn": "assessTriage",
+      "args": [
+        {}
+      ],
+      "expect_error": "INVALID_INPUT"
+    },
+    {
+      "name": "exposición a humo es factor de riesgo",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "riskFactors": [
+            "smoke_exposure"
+          ]
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    },
+    {
+      "name": "Fiebre: despertar solo con estímulo prolongado",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "febrile_ng143",
+          "redFlags": [
+            "wakes_only_prolonged_stimulation"
+          ]
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    },
+    {
+      "name": "Fiebre: llene capilar aislado",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "febrile_ng143",
+          "redFlags": [
+            "capillary_refill_3s"
+          ]
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    },
+    {
+      "name": "Fiebre: signos de shock prevalecen",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "febrile_ng143",
+          "redFlags": [
+            "capillary_refill_3s",
+            "suspected_shock"
+          ]
+        }
+      ],
+      "expect": {
+        "level": "rojo"
+      }
+    },
+    {
+      "name": "Bronquiolitis primaria: 91 considera derivación",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "bronchiolitis_ng9_primary",
+          "roomAirSpo2": 91
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    },
+    {
+      "name": "Bronquiolitis hospital: 90 sin condiciones no cruza el umbral",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "bronchiolitis_ng9_secondary",
+          "roomAirSpo2": 90,
+          "youngOrUnderlyingCondition": false
+        }
+      ],
+      "expect": {
+        "level": "verde"
+      }
+    },
+    {
+      "name": "Bronquiolitis hospital: 91 en menor de 6 semanas",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "bronchiolitis_ng9_secondary",
+          "roomAirSpo2": 91,
+          "youngOrUnderlyingCondition": true
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    },
+    {
+      "name": "Sibilancias primaria: 91 indica traslado",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "wheeze_gina_2026",
+          "roomAirSpo2": 91
+        }
+      ],
+      "expect": {
+        "level": "rojo"
+      }
+    },
+    {
+      "name": "Sibilancias primaria: 92 no cruza el umbral",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "wheeze_gina_2026",
+          "roomAirSpo2": 92
+        }
+      ],
+      "expect": {
+        "level": "verde"
+      }
+    },
+    {
+      "name": "Comparador MINSAL: 93 es criterio de hospitalización",
+      "fn": "assessTriage",
+      "args": [
+        {
+          "pat": {
+            "appearanceAbnormal": false,
+            "breathingAbnormal": false,
+            "circulationAbnormal": false
+          },
+          "conditionContext": "bronchiolitis_minsal_2024",
+          "roomAirSpo2": 93
+        }
+      ],
+      "expect": {
+        "level": "amarillo"
+      }
+    }
+  ]
+}

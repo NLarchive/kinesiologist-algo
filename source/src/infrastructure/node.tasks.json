@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "template_type": "project_task_template",
+  "version": "3.3",
+  "description": "Subgrafo ring 2 (infraestructura): adaptadores y herramientas atómicas.",
+  "enums": {
+    "status": [
+      "Not Started",
+      "In Progress",
+      "Blocked",
+      "In Review",
+      "Done",
+      "Cancelled"
+    ],
+    "project_status": [
+      "Not Started",
+      "Planning",
+      "In Progress",
+      "On Hold",
+      "Completed",
+      "Cancelled"
+    ],
+    "priority": [
+      "Critical",
+      "High",
+      "Medium",
+      "Low"
+    ],
+    "complexity": [
+      "Very Low",
+      "Low",
+      "Medium",
+      "High",
+      "Very High"
+    ],
+    "dependency_type": [
+      "FS",
+      "SS",
+      "FF",
+      "SF"
+    ],
+    "risk_probability": [
+      "Low",
+      "Medium",
+      "High"
+    ],
+    "risk_impact": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_score": [
+      "Low",
+      "Medium",
+      "High",
+      "Critical"
+    ],
+    "risk_status": [
+      "Open",
+      "Mitigated",
+      "Closed"
+    ],
+    "change_status": [
+      "Pending",
+      "Approved",
+      "Rejected"
+    ],
+    "milestone_status": [
+      "Not Started",
+      "In Progress",
+      "Achieved",
+      "Missed"
+    ],
+    "sprint_status": [
+      "Not Started",
+      "Active",
+      "Completed"
+    ],
+    "worker_role": [
+      "Project Manager",
+      "Developer",
+      "Designer",
+      "QA Engineer",
+      "DevOps",
+      "Business Analyst",
+      "Stakeholder",
+      "Other"
+    ],
+    "unit_kind": [
+      "unit",
+      "organ",
+      "registry",
+      "gateway"
+    ],
+    "interface_type": [
+      "api",
+      "cli",
+      "ui",
+      "internal"
+    ],
+    "transport_type": [
+      "function",
+      "http",
+      "cli",
+      "ipc"
+    ],
+    "unit_status": [
+      "planned",
+      "active_development",
+      "stable",
+      "deprecated"
+    ],
+    "hex_ring": [
+      "core/domain",
+      "core/ports",
+      "infrastructure/adapters",
+      "infrastructure/tools",
+      "application/services",
+      "application/agents",
+      "gateway/api",
+      "gateway/cli",
+      "ui",
+      "workflows"
+    ],
+    "unit_slot_role": [
+      "contract",
+      "manifest",
+      "implementation",
+      "tests",
+      "state",
+      "prompt",
+      "ui-companion",
+      "registry"
+    ]
+  },
+  "project": {
+    "name": "Anillo de infraestructura",
+    "parent_project": "Kine Urgencia Lactantes — algoritmos basados en evidencia",
+    "start_date": "2026-12-03",
+    "end_date": "2027-03-31",
+    "status": "Completed",
+    "timezone": "America/Santiago",
+    "currency": "CLP",
+    "project_manager": {
+      "name": "Dueño/a del proyecto (por designar)",
+      "email": ""
+    }
+  },
+  "tasks": [
+    {
+      "task_id": 1,
+      "task_key": "INFRA-01",
+      "task_name": "Adaptador web-storage (implementa ports.storage_port)",
+      "description": "localStorage con respaldo en memoria y try/catch; rechaza claves que no sean pref.*.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1.5,
+      "actual_hours": 1.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Infrastructure",
+      "subcategory_name": "",
+      "target_unit": "infra.web_storage_adapter",
+      "path_node_id": "src/infrastructure/adapters/web-storage-adapter",
+      "unit_bindings": {
+        "unit_path": "src/infrastructure/adapters/web-storage-adapter",
+        "slot_paths": {
+          "contract": "src/infrastructure/adapters/web-storage-adapter/schema.json",
+          "manifest": "src/infrastructure/adapters/web-storage-adapter/manifest.json",
+          "implementation": "src/infrastructure/adapters/web-storage-adapter/main.js",
+          "tests": "src/infrastructure/adapters/web-storage-adapter/tests/unit.json"
+        },
+        "depends_on_units": [
+          "ports.storage_port"
+        ]
+      },
+      "tags": [
+        "ring-2",
+        "adapter"
+      ],
+      "related_paths": [
+        "src/infrastructure/adapters/web-storage-adapter"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/infrastructure/adapters/web-storage-adapter"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit infra.web_storage_adapter"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos y prueba de contrato del puerto pasan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Implementa get/set/remove/keys",
+        "Nunca persiste datos clínicos",
+        "Degrada a memoria si storage falla"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 2,
+      "task_key": "INFRA-02",
+      "task_name": "Herramienta validador JSON Schema",
+      "description": "Subconjunto draft 2020-12 sin dependencias; usado por el runner de contratos y el workflow.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1.5,
+      "actual_hours": 1.5,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": true,
+      "category_name": "Infrastructure",
+      "subcategory_name": "",
+      "target_unit": "infra.schema_validator",
+      "path_node_id": "src/infrastructure/tools/schema-validator",
+      "unit_bindings": {
+        "unit_path": "src/infrastructure/tools/schema-validator",
+        "slot_paths": {
+          "contract": "src/infrastructure/tools/schema-validator/schema.json",
+          "manifest": "src/infrastructure/tools/schema-validator/manifest.json",
+          "implementation": "src/infrastructure/tools/schema-validator/main.js",
+          "tests": "src/infrastructure/tools/schema-validator/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-2",
+        "tool"
+      ],
+      "related_paths": [
+        "src/infrastructure/tools/schema-validator"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/infrastructure/tools/schema-validator"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit infra.schema_validator"
+        ],
+        "expected_outputs": [],
+        "success_signal": "Casos pasan",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "type/enum/required/properties/additionalProperties/items/anyOf/min/max"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    },
+    {
+      "task_id": 3,
+      "task_key": "INFRA-03",
+      "task_name": "Herramienta constructor estático (dist/)",
+      "description": "Copia los anillos servidos al navegador preservando rutas, excluye tests/contratos.",
+      "start_date": "2026-12-03",
+      "end_date": "2026-12-03",
+      "due_date": "2026-12-03",
+      "priority": "High",
+      "status": "Done",
+      "progress_percentage": 100,
+      "estimated_hours": 1,
+      "actual_hours": 1,
+      "complexity": "Medium",
+      "blocker_reason": "",
+      "sprint_name": "Sprint 1 — Construcción",
+      "reviewer": {
+        "name": "Kinesiólogo/a responsable clínico (por designar)",
+        "email": ""
+      },
+      "is_critical_path": false,
+      "category_name": "Infrastructure",
+      "subcategory_name": "",
+      "target_unit": "infra.static_builder",
+      "path_node_id": "src/infrastructure/tools/static-builder",
+      "unit_bindings": {
+        "unit_path": "src/infrastructure/tools/static-builder",
+        "slot_paths": {
+          "contract": "src/infrastructure/tools/static-builder/schema.json",
+          "manifest": "src/infrastructure/tools/static-builder/manifest.json",
+          "implementation": "src/infrastructure/tools/static-builder/main.js",
+          "tests": "src/infrastructure/tools/static-builder/tests/unit.json"
+        },
+        "depends_on_units": []
+      },
+      "tags": [
+        "ring-2",
+        "tool",
+        "build"
+      ],
+      "related_paths": [
+        "src/infrastructure/tools/static-builder"
+      ],
+      "execution_context": {
+        "mode": "standard",
+        "working_directory": ".",
+        "tools_required": [
+          "node"
+        ],
+        "output_artifacts": [
+          "src/infrastructure/tools/static-builder"
+        ]
+      },
+      "verification": {
+        "strategy": "test",
+        "commands": [
+          "node tools/run-tests.mjs --unit infra.static_builder",
+          "node tools/build.mjs"
+        ],
+        "expected_outputs": [],
+        "success_signal": "dist/ generado con la PWA completa",
+        "evidence": {
+          "result": "pass",
+          "date": "2026-12-03",
+          "report": "reports/verify-latest.json"
+        }
+      },
+      "assigned_workers": [
+        {
+          "name": "Claude (agente de desarrollo)",
+          "email": "",
+          "role": "Developer",
+          "worker_id": "claude-agent"
+        }
+      ],
+      "acceptance_criteria": [
+        "Excluye tests y schema/manifest",
+        "Redirección raíz a la PWA"
+      ],
+      "dependencies": [],
+      "parent_task_id": 0,
+      "subtasks": [],
+      "attachments": [],
+      "links": [],
+      "comments": []
+    }
+  ],
+  "required_fields": [
+    "project.name",
+    "project.start_date",
+    "project.end_date",
+    "project.status",
+    "project.timezone",
+    "project.currency",
+    "project.project_manager",
+    "tasks[].task_id",
+    "tasks[].task_name",
+    "tasks[].start_date",
+    "tasks[].end_date",
+    "tasks[].due_date",
+    "tasks[].priority",
+    "tasks[].status",
+    "tasks[].progress_percentage"
+  ],
+  "optional_fields": [
+    "project.description",
+    "project.budget",
+    "project.budget_spent",
+    "project.stakeholders",
+    "project.tags",
+    "project.milestones",
+    "project.sprints",
+    "project.risks",
+    "project.change_log",
+    "project.closure",
+    "project_structure",
+    "unit_registry",
+    "tasks[].description",
+    "tasks[].acceptance_criteria",
+    "tasks[].category_name",
+    "tasks[].subcategory_name",
+    "tasks[].target_unit",
+    "tasks[].path_node_id",
+    "tasks[].unit_bindings",
+    "tasks[].sprint_name",
+    "tasks[].complexity",
+    "tasks[].blocker_reason",
+    "tasks[].estimated_hours",
+    "tasks[].actual_hours",
+    "tasks[].is_critical_path",
+    "tasks[].tags",
+    "tasks[].related_paths",
+    "tasks[].execution_context",
+    "tasks[].verification",
+    "tasks[].assigned_workers",
+    "tasks[].reviewer",
+    "tasks[].dependencies",
+    "tasks[].subtasks",
+    "tasks[].attachments",
+    "tasks[].links",
+    "tasks[].comments",
+    "categories",
+    "workers",
+    "tasks[].task_key",
+    "tasks[].child_graph",
+    "tasks[].needs_human",
+    "tasks[].help_needed",
+    "tasks[].how_to_complete",
+    "tasks[].verification.evidence",
+    "parent_link",
+    "definition_of_done"
+  ],
+  "navigation": {
+    "rootModule": "src/infrastructure/node.tasks.json",
+    "modules": [
+      {
+        "path": "src/infrastructure/node.tasks.json",
+        "label": "Infraestructura",
+        "name": "Anillo de infraestructura",
+        "taskIds": [
+          1,
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "parent_link": {
+    "graph": "node.tasks.json",
+    "task_id": 4,
+    "note": "Al cerrar todas las tareas de este subgrafo, marcar la tarea padre como Done (lo verifica tools/check-task-graph.mjs)."
+  }
+}

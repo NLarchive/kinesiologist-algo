@@ -1,0 +1,417 @@
+{
+  "$schema": "../evidence/claims.schema.json",
+  "unit": "core.encounter_report",
+  "file": "src/core/domain/encounter-report/main.js",
+  "policy": "src/core/domain/evidence/claims-policy.json",
+  "claims": [
+    {
+      "id": "REP-01",
+      "section": "Informe › identificación del paciente",
+      "statement": "El formulario registra la identificación mínima del art. 6(a) de Decreto 41. Usa como catálogo de entrada los códigos publicados por DEIS en las tablas consultadas para sexo biológico y previsión, y ofrece sexo registral opcional con el catálogo FHIR de referencia. Las opciones legadas ambiguas se conservan para lectura sin asignarles un código.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim REP-01",
+        "symbol": "PATIENT"
+      },
+      "tests": [
+        "core.encounter_report#informe vacío: 4 secciones DS 41, 28 variables obligatorias (3 con valor por defecto)",
+        "core.encounter_report#identificación del paciente: 10 variables del art. 6 a)",
+        "core.encounter_report#sin documento: número no obligatorio",
+        "core.encounter_report#Catálogo DEIS conserva código ambiguo legado y normaliza códigos inequívocos"
+      ],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6, letra a",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.bcn.cl/leychile/navegar?idNorma=1046753&idParte=9319529",
+          "scope": "Ficha clínica en Chile, requisitos mínimos",
+          "note": "El mínimo de identificación está en la norma nacional. Las opciones concretas y sus catálogos dependen del estándar aplicable y de la institución."
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "locator": "Estándar de identificación de personas",
+          "verification": "secondary",
+          "agreement": "agrees",
+          "checked": "2026-12-03",
+          "note": "DEIS publica la norma y sus actualizaciones. Confirmar versión y códigos vigentes contra los conjuntos de datos aplicables y los catálogos institucionales antes de validarlos.",
+          "locator_url": "https://deis.minsal.cl/norma-tecnica-n231-estandares-de-informacion-en-salud/"
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "comparator",
+          "verification": "primary-text",
+          "agreement": "differs",
+          "locator": "EIS v0.2.0, CodeSystem-eis-PrevisiondeSalud-CS",
+          "locator_url": "https://build.fhir.org/ig/Minsal-CL/eis/CodeSystem-eis-PrevisiondeSalud-CS.json.html",
+          "checked": "2026-12-04",
+          "scope": "Compilación continua FHIR del catálogo de previsión EIS 0.2.0",
+          "note": "La compilación FHIR v0.2.0 tiene códigos distintos. Se conserva para comparación, fuera del catálogo base de la aplicación."
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "locator": "Datos de previsión, tabla PrevisionCodigo",
+          "locator_url": "https://deis.minsal.cl/norma-eis-estandares-de-datos-de-la-persona-prevision/",
+          "scope": "Catálogo oficial publicado por DEIS, separado del borrador FHIR",
+          "checked": "2026-12-04",
+          "note": "La tabla DEIS consultada publica 1, 2, 3, 4, 5, 96 y 99. Se adopta este catálogo en el formulario."
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "locator": "Datos demográficos, tabla Sexo Biológico",
+          "locator_url": "https://deis.minsal.cl/norma-eis-estandares-de-datos-de-la-persona-datos-demograficos/",
+          "scope": "Catálogo oficial publicado por DEIS, separado del borrador FHIR",
+          "checked": "2026-12-04",
+          "note": "La tabla DEIS consultada publica 1, 2, 3, 93 y 99. Se adopta este catálogo en el formulario."
+        },
+        {
+          "ref": "MINSAL-NT231-2023",
+          "role": "supporting",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "locator": "CodeSystem Sexo Registral, EIS v0.2.0",
+          "locator_url": "https://build.fhir.org/ig/Minsal-CL/eis/branches/master/CodeSystem-eis-SexoRegistral-CS.json.html",
+          "scope": "Catálogo de referencia FHIR de compilación continua. Campo opcional del producto.",
+          "checked": "2026-12-04"
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "local",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Modificación del DS 41/2012 o de la Ley 20.584",
+          "Normativa institucional del registro clínico"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      },
+      "notes": "La conformidad de una integración institucional y la migración a otro catálogo se verifican por separado en CORE-23."
+    },
+    {
+      "id": "REP-02",
+      "section": "Informe › ficha y prestador",
+      "statement": "Número identificador de la ficha y nombre completo del prestador con su RUN/RUT (art. 6 b); identificación del profesional que atiende (nombre, RUN, título).",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim REP-02",
+        "symbol": "RECORD"
+      },
+      "tests": [
+        "core.encounter_report#informe completo"
+      ],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6 letra b)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        },
+        {
+          "ref": "MINSAL-FHIR-URG-2026",
+          "role": "supporting",
+          "locator": "Perfil «Prestador Profesional» (título profesional)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "local",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Modificación del DS 41/2012 o de la Ley 20.584",
+          "Normativa institucional del registro clínico"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "REP-03",
+      "section": "Informe › registro de la atención",
+      "statement": "El artículo 6(c) del Decreto 41 exige un registro clínico cronológico y fechado que incluye anamnesis, evolución, indicaciones, procedimientos y derivaciones. Categorización de urgencia y tipo de egreso se muestran como campos del formulario basados en una referencia de interoperabilidad FHIR en borrador.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim REP-03",
+        "symbol": "CARE"
+      },
+      "tests": [
+        "core.encounter_report#informe completo",
+        "core.encounter_report#diagnóstico otro exige texto"
+      ],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6, letra c",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "locator_url": "https://www.bcn.cl/leychile/navegar?idNorma=1046753&idParte=9319529",
+          "scope": "Ficha clínica en Chile, requisitos mínimos",
+          "note": "El art. 6(c) define el registro mínimo. La obligación recae sobre la ficha clínica; el formulario es un registro de la atención y no sustituye todos sus documentos."
+        },
+        {
+          "ref": "MINSAL-FHIR-URG-2026",
+          "role": "supporting",
+          "locator": "Alcance, especificación de eventos y aviso de compilación continua (v0.1.1)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "note": "La página de compilación continua v0.1.1 indica que no es publicación autorizada. Usar como referencia de interoperabilidad; el mínimo legal se fundamenta por separado en el art. 6(c).",
+          "locator_url": "https://build.fhir.org/ig/Minsal-CL/IG_Urgencia/"
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "local",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Modificación del DS 41/2012 o de la Ley 20.584",
+          "Normativa institucional del registro clínico",
+          "Publicación oficial de la guía FHIR de urgencia"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo del texto original y de la implementación.",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "REP-04",
+      "section": "Informe › decisiones del paciente",
+      "statement": "Registrar decisiones del paciente o su representante: consentimiento informado, rechazo de tratamiento, alta voluntaria y requerimientos culturales/religiosos (art. 6 d); el rechazo exige detalle.",
+      "type": "definition",
+      "value": null,
+      "code": {
+        "marker": "@claim REP-04",
+        "symbol": "DECISIONS"
+      },
+      "tests": [
+        "core.encounter_report#rechazo exige detalle"
+      ],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6 letra d)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "national",
+        "strength": null
+      },
+      "stability": "local",
+      "review": {
+        "interval_months": 12,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2027-12-03",
+        "triggers": [
+          "Modificación del DS 41/2012 o de la Ley 20.584",
+          "Normativa institucional del registro clínico"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "REP-05",
+      "section": "Informe › códigos CIE-10",
+      "statement": "J21.0 bronquiolitis por VRS, J21.1 por metapneumovirus, J21.8 por otros microorganismos, J21.9 no especificada, R06.2 sibilancias, J45.9 asma no especificada.",
+      "type": "reference-data",
+      "value": null,
+      "code": {
+        "marker": "@claim REP-05",
+        "symbol": "ICD10"
+      },
+      "tests": [
+        "core.encounter_report#CIE-10 J21.0 se muestra con código"
+      ],
+      "sources": [
+        {
+          "ref": "WHO-ICD10-2019",
+          "role": "primary",
+          "locator": "Bloque J20–J22, categoría J21",
+          "locator_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=J21",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Identificadores y etiquetas de la clasificación oficial CIE-10, versión OMS 2019",
+          "note": "Se verificaron las cuatro subcategorías J21 que usa el catálogo."
+        },
+        {
+          "ref": "WHO-ICD10-2019",
+          "role": "supporting",
+          "locator": "Bloque J40–J47, categoría J45",
+          "locator_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=J45",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Identificadores y etiquetas de la clasificación oficial CIE-10, versión OMS 2019",
+          "note": "Confirma el código J45.9."
+        },
+        {
+          "ref": "WHO-ICD10-2019",
+          "role": "supporting",
+          "locator": "Bloque R00–R09, categoría R06",
+          "locator_url": "https://icd.who.int/browse10/2019/en/GetConcept?ConceptId=R00.0",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-04",
+          "scope": "Identificadores y etiquetas de la clasificación oficial CIE-10, versión OMS 2019",
+          "note": "Confirma el código R06.2."
+        }
+      ],
+      "evidence": {
+        "standard": "international",
+        "strength": null
+      },
+      "stability": "stable",
+      "review": {
+        "interval_months": 36,
+        "last_reviewed": "2026-12-04",
+        "next_due": "2029-12-04",
+        "triggers": [
+          "Adopción de CIE-11 en Chile"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "by": "Codex (revisión documental)",
+        "date": "2026-12-04",
+        "method": "Cotejo del catálogo contra las entradas J21, J45 y R06 de la OMS."
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    },
+    {
+      "id": "REP-06",
+      "section": "Informe › prellenado y completitud",
+      "statement": "El informe prellena FR, FC y Tal con las mediciones de la sesión. Las recomendaciones se conservan como hallazgos; el profesional consigna diagnóstico, procedimientos realizados y destino efectivo. Se listan las variables obligatorias faltantes y el borrador permanece solo en memoria.",
+      "type": "design-decision",
+      "value": null,
+      "code": {
+        "marker": "@claim REP-06",
+        "symbol": "prefillFromResults"
+      },
+      "tests": [
+        "core.encounter_report#prefill desde bronquiolitis a domicilio",
+        "core.encounter_report#prefill desde SBO con traslado y oxígeno",
+        "core.encounter_report#informe vacío: 4 secciones DS 41, 28 variables obligatorias (3 con valor por defecto)"
+      ],
+      "sources": [
+        {
+          "ref": "DECRETO-41-2012",
+          "role": "primary",
+          "locator": "Art. 6 (contenido mínimo) y art. 5 (registro claro y ordenado)",
+          "verification": "primary-text",
+          "agreement": "agrees",
+          "checked": "2026-12-03"
+        }
+      ],
+      "evidence": {
+        "standard": "design",
+        "strength": null
+      },
+      "stability": "design",
+      "review": {
+        "interval_months": 24,
+        "last_reviewed": "2026-12-03",
+        "next_due": "2028-12-03",
+        "triggers": [
+          "Retroalimentación del piloto",
+          "Revisión institucional (ROOT-15)"
+        ]
+      },
+      "validation": {
+        "status": "validated",
+        "method": "Cotejo asistido contra el texto de la fuente (guía, apéndice o resumen); ver verification de cada fuente",
+        "by": "Claude (agente)",
+        "date": "2026-12-03"
+      },
+      "clinical_review": {
+        "status": "pending",
+        "reviewer": null,
+        "date": null,
+        "comments": null
+      }
+    }
+  ]
+}

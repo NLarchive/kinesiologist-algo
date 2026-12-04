@@ -1,0 +1,73 @@
+{
+  "id": "app.assessment_service",
+  "name": "Assessment service",
+  "version": "1.0.0",
+  "type": "unit",
+  "layer": "application/services",
+  "description": "Casos de uso: orquesta algoritmos de dominio y entrega modelos de vista con bibliografía.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "viewTriage",
+    "viewTal",
+    "viewBronchiolitis",
+    "viewSbo",
+    "viewClearance",
+    "viewOxygen",
+    "viewHfnc",
+    "viewHfncResponse",
+    "viewDischarge",
+    "viewVitals",
+    "viewTalCompare",
+    "bibliography",
+    "buildEncounterSummary",
+    "preferencesRoundTrip",
+    "createAssessmentService",
+    "catalog",
+    "DISCLAIMER"
+  ],
+  "relations": [
+    {
+      "kind": "depends_on",
+      "ref": "core.evidence"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.vital_signs"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.tal_score"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.triage"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.bronchiolitis_pathway"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.sbo_pathway"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.airway_clearance"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.oxygen_therapy"
+    },
+    {
+      "kind": "depends_on",
+      "ref": "core.discharge"
+    },
+    {
+      "kind": "calls_port",
+      "ref": "ports.storage_port"
+    }
+  ],
+  "lifecycle": "stable"
+}

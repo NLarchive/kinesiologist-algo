@@ -1,0 +1,17 @@
+{
+  "id": "infra.schema_validator",
+  "name": "JSON Schema subset validator",
+  "version": "1.0.0",
+  "type": "tool",
+  "layer": "infrastructure/tools",
+  "description": "Validador JSON Schema (subconjunto draft 2020-12) sin dependencias.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "validate",
+    "assertValid"
+  ],
+  "relations": [],
+  "lifecycle": "stable"
+}

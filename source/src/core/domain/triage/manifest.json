@@ -1,0 +1,32 @@
+{
+  "id": "core.triage",
+  "name": "Initial triage and red flags",
+  "version": "1.1.0",
+  "type": "unit",
+  "layer": "core/domain",
+  "description": "Triángulo de Evaluación Pediátrica + banderas rojas (NICE NG9, MINSAL 2024); define si la kinesiterapia puede iniciarse.",
+  "entry": "main.js",
+  "contracts": "schema.json",
+  "tests": "tests/unit.json",
+  "exports": [
+    "CITATIONS",
+    "RED_FLAGS",
+    "RISK_FACTORS",
+    "PAT_LABELS",
+    "classifyPAT",
+    "assessTriage"
+  ],
+  "relations": [],
+  "lifecycle": "stable",
+  "citations": [
+    "DIECKMANN-2010",
+    "HORECZKO-2013",
+    "FERNANDEZ-2017",
+    "NICE-NG9",
+    "PREDICT-2025",
+    "GINA-2025",
+    "MINSAL-2024-BQL",
+    "NICE-NG143",
+    "GINA-2026"
+  ]
+}

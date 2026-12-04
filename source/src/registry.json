@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "graph_version": "1.0.0",
+  "architecture": "Hexagonal DDD atomic units (template v3.3) — static PWA, zero runtime dependencies",
+  "component_schema": {
+    "required_slots": [
+      "schema.json",
+      "manifest.json",
+      "main.js",
+      "tests/unit.json"
+    ],
+    "port_slots": [
+      "schema.json",
+      "manifest.json"
+    ]
+  },
+  "dependency_rules": {
+    "core/domain": [],
+    "core/ports": [
+      "core/domain"
+    ],
+    "infrastructure/adapters": [
+      "core/ports"
+    ],
+    "infrastructure/tools": [],
+    "application/services": [
+      "core/domain",
+      "core/ports"
+    ],
+    "application/agents": [
+      "application/services",
+      "core/ports"
+    ],
+    "gateway/api": [
+      "application/services"
+    ],
+    "gateway/cli": [
+      "application/services"
+    ],
+    "ui": [
+      "gateway/api",
+      "application/services"
+    ],
+    "workflows": [
+      "application/services",
+      "gateway/api",
+      "infrastructure/tools"
+    ]
+  },
+  "node_builtins_allowed": [
+    "infrastructure/tools",
+    "gateway/cli",
+    "workflows"
+  ],
+  "composition_roots": [
+    {
+      "file": "src/ui/pwa/composition-root.js",
+      "may_import": [
+        "infrastructure/adapters"
+      ],
+      "reason": "Único punto que inyecta el adaptador concreto en el puerto (regla Single Composition Root)."
+    }
+  ],
+  "units": [
+    {
+      "id": "core.evidence",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/evidence",
+      "manifest": "src/core/domain/evidence/manifest.json",
+      "contract": "src/core/domain/evidence/schema.json",
+      "entry": "src/core/domain/evidence/main.js",
+      "tests": "src/core/domain/evidence/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.vital_signs",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/vital-signs",
+      "manifest": "src/core/domain/vital-signs/manifest.json",
+      "contract": "src/core/domain/vital-signs/schema.json",
+      "entry": "src/core/domain/vital-signs/main.js",
+      "tests": "src/core/domain/vital-signs/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.tal_score",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/tal-score",
+      "manifest": "src/core/domain/tal-score/manifest.json",
+      "contract": "src/core/domain/tal-score/schema.json",
+      "entry": "src/core/domain/tal-score/main.js",
+      "tests": "src/core/domain/tal-score/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.triage",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/triage",
+      "manifest": "src/core/domain/triage/manifest.json",
+      "contract": "src/core/domain/triage/schema.json",
+      "entry": "src/core/domain/triage/main.js",
+      "tests": "src/core/domain/triage/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.bronchiolitis_pathway",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/bronchiolitis-pathway",
+      "manifest": "src/core/domain/bronchiolitis-pathway/manifest.json",
+      "contract": "src/core/domain/bronchiolitis-pathway/schema.json",
+      "entry": "src/core/domain/bronchiolitis-pathway/main.js",
+      "tests": "src/core/domain/bronchiolitis-pathway/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.sbo_pathway",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/sbo-pathway",
+      "manifest": "src/core/domain/sbo-pathway/manifest.json",
+      "contract": "src/core/domain/sbo-pathway/schema.json",
+      "entry": "src/core/domain/sbo-pathway/main.js",
+      "tests": "src/core/domain/sbo-pathway/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.airway_clearance",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/airway-clearance",
+      "manifest": "src/core/domain/airway-clearance/manifest.json",
+      "contract": "src/core/domain/airway-clearance/schema.json",
+      "entry": "src/core/domain/airway-clearance/main.js",
+      "tests": "src/core/domain/airway-clearance/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.oxygen_therapy",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/oxygen-therapy",
+      "manifest": "src/core/domain/oxygen-therapy/manifest.json",
+      "contract": "src/core/domain/oxygen-therapy/schema.json",
+      "entry": "src/core/domain/oxygen-therapy/main.js",
+      "tests": "src/core/domain/oxygen-therapy/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.discharge",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/discharge",
+      "manifest": "src/core/domain/discharge/manifest.json",
+      "contract": "src/core/domain/discharge/schema.json",
+      "entry": "src/core/domain/discharge/main.js",
+      "tests": "src/core/domain/discharge/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.clinical_guidance",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/clinical-guidance",
+      "manifest": "src/core/domain/clinical-guidance/manifest.json",
+      "contract": "src/core/domain/clinical-guidance/schema.json",
+      "entry": "src/core/domain/clinical-guidance/main.js",
+      "tests": "src/core/domain/clinical-guidance/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.clinical_signs",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/clinical-signs",
+      "manifest": "src/core/domain/clinical-signs/manifest.json",
+      "contract": "src/core/domain/clinical-signs/schema.json",
+      "entry": "src/core/domain/clinical-signs/main.js",
+      "tests": "src/core/domain/clinical-signs/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "core.encounter_report",
+      "kind": "unit",
+      "layer": "core/domain",
+      "path": "src/core/domain/encounter-report",
+      "manifest": "src/core/domain/encounter-report/manifest.json",
+      "contract": "src/core/domain/encounter-report/schema.json",
+      "entry": "src/core/domain/encounter-report/main.js",
+      "tests": "src/core/domain/encounter-report/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "ports.storage_port",
+      "kind": "unit",
+      "layer": "core/ports",
+      "path": "src/core/ports/storage-port",
+      "manifest": "src/core/ports/storage-port/manifest.json",
+      "contract": "src/core/ports/storage-port/schema.json",
+      "entry": null,
+      "tests": null,
+      "lifecycle": "stable"
+    },
+    {
+      "id": "infra.web_storage_adapter",
+      "kind": "tool",
+      "layer": "infrastructure/adapters",
+      "path": "src/infrastructure/adapters/web-storage-adapter",
+      "manifest": "src/infrastructure/adapters/web-storage-adapter/manifest.json",
+      "contract": "src/infrastructure/adapters/web-storage-adapter/schema.json",
+      "entry": "src/infrastructure/adapters/web-storage-adapter/main.js",
+      "tests": "src/infrastructure/adapters/web-storage-adapter/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "infra.schema_validator",
+      "kind": "tool",
+      "layer": "infrastructure/tools",
+      "path": "src/infrastructure/tools/schema-validator",
+      "manifest": "src/infrastructure/tools/schema-validator/manifest.json",
+      "contract": "src/infrastructure/tools/schema-validator/schema.json",
+      "entry": "src/infrastructure/tools/schema-validator/main.js",
+      "tests": "src/infrastructure/tools/schema-validator/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "infra.static_builder",
+      "kind": "tool",
+      "layer": "infrastructure/tools",
+      "path": "src/infrastructure/tools/static-builder",
+      "manifest": "src/infrastructure/tools/static-builder/manifest.json",
+      "contract": "src/infrastructure/tools/static-builder/schema.json",
+      "entry": "src/infrastructure/tools/static-builder/main.js",
+      "tests": "src/infrastructure/tools/static-builder/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "app.assessment_service",
+      "kind": "unit",
+      "layer": "application/services",
+      "path": "src/application/services/assessment-service",
+      "manifest": "src/application/services/assessment-service/manifest.json",
+      "contract": "src/application/services/assessment-service/schema.json",
+      "entry": "src/application/services/assessment-service/main.js",
+      "tests": "src/application/services/assessment-service/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "gateway.kine_cli",
+      "kind": "gateway",
+      "layer": "gateway/cli",
+      "path": "src/gateway/cli/kine-cli",
+      "manifest": "src/gateway/cli/kine-cli/manifest.json",
+      "contract": "src/gateway/cli/kine-cli/schema.json",
+      "entry": "src/gateway/cli/kine-cli/main.js",
+      "tests": "src/gateway/cli/kine-cli/tests/unit.json",
+      "lifecycle": "stable"
+    },
+    {
+      "id": "ui.pwa",
+      "kind": "unit",
+      "layer": "ui",
+      "path": "src/ui/pwa",
+      "manifest": "src/ui/pwa/manifest.json",
+      "contract": "src/ui/pwa/schema.json",
+      "entry": "src/ui/pwa/app.js",
+      "tests": "src/ui/pwa/tests/ui.json",
+      "lifecycle": "active_development"
+    },
+    {
+      "id": "workflows.urgent_care_encounter",
+      "kind": "organ",
+      "layer": "workflows",
+      "path": "src/workflows/urgent-care-encounter",
+      "manifest": "src/workflows/urgent-care-encounter/manifest.json",
+      "contract": "src/workflows/urgent-care-encounter/schema.json",
+      "entry": "src/workflows/urgent-care-encounter/main.js",
+      "tests": "src/workflows/urgent-care-encounter/tests/e2e.json",
+      "lifecycle": "stable"
+    }
+  ]
+}

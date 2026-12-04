@@ -1,0 +1,58 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "incluye la PWA y el dominio",
+      "fn": "planBuild",
+      "args": [
+        "."
+      ],
+      "expect": null,
+      "expect_contains": [
+        "src/ui/pwa/index.html",
+        "src/ui/pwa/sw.js",
+        "src/core/domain/tal-score/main.js",
+        "src/application/services/assessment-service/main.js"
+      ]
+    },
+    {
+      "name": "excluye tests y contratos",
+      "fn": "planBuild",
+      "args": [
+        "."
+      ],
+      "expect": null,
+      "expect_not_contains": [
+        "src/core/domain/tal-score/schema.json",
+        "src/core/domain/tal-score/tests/unit.json",
+        "src/ui/node.tasks.json"
+      ]
+    },
+    {
+      "name": "raíz inexistente",
+      "fn": "planBuild",
+      "args": [
+        "./no-existe"
+      ],
+      "expect_error": "MISSING_PATH"
+    },
+    {
+      "name": "rechaza limpiar la raíz del proyecto",
+      "fn": "build",
+      "args": [{ "root": ".", "outDir": "." }],
+      "expect_error": "UNSAFE_OUTPUT"
+    },
+    {
+      "name": "rechaza limpiar el árbol de código",
+      "fn": "build",
+      "args": [{ "root": ".", "outDir": "src" }],
+      "expect_error": "UNSAFE_OUTPUT"
+    },
+    {
+      "name": "rechaza destinos externos aunque sean relativos",
+      "fn": "build",
+      "args": [{ "root": ".", "outDir": "../dist" }],
+      "expect_error": "UNSAFE_OUTPUT"
+    }
+  ]
+}

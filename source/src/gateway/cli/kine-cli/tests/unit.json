@@ -1,0 +1,107 @@
+{
+  "runner": "node tools/run-tests.mjs",
+  "cases": [
+    {
+      "name": "tal ok",
+      "fn": "run",
+      "args": [
+        [
+          "tal",
+          "{\"ageMonths\": 4, \"rr\": 58, \"wheeze\": 2, \"spo2\": 93, \"retractions\": 1}"
+        ]
+      ],
+      "expect": {
+        "code": 0
+      }
+    },
+    {
+      "name": "comando desconocido",
+      "fn": "run",
+      "args": [
+        [
+          "xyz"
+        ]
+      ],
+      "expect": {
+        "code": 1
+      }
+    },
+    {
+      "name": "JSON inválido",
+      "fn": "run",
+      "args": [
+        [
+          "tal",
+          "{no-json"
+        ]
+      ],
+      "expect": {
+        "code": 1
+      }
+    },
+    {
+      "name": "entrada rechazada",
+      "fn": "run",
+      "args": [
+        [
+          "tal",
+          "{\"ageMonths\":4}"
+        ]
+      ],
+      "expect": {
+        "code": 2
+      }
+    },
+    {
+      "name": "bibliografía",
+      "fn": "run",
+      "args": [
+        [
+          "bibliography"
+        ]
+      ],
+      "expect": {
+        "code": 0
+      }
+    },
+    {
+      "name": "guía por estado ok",
+      "fn": "run",
+      "args": [
+        [
+          "guidance",
+          "{\"state\": \"sib_grave\"}"
+        ]
+      ],
+      "expect": {
+        "code": 0
+      }
+    },
+    {
+      "name": "guía estado inválido → 2",
+      "fn": "run",
+      "args": [
+        [
+          "guidance",
+          "{\"state\": \"x\"}"
+        ]
+      ],
+      "expect": {
+        "code": 2
+      }
+    },
+    {
+      "name": "informe vacío ok",
+      "fn": "run",
+      "args": [
+        [
+          "report",
+          "{}"
+        ]
+      ],
+      "expect": {
+        "code": 0
+      }
+    }
+  ]
+}

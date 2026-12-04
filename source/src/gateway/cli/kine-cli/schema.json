@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KineCliContract",
+  "type": "object",
+  "functions": {
+    "run": {
+      "input": [
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      ],
+      "output": {
+        "type": "object",
+        "required": [
+          "code",
+          "stdout"
+        ],
+        "properties": {
+          "code": {
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "stdout": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "error": {
+    "type": "object",
+    "required": [
+      "code",
+      "message"
+    ],
+    "properties": {
+      "code": {
+        "enum": [
+          "USAGE"
+        ]
+      },
+      "message": {
+        "type": "string"
+      }
+    }
+  },
+  "commands": [
+    "triage",
+    "vitals",
+    "tal",
+    "talCompare",
+    "bronchiolitis",
+    "sbo",
+    "clearance",
+    "oxygen",
+    "hfnc",
+    "hfncResponse",
+    "discharge",
+    "bibliography"
+  ],
+  "exit_codes": {
+    "0": "ok",
+    "1": "uso incorrecto",
+    "2": "entrada rechazada por contrato"
+  }
+}
