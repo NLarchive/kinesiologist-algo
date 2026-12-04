@@ -2,7 +2,7 @@
 
 Aplicación web progresiva de código abierto para kinesiólogos que atienden a lactantes con síntomas respiratorios en servicios de urgencia. Reúne algoritmos de evaluación, referencias clínicas y herramientas para documentar la atención. La desarrolló Nicolás Iván Larenas Bustamante para [NLarchive SpA](https://nlarchive.cl/).
 
-[**Abrir la aplicación**](https://nlarchive.github.io/kinesiologist-algo/) · [Código fuente](source/) · [Contribuir](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+[**Abrir la aplicación**](https://nlarchive.github.io/kinesiologist-algo/) · [Código fuente](source/) · [Contribuir](CONTRIBUTING.md) · [Referencias clínicas](REFERENCES.md) · [Apache-2.0](LICENSE)
 
 ## Qué incluye
 

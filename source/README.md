@@ -1,6 +1,6 @@
 # Kine Urgencia Lactantes
 
-[Usar la aplicación](https://nlarchive.github.io/kinesiologist-algo/) · [Contribuir](CONTRIBUTING.md) · [Apache-2.0](LICENSE)
+[Usar la aplicación](https://nlarchive.github.io/kinesiologist-algo/) · [Contribuir](CONTRIBUTING.md) · [Referencias clínicas](REFERENCES.md) · [Apache-2.0](LICENSE)
 
 Serie de páginas con **algoritmos clínicos basados en evidencia** para kinesiólogos que atienden lactantes en urgencia (SAPU, SAR, urgencia hospitalaria, salas IRA). PWA offline, tema oscuro, sin dependencias de runtime y sin almacenar datos de pacientes.
 

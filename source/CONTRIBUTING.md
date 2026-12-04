@@ -19,6 +19,8 @@ Abre un pull request con la motivación, el alcance y el resultado de las prueba
 
 ## Cambios clínicos
 
+Consulta las [referencias clínicas y la guía de trazabilidad](REFERENCES.md) antes de proponer un cambio de algoritmo.
+
 Para modificar una regla o un umbral, incluye la fuente original y su localizador, actualiza la entrada en `claims.json` y su marcador `@claim`, agrega pruebas de borde y deja `clinical_review` en `pending` hasta que se revise. Ejecuta `npm run claims:index` antes de `npm run verify`. Las ilustraciones se revisan según el protocolo de validación del proyecto.
 
 Las contribuciones se distribuyen bajo Apache License 2.0. Incluye solo material que tengas derecho a aportar bajo esa licencia.
